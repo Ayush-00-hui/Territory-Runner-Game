@@ -94,7 +94,7 @@ class _WeeklyRecapCardState extends State<WeeklyRecapCard> {
                   ),
                   child: Text(
                     '${delta >= 0 ? '+' : ''}${delta.toStringAsFixed(0)}% vs last week',
-                    style: AppText.micro.copyWith(
+                    style: AppText.caption.copyWith(
                       color: delta >= 0
                           ? AppColors.accent
                           : AppColors.textSecondary,
@@ -151,12 +151,12 @@ class _WeeklyRecapCardState extends State<WeeklyRecapCard> {
         children: [
           Text(
             label,
-            style: AppText.micro.copyWith(color: AppColors.textMuted),
+            style: AppText.caption.copyWith(color: AppColors.textMuted),
           ),
           const SizedBox(height: AppSpacing.s2),
           Text(
             value,
-            style: AppText.label.copyWith(
+            style: AppText.labelSmall.copyWith(
               color: AppColors.textPrimary,
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],

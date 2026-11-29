@@ -85,6 +85,35 @@ class ArcadeAudioService {
     }
   }
 
+  DateTime _lastPaceBandCue = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Plays calm non-vocal audio tone and haptic cue for pace band compliance.
+  /// Strictly non-vocal (no spoken voice), throttled to at most once per 20 seconds.
+  Future<void> playPaceBandCue({required bool isTooFast, required bool isTooSlow}) async {
+    if (!isAudioEnabled) return;
+    if (!isTooFast && !isTooSlow) return;
+
+    final now = DateTime.now();
+    if (now.difference(_lastPaceBandCue).inSeconds < 20) return;
+    _lastPaceBandCue = now;
+
+    try {
+      if (isTooSlow) {
+        // Double pulse for speeding up
+        await HapticFeedback.mediumImpact();
+        await Future.delayed(const Duration(milliseconds: 100));
+        await HapticFeedback.lightImpact();
+        await SystemSound.play(SystemSoundType.click);
+      } else if (isTooFast) {
+        // Single gentle tick for slowing down
+        await HapticFeedback.lightImpact();
+        await SystemSound.play(SystemSoundType.click);
+      }
+    } catch (e) {
+      AppLogger.debug('Pace band cue suppressed: $e', tag: 'ArcadeAudioService');
+    }
+  }
+
   /// Plays pulsing tactical incursion alarm siren.
   Future<void> playIncursionAlarm() async {
     if (!isAudioEnabled) return;

@@ -69,7 +69,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
               children: [
                 Text(
                   'Earn tiered athletic badges through distance, territory claims, consistency, and exploration.',
-                  style: AppText.body.copyWith(color: AppColors.textSecondary),
+                  style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: AppSpacing.s16),
                 ...(_progressList ?? []).map(
@@ -79,7 +79,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
                   const SizedBox(height: AppSpacing.s16),
                   Text(
                     'EARNED TIMELINE',
-                    style: AppText.micro.copyWith(
+                    style: AppText.caption.copyWith(
                       color: AppColors.accent,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
@@ -111,7 +111,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
                 Expanded(
                   child: Text(
                     ach.title,
-                    style: AppText.heading4.copyWith(
+                    style: AppText.titleSmall.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
@@ -125,11 +125,11 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
                     ),
                     decoration: BoxDecoration(
                       color: tierColor.withValues(alpha: 0.16),
-                      borderRadius: AppSpacing.br4,
+                      borderRadius: AppSpacing.br8,
                     ),
                     child: Text(
                       prog.currentTier!.label.toUpperCase(),
-                      style: AppText.micro.copyWith(
+                      style: AppText.caption.copyWith(
                         color: tierColor,
                         fontWeight: FontWeight.w700,
                       ),
@@ -140,11 +140,11 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
             const SizedBox(height: AppSpacing.s4),
             Text(
               ach.description,
-              style: AppText.body.copyWith(color: AppColors.textSecondary),
+              style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.s12),
             ClipRRect(
-              borderRadius: AppSpacing.br4,
+              borderRadius: AppSpacing.br8,
               child: LinearProgressIndicator(
                 value: prog.progressFraction,
                 backgroundColor: AppColors.surface2,
@@ -158,11 +158,11 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
               children: [
                 Text(
                   '${_formatMetric(prog.currentValue)} ${ach.metricUnit}',
-                  style: AppText.label.copyWith(color: AppColors.textPrimary),
+                  style: AppText.labelSmall.copyWith(color: AppColors.textPrimary),
                 ),
                 Text(
                   prog.nextBadgeHint,
-                  style: AppText.micro.copyWith(color: AppColors.textMuted),
+                  style: AppText.caption.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ),
@@ -194,7 +194,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
           ),
           Text(
             '${entry.unlockedAt.day}/${entry.unlockedAt.month}/${entry.unlockedAt.year}',
-            style: AppText.micro.copyWith(color: AppColors.textMuted),
+            style: AppText.caption.copyWith(color: AppColors.textMuted),
           ),
         ],
       ),
@@ -204,7 +204,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
   Color _colorForTier(AchievementTier? tier) {
     switch (tier) {
       case AchievementTier.bronze:
-        return AppColors.gold;
+        return AppColors.bronze;
       case AchievementTier.silver:
         return AppColors.textSecondary;
       case AchievementTier.gold:

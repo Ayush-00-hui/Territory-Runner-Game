@@ -46,6 +46,15 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
     _loadLoops();
   }
 
+  @override
+  void didUpdateWidget(covariant SavedLoopsSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.loopService != oldWidget.loopService) {
+      _service = widget.loopService ?? SavedLoopService();
+      _loadLoops();
+    }
+  }
+
   Future<void> _loadLoops() async {
     if (!mounted) return;
     setState(() => _isLoading = true);
@@ -60,6 +69,7 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
 
   Future<void> _deleteLoop(SavedLoop loop) async {
     await _service.deleteLoop(loop.id);
+    if (!mounted) return;
     _loadLoops();
   }
 
@@ -97,13 +107,13 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
           const SizedBox(height: AppSpacing.s16),
           Text(
             'No saved loops yet',
-            style: AppText.heading3.copyWith(color: AppColors.textPrimary),
+            style: AppText.titleLarge.copyWith(color: AppColors.textPrimary),
           ),
           const SizedBox(height: AppSpacing.s8),
           Text(
             'After finishing a run or planning a claim, tap "Save loop" to re-run your favourite routes anytime.',
             textAlign: TextAlign.center,
-            style: AppText.body.copyWith(color: AppColors.textSecondary),
+            style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppSpacing.s24),
         ],
@@ -132,7 +142,7 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
                   Expanded(
                     child: Text(
                       loop.name,
-                      style: AppText.heading4.copyWith(
+                      style: AppText.titleSmall.copyWith(
                         color: AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
@@ -165,7 +175,7 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
                 const SizedBox(height: AppSpacing.s8),
                 Text(
                   'Best time: ${_formatDuration(loop.bestTimeSeconds!)}',
-                  style: AppText.micro.copyWith(color: AppColors.accent),
+                  style: AppText.caption.copyWith(color: AppColors.accent),
                 ),
               ],
               const SizedBox(height: AppSpacing.s12),
@@ -192,7 +202,7 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
         const SizedBox(width: AppSpacing.s4),
         Text(
           text,
-          style: AppText.label.copyWith(color: AppColors.textSecondary),
+          style: AppText.labelSmall.copyWith(color: AppColors.textSecondary),
         ),
       ],
     );

@@ -363,5 +363,60 @@ A 4-week longitudinal simulation was executed across three core athlete archetyp
    - *Week 4*: Raw 945,000 m² | Net New 425,250 m² | Stolen 84,000 m² | League Gained 509,250 m² | XP 27,552 | Level 30 | Owned Land 1,648,607 m² | Strength 8.1%.
    - *Finding*: Daily XP averages ~4,000 XP/day, comfortably within the proposed 10,000 XP/day ceiling while preventing bot or vehicular exploitation.
 
+---
+
+## 13. Phase 4 High-Value Feature Mechanics (F1–F6)
+
+### 13.1 F1: Saved Loops & Route Following (`SavedLoopService`)
+- **Storage & Privacy**: 100% on-device Hive box (`'saved_loops'`).
+- **Off-Route Detection**: Distance threshold of $40.0\text{ m}$ from nearest loop segment using equirectangular projection:
+  $$\Delta x = (\lambda_2 - \lambda_1) \cdot \cos\left(\frac{\phi_1 + \phi_2}{2}\right) \cdot 111320\text{ m}, \quad \Delta y = (\phi_2 - \phi_1) \cdot 110540\text{ m}$$
+- **Segment Projection**: Clamped scalar projection $t = \text{clamp}\left(0, 1, \frac{\vec{AP} \cdot \vec{AB}}{|\vec{AB}|^2}\right)$ determines the runner's exact progress along the loop perimeter.
+- **Completion Invariant**: Progress $\ge 95\%$ along total route distance and terminal point within $40.0\text{ m}$ of the origin records an official loop run, updating run count and personal best time.
+
+### 13.2 F2: Shame-Free Training Plans (`TrainingPlanService`)
+- **Built-in Catalogs**:
+  - `plan_couch_to_5k` (*Run/Walk to 5K*): 8 weeks, 3 sessions/week (24 workouts total) utilizing gentle walk/run interval transitions.
+  - `plan_pace_builder_4w` (*Pace Builder*): 4 weeks, 3 sessions/week (12 workouts total) focusing on tempo pacing and lactate threshold intervals.
+- **Zero-Shame Rolling Progression**: Missed calendar days do NOT forfeit progress, break streaks, or reset plans. `getNextWorkout()` queries the first uncompleted session in sequence, allowing runners to pause during recovery or illness and resume without penalty.
+- **Local Persistence**: Stored locally in `'user_plan_enrollments'` Hive box.
+
+### 13.3 F3: Auto-Laps & Non-Vocal Pace Bands (`AutoLapService` & `ArcadeAudioService`)
+- **Auto-Lap Split Threshold**: Configurable $1,000\text{ m}$ (metric default) or $1,609.34\text{ m}$ (1.0 mile).
+- **Split Telemetry**: Records split timestamp, elapsed split duration, split pace ($\text{min/km}$), and cumulative elevation delta ($\Delta h = h_{\text{end}} - h_{\text{start}}$).
+- **Pace Band Tolerance**: Configurable target pace $\pm 10\text{ s/km}$.
+- **Non-Vocal Audio & Haptics**: Strictly non-speech auditory cues with physical haptic vibrations:
+  - *Too Fast*: High-pitch retro arcade chime ($880\text{ Hz}$ tone) + light double haptic tap.
+  - *Too Slow*: Low-pitch retro tone ($330\text{ Hz}$ tone) + medium single haptic pulse.
+  - *Cooldown Debounce*: Minimum $20\text{ s}$ between pace cues to eliminate auditory fatigue.
+
+### 13.4 F4: Weekly Athletic Recap (`WeeklyRecapService`)
+- **Cycle Timing**: Rolling 7-day Monday 00:00 UTC through Sunday 23:59 UTC window.
+- **Filtering**: Strictly filters non-simulated (`is_simulated == false`) completed runs.
+- **Metrics Tracked**:
+  - Distance Delta: $\frac{\text{Distance}_{\text{this}} - \text{Distance}_{\text{prev}}}{\text{Distance}_{\text{prev}}} \times 100\%$
+  - Net Area Delta: $\frac{\text{Area}_{\text{this}} - \text{Area}_{\text{prev}}}{\text{Area}_{\text{prev}}} \times 100\%$
+  - Total XP, active running days, fastest 1km split, and active territory strength.
+- **Local Privacy**: Recap is computed entirely on-device; coordinates are never transmitted or embedded in shared summary cards.
+
+### 13.5 F5: Metropolitan Exploration & Fog of War (`ExplorationService`)
+- **Grid Cell Discretization**: Standard $\approx 100\text{ m} \times 100\text{ m}$ spatial cells:
+  $$\text{CellLat} = \text{round}\left(\frac{\text{lat}}{0.0009^\circ}\right), \quad \text{CellLon} = \text{round}\left(\frac{\text{lon}}{\frac{0.0009^\circ}{\cos(\text{lat})}}\right)$$
+  Cell ID formatted as `"{CellLat}_{CellLon}"`.
+- **Path Interpolation**: Sub-samples distance intervals every $30.0\text{ m}$ between GPS fixes to prevent gaps when sprinting or cycling.
+- **Privacy Zone Scrubbing**: Coordinates inside active user privacy zones are redacted prior to cell quantization.
+- **Storage**: Offline Hive box `'exploration_cells'`.
+
+### 13.6 F6: Tiered Progression & Badges (`TieredAchievementService`)
+- **Cosmetic Milestone Tiers**: Bronze $\rightarrow$ Silver $\rightarrow$ Gold $\rightarrow$ Platinum.
+- **Milestone Thresholds**:
+  - *Distance Explorer*: $10\text{ km}$, $50\text{ km}$, $250\text{ km}$, $1,000\text{ km}$.
+  - *Territory Sovereign*: $50,000\text{ m}^2$, $250,000\text{ m}^2$, $1,000,000\text{ m}^2$, $5,000,000\text{ m}^2$.
+  - *Consistency Sentinel*: $3\text{ days}$, $7\text{ days}$, $30\text{ days}$, $100\text{ days}$ active streak.
+  - *Night Owl*: $1$, $5$, $20$, $50$ runs after sunset.
+  - *Dawn Patrol*: $1$, $5$, $20$, $50$ runs before 07:00 AM.
+- **Reward Mechanics**: Tier completions award cosmetic runner wardrobe unlocks (jackets, headgear, shoes) without gameplay advantages.
+
+
 
 

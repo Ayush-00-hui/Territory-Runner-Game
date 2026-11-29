@@ -92,7 +92,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                 children: [
                   Text(
                     'Structured progressions with shame-free scheduling. Missed sessions simply move forward whenever you are ready.',
-                    style: AppText.body.copyWith(
+                    style: AppText.bodyMedium.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -105,7 +105,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                         onPressed: _unenroll,
                         child: Text(
                           'Leave active plan',
-                          style: AppText.label.copyWith(color: AppColors.error),
+                          style: AppText.labelSmall.copyWith(color: AppColors.error),
                         ),
                       ),
                     ),
@@ -135,7 +135,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                 Expanded(
                   child: Text(
                     plan.title,
-                    style: AppText.heading4.copyWith(
+                    style: AppText.titleSmall.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
@@ -149,11 +149,11 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.accent.withValues(alpha: 0.16),
-                      borderRadius: AppSpacing.br4,
+                      borderRadius: AppSpacing.br8,
                     ),
                     child: Text(
                       'ACTIVE',
-                      style: AppText.micro.copyWith(
+                      style: AppText.caption.copyWith(
                         color: AppColors.accent,
                         fontWeight: FontWeight.w700,
                       ),
@@ -164,17 +164,17 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
             const SizedBox(height: AppSpacing.s4),
             Text(
               plan.subtitle,
-              style: AppText.label.copyWith(color: AppColors.accent),
+              style: AppText.labelSmall.copyWith(color: AppColors.accent),
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(
               plan.description,
-              style: AppText.body.copyWith(color: AppColors.textSecondary),
+              style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.s8),
             Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.people_outline_rounded,
                   size: 14,
                   color: AppColors.textMuted,
@@ -183,7 +183,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                 Expanded(
                   child: Text(
                     plan.targetAudience,
-                    style: AppText.micro.copyWith(color: AppColors.textMuted),
+                    style: AppText.caption.copyWith(color: AppColors.textMuted),
                   ),
                 ),
               ],
@@ -192,7 +192,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
             if (isCurrent) ...[
               Text(
                 'Progress: $completedCount of $total sessions',
-                style: AppText.label.copyWith(color: AppColors.textPrimary),
+                style: AppText.labelSmall.copyWith(color: AppColors.textPrimary),
               ),
               const SizedBox(height: AppSpacing.s6),
               LinearProgressIndicator(
