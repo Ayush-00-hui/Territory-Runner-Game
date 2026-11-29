@@ -165,8 +165,8 @@ func (rl *RateLimiter) cleanupLoop() {
 					b.tokens = math.Min(rl.capacity, b.tokens+elapsed*rl.rate)
 					b.lastRefill = now
 				}
-				// Remove buckets that have refilled to full capacity after idle period (> 10 minutes)
-				if b.tokens >= rl.capacity && elapsed > 600 {
+				// Remove buckets that have refilled to full capacity
+				if b.tokens >= rl.capacity {
 					delete(rl.buckets, k)
 				}
 			}

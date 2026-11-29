@@ -23,7 +23,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
   late final CrewSeasonService _service;
   Timer? _countdownTicker;
   int _remainingSeconds = 0;
-  bool _isActionLoading = false;
 
   @override
   void initState() {
@@ -110,360 +109,73 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
   }
 
   void _showCreateCrewDialog() {
-    final controller = TextEditingController();
-    String? validationError;
-
     showDialog(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: AppColors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: AppSpacing.br20,
-            side: const BorderSide(color: AppColors.border),
-          ),
-          title: Row(
-            children: [
-              const Icon(
-                Icons.group_add_rounded,
-                color: AppColors.accent,
-                size: 22,
-              ),
-              const SizedBox(width: AppSpacing.s8),
-              Text(
-                'Create Runner Crew',
-                style: AppText.headingSmall.copyWith(
-                  color: AppColors.textPrimary,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Create a crew for up to 10 runners. You will become the crew leader.',
-                style: AppText.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 13,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s16),
-              TextField(
-                controller: controller,
-                autofocus: true,
-                style: AppText.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-                maxLength: 24,
-                onChanged: (val) {
-                  setDialogState(() {
-                    validationError = TeamNameValidator.validate(val);
-                  });
-                },
-                decoration: InputDecoration(
-                  labelText: 'Crew name',
-                  labelStyle: const TextStyle(color: AppColors.textMuted),
-                  errorText: validationError,
-                  filled: true,
-                  fillColor: AppColors.surface2,
-                  border: OutlineInputBorder(
-                    borderRadius: AppSpacing.br12,
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: AppSpacing.br12,
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: AppSpacing.br12,
-                    borderSide: const BorderSide(
-                      color: AppColors.accent,
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            SecondaryButton(
-              label: 'Cancel',
-              onPressed: () => Navigator.pop(ctx),
-            ),
-            PrimaryButton(
-              label: 'Create',
-              isLoading: _isActionLoading,
-              onPressed: () async {
-                final error = TeamNameValidator.validate(controller.text);
-                if (error != null) {
-                  setDialogState(() => validationError = error);
-                  return;
-                }
-
-                Navigator.pop(ctx);
-                setState(() => _isActionLoading = true);
-                try {
-                  await _service.createCrew(controller.text.trim());
-                  AppToast.showGlobal(
-                    'Crew created successfully!',
-                    type: AppToastType.success,
-                  );
-                } catch (e) {
-                  AppToast.showGlobal(
-                    'Could not create crew: $e',
-                    type: AppToastType.error,
-                  );
-                } finally {
-                  if (mounted) setState(() => _isActionLoading = false);
-                }
-              },
-            ),
-          ],
-        ),
+      builder: (ctx) => _CreateCrewDialog(
+        onCreate: (name) async {
+          Navigator.pop(ctx);
+                    try {
+            await _service.createCrew(name);
+            AppToast.showGlobal(
+              'Crew created successfully! Invite runners with your code.',
+              type: AppToastType.success,
+            );
+          } catch (e) {
+            AppToast.showGlobal(
+              'Could not create crew: ',
+              type: AppToastType.error,
+            );
+          } finally {
+                      }
+        },
       ),
     );
   }
 
   void _showJoinCrewDialog() {
-    final controller = TextEditingController();
-
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppSpacing.br20,
-          side: const BorderSide(color: AppColors.border),
-        ),
-        title: Row(
-          children: [
-            const Icon(
-              Icons.vpn_key_rounded,
-              color: AppColors.accent,
-              size: 20,
-            ),
-            const SizedBox(width: AppSpacing.s8),
-            Text(
-              'Join with Code',
-              style: AppText.headingSmall.copyWith(
-                color: AppColors.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Enter the 6-character crew invite code (e.g. CRW-A7X9):',
-              style: AppText.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-                fontSize: 13,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s16),
-            TextField(
-              controller: controller,
-              autofocus: true,
-              textCapitalization: TextCapitalization.characters,
-              style: AppText.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
-              maxLength: 10,
-              decoration: InputDecoration(
-                labelText: 'Join code',
-                hintText: 'CRW-XXXX',
-                labelStyle: const TextStyle(color: AppColors.textMuted),
-                filled: true,
-                fillColor: AppColors.surface2,
-                border: OutlineInputBorder(
-                  borderRadius: AppSpacing.br12,
-                  borderSide: const BorderSide(color: AppColors.border),
-                ),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          SecondaryButton(
-            label: 'Cancel',
-            isFullWidth: false,
-            onPressed: () => Navigator.pop(ctx),
-          ),
-          PrimaryButton(
-            label: 'Join Crew',
-            isFullWidth: false,
-            isLoading: _isActionLoading,
-            onPressed: () async {
-              final code = controller.text.trim().toUpperCase();
-              if (code.isEmpty) return;
-
-              Navigator.pop(ctx);
-              setState(() => _isActionLoading = true);
-              try {
-                await _service.joinCrew(code);
-                AppToast.showGlobal(
-                  'Joined crew successfully!',
-                  type: AppToastType.success,
-                );
-              } catch (e) {
-                AppToast.showGlobal(
-                  'Could not join crew: $e',
-                  type: AppToastType.error,
-                );
-              } finally {
-                if (mounted) setState(() => _isActionLoading = false);
-              }
-            },
-          ),
-        ],
+      builder: (ctx) => _JoinCrewDialog(
+        onJoin: (code) async {
+          Navigator.pop(ctx);
+                    try {
+            await _service.joinCrew(code);
+            AppToast.showGlobal(
+              'Joined crew successfully!',
+              type: AppToastType.success,
+            );
+          } catch (e) {
+            AppToast.showGlobal(
+              'Could not join crew: ',
+              type: AppToastType.error,
+            );
+          } finally {
+                      }
+        },
       ),
     );
   }
 
   void _showSetGoalDialog() {
-    String selectedType = 'distance';
-    final controller = TextEditingController(text: '50');
-
     showDialog(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: AppColors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: AppSpacing.br20,
-            side: const BorderSide(color: AppColors.border),
-          ),
-          title: Row(
-            children: [
-              const Icon(Icons.flag_rounded, color: AppColors.accent, size: 22),
-              const SizedBox(width: AppSpacing.s8),
-              Text(
-                'Set Weekly Crew Target',
-                style: AppText.headingSmall.copyWith(
-                  color: AppColors.textPrimary,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Weekly targets reset every Monday 00:00 UTC. Choose whether your crew tracks distance or claimed area.',
-                style: AppText.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 13,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s16),
-              Row(
-                children: [
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Distance (km)'),
-                      selected: selectedType == 'distance',
-                      onSelected: (selected) {
-                        if (selected) {
-                          setDialogState(() {
-                            selectedType = 'distance';
-                            controller.text = '50';
-                          });
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.s8),
-                  Expanded(
-                    child: ChoiceChip(
-                      label: const Text('Area (m²)'),
-                      selected: selectedType == 'area',
-                      onSelected: (selected) {
-                        if (selected) {
-                          setDialogState(() {
-                            selectedType = 'area';
-                            controller.text = '25000';
-                          });
-                        }
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.s16),
-              TextField(
-                controller: controller,
-                keyboardType: TextInputType.number,
-                style: AppText.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-                decoration: InputDecoration(
-                  labelText: selectedType == 'distance'
-                      ? 'Target Distance (km)'
-                      : 'Target Area (m²)',
-                  labelStyle: const TextStyle(color: AppColors.textMuted),
-                  filled: true,
-                  fillColor: AppColors.surface2,
-                  border: OutlineInputBorder(
-                    borderRadius: AppSpacing.br12,
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            SecondaryButton(
-              label: 'Cancel',
-              onPressed: () => Navigator.pop(ctx),
-            ),
-            PrimaryButton(
-              label: 'Save Goal',
-              isLoading: _isActionLoading,
-              onPressed: () async {
-                final val = double.tryParse(controller.text.trim());
-                if (val == null || val <= 0) return;
-
-                // Distance is converted to meters for API consistency if entered in km
-                final target = selectedType == 'distance' ? val * 1000.0 : val;
-
-                Navigator.pop(ctx);
-                setState(() => _isActionLoading = true);
-                try {
-                  await _service.setCrewGoal(selectedType, target);
-                  AppToast.showGlobal(
-                    'Weekly goal updated!',
-                    type: AppToastType.success,
-                  );
-                } catch (e) {
-                  AppToast.showGlobal(
-                    'Could not set goal: $e',
-                    type: AppToastType.error,
-                  );
-                } finally {
-                  if (mounted) setState(() => _isActionLoading = false);
-                }
-              },
-            ),
-          ],
-        ),
+      builder: (ctx) => _SetGoalDialog(
+        onSave: (type, target) async {
+          Navigator.pop(ctx);
+                    try {
+            await _service.setCrewGoal(type, target);
+            AppToast.showGlobal(
+              'Weekly goal updated!',
+              type: AppToastType.success,
+            );
+          } catch (e) {
+            AppToast.showGlobal(
+              'Could not set goal: ',
+              type: AppToastType.error,
+            );
+          } finally {
+                      }
+        },
       ),
     );
   }
@@ -1096,6 +808,403 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CreateCrewDialog extends StatefulWidget {
+  final Future<void> Function(String name) onCreate;
+  const _CreateCrewDialog({required this.onCreate});
+
+  @override
+  State<_CreateCrewDialog> createState() => _CreateCrewDialogState();
+}
+
+class _CreateCrewDialogState extends State<_CreateCrewDialog> {
+  final TextEditingController _controller = TextEditingController();
+  String? _validationError;
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppSpacing.br20,
+        side: const BorderSide(color: AppColors.border),
+      ),
+      title: Row(
+        children: [
+          const Icon(
+            Icons.group_add_rounded,
+            color: AppColors.accent,
+            size: 22,
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: Text(
+              'Create Runner Crew',
+              style: AppText.titleSmall.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Form a squad of up to 10 runners to pool weekly territory gains and take on cooperative challenges.',
+            style: AppText.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            style: AppText.bodyMedium.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+            maxLength: 24,
+            onChanged: (val) {
+              setState(() {
+                _validationError = TeamNameValidator.validate(val);
+              });
+            },
+            decoration: InputDecoration(
+              labelText: 'Crew name',
+              hintText: 'e.g. Apex Vanguard',
+              labelStyle: const TextStyle(color: AppColors.textMuted),
+              errorText: _validationError,
+              filled: true,
+              fillColor: AppColors.surface2,
+              border: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(
+                  color: AppColors.accent,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        SecondaryButton(
+          label: 'Cancel',
+          isFullWidth: false,
+          onPressed: () => Navigator.pop(context),
+        ),
+        PrimaryButton(
+          label: 'Create',
+          isFullWidth: false,
+          isLoading: _isLoading,
+          onPressed: () async {
+            final error = TeamNameValidator.validate(_controller.text);
+            if (error != null) {
+              setState(() => _validationError = error);
+              return;
+            }
+            setState(() => _isLoading = true);
+            await widget.onCreate(_controller.text.trim());
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _JoinCrewDialog extends StatefulWidget {
+  final Future<void> Function(String code) onJoin;
+  const _JoinCrewDialog({required this.onJoin});
+
+  @override
+  State<_JoinCrewDialog> createState() => _JoinCrewDialogState();
+}
+
+class _JoinCrewDialogState extends State<_JoinCrewDialog> {
+  final TextEditingController _controller = TextEditingController();
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppSpacing.br20,
+        side: const BorderSide(color: AppColors.border),
+      ),
+      title: Row(
+        children: [
+          const Icon(
+            Icons.group_work_rounded,
+            color: AppColors.accent,
+            size: 22,
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: Text(
+              'Join Runner Crew',
+              style: AppText.titleSmall.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Enter the 8-character invite code provided by your crew captain.',
+            style: AppText.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            style: AppText.bodyMedium.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.5,
+            ),
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(
+              labelText: 'Crew join code',
+              hintText: 'e.g. CRW-9X8Y',
+              labelStyle: const TextStyle(color: AppColors.textMuted),
+              filled: true,
+              fillColor: AppColors.surface2,
+              border: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(
+                  color: AppColors.accent,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        SecondaryButton(
+          label: 'Cancel',
+          isFullWidth: false,
+          onPressed: () => Navigator.pop(context),
+        ),
+        PrimaryButton(
+          label: 'Join Crew',
+          isFullWidth: false,
+          isLoading: _isLoading,
+          onPressed: () async {
+            final code = _controller.text.trim().toUpperCase();
+            if (code.isEmpty) return;
+            setState(() => _isLoading = true);
+            await widget.onJoin(code);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _SetGoalDialog extends StatefulWidget {
+  final Future<void> Function(String type, double target) onSave;
+  const _SetGoalDialog({required this.onSave});
+
+  @override
+  State<_SetGoalDialog> createState() => _SetGoalDialogState();
+}
+
+class _SetGoalDialogState extends State<_SetGoalDialog> {
+  final TextEditingController _controller = TextEditingController(text: '50');
+  String _selectedType = 'distance';
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppSpacing.br20,
+        side: const BorderSide(color: AppColors.border),
+      ),
+      title: Row(
+        children: [
+          const Icon(
+            Icons.track_changes_rounded,
+            color: AppColors.accent,
+            size: 22,
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: Text(
+              'Weekly Crew Goal',
+              style: AppText.titleSmall.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Set a collective target for this week. Every member run contributes to this goal automatically.',
+            style: AppText.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          Row(
+            children: [
+              Expanded(
+                child: ChoiceChip(
+                  label: const Text('Distance (km)'),
+                  selected: _selectedType == 'distance',
+                  selectedColor: AppColors.accent.withAlpha(50),
+                  labelStyle: TextStyle(
+                    color: _selectedType == 'distance'
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  onSelected: (val) {
+                    if (val) {
+                      setState(() {
+                        _selectedType = 'distance';
+                        _controller.text = '50';
+                      });
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: AppSpacing.s8),
+              Expanded(
+                child: ChoiceChip(
+                  label: const Text('Area (m²)'),
+                  selected: _selectedType == 'area',
+                  selectedColor: AppColors.accent.withAlpha(50),
+                  labelStyle: TextStyle(
+                    color: _selectedType == 'area'
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  onSelected: (val) {
+                    if (val) {
+                      setState(() {
+                        _selectedType = 'area';
+                        _controller.text = '5000';
+                      });
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          TextField(
+            controller: _controller,
+            keyboardType: TextInputType.number,
+            style: AppText.bodyMedium.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+            decoration: InputDecoration(
+              labelText: _selectedType == 'distance'
+                  ? 'Target Distance (km)'
+                  : 'Target Area (m²)',
+              labelStyle: const TextStyle(color: AppColors.textMuted),
+              filled: true,
+              fillColor: AppColors.surface2,
+              border: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: AppSpacing.br12,
+                borderSide: const BorderSide(
+                  color: AppColors.accent,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        SecondaryButton(
+          label: 'Cancel',
+          isFullWidth: false,
+          onPressed: () => Navigator.pop(context),
+        ),
+        PrimaryButton(
+          label: 'Save Goal',
+          isFullWidth: false,
+          isLoading: _isLoading,
+          onPressed: () async {
+            final val = double.tryParse(_controller.text.trim());
+            if (val == null || val <= 0) return;
+            final target = _selectedType == 'distance' ? val * 1000.0 : val;
+            setState(() => _isLoading = true);
+            await widget.onSave(_selectedType, target);
+          },
+        ),
+      ],
     );
   }
 }

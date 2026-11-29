@@ -63,6 +63,10 @@ class NotificationService {
       StreamController<String>.broadcast();
   String? _pendingTerritoryId;
 
+  StreamSubscription<RemoteMessage>? _onMessageSubscription;
+  StreamSubscription<RemoteMessage>? _onMessageOpenedAppSubscription;
+  StreamSubscription<String>? _onTokenRefreshSubscription;
+
   /// Stream of territory IDs to navigate and focus on when push alerts are tapped
   Stream<String> get onAttackedTerritoryTapped =>
       _attackedTerritoryController.stream;
@@ -85,6 +89,7 @@ class NotificationService {
 
   /// Initialize local daily notifications and Firebase Cloud Messaging listeners.
   Future<void> initialize({ApiClient? apiClient}) async {
+    if (_isInitialized) return;
     _apiClient = apiClient ?? ApiClient();
     await _initLocalNotifications();
 
@@ -100,12 +105,13 @@ class NotificationService {
     }
 
     try {
+      cancelSubscriptions();
       FirebaseMessaging.onBackgroundMessage(
         _firebaseMessagingBackgroundHandler,
       );
 
       // Handle foreground notifications
-      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      _onMessageSubscription = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         AppLogger.info(
           'Foreground message received: ${message.data}',
           tag: 'NotificationService',
@@ -130,7 +136,7 @@ class NotificationService {
       });
 
       // Handle notification tap when app opened from background
-      FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      _onMessageOpenedAppSubscription = FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
         _handleMessagePayload(message.data);
       });
 
@@ -142,13 +148,15 @@ class NotificationService {
       }
 
       // Handle device token rotation
-      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+      _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
         AppLogger.info(
           'FCM device token refreshed.',
           tag: 'NotificationService',
         );
         _registerToken(newToken);
       });
+
+      _isInitialized = true;
 
       // Check existing permissions and sync token if already authorized
       final settings = await FirebaseMessaging.instance
@@ -178,6 +186,25 @@ class NotificationService {
       await _ensureDevicePermissionOnce();
       unawaited(syncDailyReminders());
     }
+  }
+
+  /// Cancels all active FCM stream subscriptions to prevent memory leaks and duplicate handlers.
+  void cancelSubscriptions() {
+    _onMessageSubscription?.cancel();
+    _onMessageSubscription = null;
+    _onMessageOpenedAppSubscription?.cancel();
+    _onMessageOpenedAppSubscription = null;
+    _onTokenRefreshSubscription?.cancel();
+    _onTokenRefreshSubscription = null;
+  }
+
+  /// Resets initialization state for isolated test execution.
+  @visibleForTesting
+  void resetForTesting() {
+    cancelSubscriptions();
+    _isInitialized = false;
+    _localInitialized = false;
+    _pendingTerritoryId = null;
   }
 
   Future<void> _ensureDevicePermissionOnce() async {

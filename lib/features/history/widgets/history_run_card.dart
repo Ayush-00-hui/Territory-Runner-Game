@@ -438,7 +438,7 @@ class HistoryRunCard extends StatelessWidget {
           ),
         );
       },
-    );
+    ).whenComplete(scrubNotifier.dispose);
   }
 
   void _showEditMetadataDialog(BuildContext context) {

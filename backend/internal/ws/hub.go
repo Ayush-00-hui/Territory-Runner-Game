@@ -203,6 +203,13 @@ func (h *Hub) Run() {
 
 				if completelyLeft {
 					h.dispatchRunnerLeft(client.userID)
+					h.mu.Lock()
+					delete(h.userPrivacyZones, client.userID)
+					delete(h.userVisibility, client.userID)
+					h.mu.Unlock()
+					h.recentRecipientsMu.Lock()
+					delete(h.recentRecipients, client.userID)
+					h.recentRecipientsMu.Unlock()
 				}
 				h.logger.Debug("client disconnected from ws hub", "user_id", client.userID)
 			} else {

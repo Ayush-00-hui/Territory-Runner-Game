@@ -16,10 +16,18 @@ void main() {
       'NotificationService initializes gracefully when Firebase unconfigured',
       () async {
         final service = NotificationService();
+        service.resetForTesting();
         expect(service.isFirebaseAvailable, isFalse);
 
         await service.initialize();
         expect(service.isInitialized, isTrue);
+
+        // Idempotency: second initialize call is a safe no-op
+        await service.initialize();
+        expect(service.isInitialized, isTrue);
+
+        // Cancel subscriptions safely
+        service.cancelSubscriptions();
       },
     );
 
