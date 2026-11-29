@@ -158,7 +158,9 @@ class _SweatLockOverlayState extends State<SweatLockOverlay>
                       ),
                       Text(
                         '/km',
-                        style: AppText.caption.copyWith(color: AppColors.textSecondary),
+                        style: AppText.caption.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
 
                       const SizedBox(height: AppSpacing.s32),

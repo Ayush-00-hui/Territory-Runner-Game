@@ -89,7 +89,10 @@ class RouteLoopSynthesizerService {
       }
       _isModelLoaded = true;
     } catch (e) {
-      AppLogger.debug('Route loop synthesizer metadata load notice: $e', tag: 'RouteLoopSynthesizerService');
+      AppLogger.debug(
+        'Route loop synthesizer metadata load notice: $e',
+        tag: 'RouteLoopSynthesizerService',
+      );
       _isModelLoaded = true;
     }
   }

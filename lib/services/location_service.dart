@@ -157,7 +157,10 @@ class LocationService {
         return lastPos;
       }
     } catch (e) {
-      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+      AppLogger.debug(
+        'getLastKnownPosition note, proceeding to getCurrentPosition: $e',
+        tag: 'LocationService',
+      );
     }
 
     try {
@@ -431,7 +434,10 @@ class LocationService {
         _locationController.add(lastPos);
       }
     } catch (e) {
-      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+      AppLogger.debug(
+        'getLastKnownPosition note, proceeding to getCurrentPosition: $e',
+        tag: 'LocationService',
+      );
     }
 
     try {
@@ -450,7 +456,10 @@ class LocationService {
         }
       }
     } catch (e) {
-      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+      AppLogger.debug(
+        'getLastKnownPosition note, proceeding to getCurrentPosition: $e',
+        tag: 'LocationService',
+      );
     }
   }
 

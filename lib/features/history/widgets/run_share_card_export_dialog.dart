@@ -29,10 +29,7 @@ void showMlDebugExportDialog(
           children: [
             Icon(Icons.science_rounded, color: AppColors.accent),
             SizedBox(width: AppSpacing.s8),
-            Text(
-              'ML Debug Trace Export',
-              style: AppText.statSmall,
-            ),
+            Text('ML Debug Trace Export', style: AppText.statSmall),
           ],
         ),
         content: Column(

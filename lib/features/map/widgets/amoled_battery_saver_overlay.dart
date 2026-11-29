@@ -156,7 +156,9 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                               Text(
                                 splitPace.isNotEmpty ? splitPace : "--'--\"",
                                 style: AppText.titleLarge.copyWith(
-                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -179,7 +181,9 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                               Text(
                                 '${currentSpeedKmh.toStringAsFixed(1)} km/h',
                                 style: AppText.titleLarge.copyWith(
-                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
                                 ),
                               ),
                               const SizedBox(height: 2),

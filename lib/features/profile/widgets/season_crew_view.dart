@@ -113,7 +113,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
       builder: (ctx) => _CreateCrewDialog(
         onCreate: (name) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.createCrew(name);
             AppToast.showGlobal(
               'Crew created successfully! Invite runners with your code.',
@@ -124,8 +124,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               'Could not create crew: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );
@@ -137,7 +136,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
       builder: (ctx) => _JoinCrewDialog(
         onJoin: (code) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.joinCrew(code);
             AppToast.showGlobal(
               'Joined crew successfully!',
@@ -148,8 +147,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               'Could not join crew: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );
@@ -161,7 +159,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
       builder: (ctx) => _SetGoalDialog(
         onSave: (type, target) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.setCrewGoal(type, target);
             AppToast.showGlobal(
               'Weekly goal updated!',
@@ -172,8 +170,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               'Could not set goal: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );
@@ -242,9 +239,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
           Expanded(
             child: Text(
               'Offline • Showing cached season and crew standings',
-              style: AppText.caption.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppText.caption.copyWith(color: AppColors.textSecondary),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -333,9 +328,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
             const SizedBox(height: 4),
             Text(
               'Ends ${_formatLocalDate(season.endsAt)} (Local time)',
-              style: AppText.caption.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.caption.copyWith(color: AppColors.textMuted),
             ),
           ],
           const SizedBox(height: AppSpacing.s16),
@@ -412,9 +405,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
         const SizedBox(height: 2),
         Text(
           label,
-          style: AppText.caption.copyWith(
-            color: AppColors.textMuted,
-          ),
+          style: AppText.caption.copyWith(color: AppColors.textMuted),
           overflow: TextOverflow.ellipsis,
         ),
       ],
@@ -444,9 +435,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               '${faction.runnerCount} runners • ${faction.totalAreaSqm.toStringAsFixed(0)} m²',
               textAlign: TextAlign.end,
               overflow: TextOverflow.ellipsis,
-              style: AppText.caption.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppText.caption.copyWith(color: AppColors.textSecondary),
             ),
           ),
         ],
@@ -655,9 +644,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               Flexible(
                 child: Text(
                   'Weekly contribution',
-                  style: AppText.caption.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.caption.copyWith(color: AppColors.textMuted),
                   textAlign: TextAlign.end,
                   overflow: TextOverflow.ellipsis,
                 ),

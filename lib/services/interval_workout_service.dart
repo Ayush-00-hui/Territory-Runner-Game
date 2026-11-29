@@ -280,10 +280,17 @@ class IntervalWorkoutTimeline {
           : '${phase.type.displayName}. ${phase.formattedTarget}.';
       final view = WidgetsBinding.instance.platformDispatcher.views.firstOrNull;
       if (view != null) {
-        SemanticsService.sendAnnouncement(view, announcement, TextDirection.ltr);
+        SemanticsService.sendAnnouncement(
+          view,
+          announcement,
+          TextDirection.ltr,
+        );
       }
     } catch (e) {
-      AppLogger.debug('Semantics announcement failed: $e', tag: 'IntervalWorkoutService');
+      AppLogger.debug(
+        'Semantics announcement failed: $e',
+        tag: 'IntervalWorkoutService',
+      );
     }
   }
 

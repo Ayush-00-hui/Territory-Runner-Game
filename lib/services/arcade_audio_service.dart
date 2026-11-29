@@ -49,7 +49,10 @@ class ArcadeAudioService {
         await HapticFeedback.lightImpact();
       }
     } catch (e) {
-      AppLogger.debug('Proximity cue haptics error: $e', tag: 'ArcadeAudioService');
+      AppLogger.debug(
+        'Proximity cue haptics error: $e',
+        tag: 'ArcadeAudioService',
+      );
     }
   }
 
@@ -89,7 +92,10 @@ class ArcadeAudioService {
 
   /// Plays calm non-vocal audio tone and haptic cue for pace band compliance.
   /// Strictly non-vocal (no spoken voice), throttled to at most once per 20 seconds.
-  Future<void> playPaceBandCue({required bool isTooFast, required bool isTooSlow}) async {
+  Future<void> playPaceBandCue({
+    required bool isTooFast,
+    required bool isTooSlow,
+  }) async {
     if (!isAudioEnabled) return;
     if (!isTooFast && !isTooSlow) return;
 
@@ -110,7 +116,10 @@ class ArcadeAudioService {
         await SystemSound.play(SystemSoundType.click);
       }
     } catch (e) {
-      AppLogger.debug('Pace band cue suppressed: $e', tag: 'ArcadeAudioService');
+      AppLogger.debug(
+        'Pace band cue suppressed: $e',
+        tag: 'ArcadeAudioService',
+      );
     }
   }
 
@@ -123,7 +132,10 @@ class ArcadeAudioService {
         await Future.delayed(const Duration(milliseconds: 150));
       }
     } catch (e) {
-      AppLogger.debug('Proximity cue haptics error: $e', tag: 'ArcadeAudioService');
+      AppLogger.debug(
+        'Proximity cue haptics error: $e',
+        tag: 'ArcadeAudioService',
+      );
     }
   }
 }

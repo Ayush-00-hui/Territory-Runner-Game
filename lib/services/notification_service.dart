@@ -55,7 +55,10 @@ class NotificationService {
     try {
       return WidgetsBinding.instance.runtimeType.toString().contains('Test');
     } catch (e) {
-      AppLogger.debug('Could not inspect WidgetsBinding runtimeType: $e', tag: 'NotificationService');
+      AppLogger.debug(
+        'Could not inspect WidgetsBinding runtimeType: $e',
+        tag: 'NotificationService',
+      );
       return false;
     }
   }
@@ -84,7 +87,10 @@ class NotificationService {
     try {
       return Firebase.apps.isNotEmpty;
     } catch (e) {
-      AppLogger.debug('Firebase.apps access failed: $e', tag: 'NotificationService');
+      AppLogger.debug(
+        'Firebase.apps access failed: $e',
+        tag: 'NotificationService',
+      );
       return false;
     }
   }
@@ -113,7 +119,9 @@ class NotificationService {
       );
 
       // Handle foreground notifications
-      _onMessageSubscription = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      _onMessageSubscription = FirebaseMessaging.onMessage.listen((
+        RemoteMessage message,
+      ) {
         AppLogger.info(
           'Foreground message received: ${message.data}',
           tag: 'NotificationService',
@@ -138,9 +146,10 @@ class NotificationService {
       });
 
       // Handle notification tap when app opened from background
-      _onMessageOpenedAppSubscription = FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-        _handleMessagePayload(message.data);
-      });
+      _onMessageOpenedAppSubscription = FirebaseMessaging.onMessageOpenedApp
+          .listen((RemoteMessage message) {
+            _handleMessagePayload(message.data);
+          });
 
       // Handle notification tap when app launched from terminated state
       final initialMessage = await FirebaseMessaging.instance
@@ -150,13 +159,14 @@ class NotificationService {
       }
 
       // Handle device token rotation
-      _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
-        AppLogger.info(
-          'FCM device token refreshed.',
-          tag: 'NotificationService',
-        );
-        _registerToken(newToken);
-      });
+      _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh
+          .listen((newToken) {
+            AppLogger.info(
+              'FCM device token refreshed.',
+              tag: 'NotificationService',
+            );
+            _registerToken(newToken);
+          });
 
       _isInitialized = true;
 
@@ -225,7 +235,12 @@ class NotificationService {
       }
       await prefs.setBool('local_daily_notif_prompted', true);
     } catch (e, stack) {
-      AppLogger.warning('Failed to request or persist notification permission: $e', error: e, stackTrace: stack, tag: 'NotificationService');
+      AppLogger.warning(
+        'Failed to request or persist notification permission: $e',
+        error: e,
+        stackTrace: stack,
+        tag: 'NotificationService',
+      );
     }
   }
 
@@ -346,7 +361,10 @@ class NotificationService {
       try {
         nextWorkout = await TrainingPlanService().getNextWorkout();
       } catch (e) {
-        AppLogger.warning('Failed to load next workout for notification cue: $e', tag: 'NotificationService');
+        AppLogger.warning(
+          'Failed to load next workout for notification cue: $e',
+          tag: 'NotificationService',
+        );
       }
     }
 

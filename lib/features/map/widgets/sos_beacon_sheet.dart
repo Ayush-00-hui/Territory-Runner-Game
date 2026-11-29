@@ -108,9 +108,7 @@ class _SosBeaconSheetState extends State<_SosBeaconSheet> {
                     const SizedBox(height: 2),
                     Text(
                       'GPS: ${position.latitude.toStringAsFixed(6)}, ${position.longitude.toStringAsFixed(6)}',
-                      style: AppText.label.copyWith(
-                        color: AppColors.textMuted,
-                      ),
+                      style: AppText.label.copyWith(color: AppColors.textMuted),
                     ),
                   ],
                 ),
@@ -139,10 +137,7 @@ class _SosBeaconSheetState extends State<_SosBeaconSheet> {
                 shape: RoundedRectangleBorder(borderRadius: AppSpacing.br16),
               ),
               icon: const Icon(Icons.phone_in_talk_rounded, size: 22),
-              label: const Text(
-                'Call emergency (911)',
-                style: AppText.button,
-              ),
+              label: const Text('Call emergency (911)', style: AppText.button),
               onPressed: () async {
                 final launched = await _safetyService.callEmergencyServices(
                   dialNumber: '911',

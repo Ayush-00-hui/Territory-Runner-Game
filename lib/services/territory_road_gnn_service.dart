@@ -50,7 +50,10 @@ class TerritoryRoadGnnService {
       _metadata = jsonDecode(metaStr) as Map<String, dynamic>;
       _isModelLoaded = true;
     } catch (e) {
-      AppLogger.debug('Spatial road GNN metadata not found in assets: $e', tag: 'TerritoryRoadGnnService');
+      AppLogger.debug(
+        'Spatial road GNN metadata not found in assets: $e',
+        tag: 'TerritoryRoadGnnService',
+      );
       _isModelLoaded = true;
     }
   }

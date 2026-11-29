@@ -159,9 +159,7 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                   ),
                   Text(
                     'Offline trail navigation',
-                    style: AppText.labelSmall.copyWith(
-                      color: AppColors.accent,
-                    ),
+                    style: AppText.labelSmall.copyWith(color: AppColors.accent),
                   ),
                 ],
               ),

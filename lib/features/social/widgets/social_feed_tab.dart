@@ -58,7 +58,10 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
         _isLoading = false;
       });
     } catch (e) {
-      AppLogger.warning('Failed to fetch activity feed: $e', tag: 'SocialFeedTab');
+      AppLogger.warning(
+        'Failed to fetch activity feed: $e',
+        tag: 'SocialFeedTab',
+      );
       if (!mounted) return;
       setState(() {
         _isLoading = false;
@@ -312,7 +315,10 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
                             'share_runs_with_friends': true,
                           });
                         } catch (e) {
-                          AppLogger.warning('Failed to sync share_runs_with_friends setting: $e', tag: 'SocialFeedTab');
+                          AppLogger.warning(
+                            'Failed to sync share_runs_with_friends setting: $e',
+                            tag: 'SocialFeedTab',
+                          );
                         }
                         if (context.mounted) {
                           AppToast.show(

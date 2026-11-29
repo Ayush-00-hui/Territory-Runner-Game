@@ -115,7 +115,10 @@ class _CombinedStatusIndicatorState extends State<CombinedStatusIndicator> {
       final enabled = await Geolocator.isLocationServiceEnabled();
       if (mounted) setState(() => _isLocationServiceEnabled = enabled);
     } catch (e) {
-      AppLogger.debug('Failed to check location service status: $e', tag: 'CombinedStatusIndicator');
+      AppLogger.debug(
+        'Failed to check location service status: $e',
+        tag: 'CombinedStatusIndicator',
+      );
     }
   }
 
@@ -221,26 +224,26 @@ class _CombinedStatusIndicatorState extends State<CombinedStatusIndicator> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: status.dotColor,
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: status.dotColor,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                status.label,
-                style: AppText.caption.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+                const SizedBox(width: 6),
+                Text(
+                  status.label,
+                  style: AppText.caption.copyWith(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
         ),
       ),
     );
@@ -301,7 +304,10 @@ class _DiagnosticSheetContentState extends State<_DiagnosticSheetContent> {
       final enabled = await Geolocator.isLocationServiceEnabled();
       if (mounted) setState(() => _isLocationServiceEnabled = enabled);
     } catch (e) {
-      AppLogger.debug('Failed to check location service status: $e', tag: 'CombinedStatusIndicator');
+      AppLogger.debug(
+        'Failed to check location service status: $e',
+        tag: 'CombinedStatusIndicator',
+      );
     }
   }
 

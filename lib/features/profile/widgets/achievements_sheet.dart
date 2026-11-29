@@ -69,7 +69,9 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
               children: [
                 Text(
                   'Earn tiered athletic badges through distance, territory claims, consistency, and exploration.',
-                  style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
+                  style: AppText.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.s16),
                 ...(_progressList ?? []).map(
@@ -140,7 +142,9 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
             const SizedBox(height: AppSpacing.s4),
             Text(
               ach.description,
-              style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppText.bodyMedium.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: AppSpacing.s12),
             ClipRRect(
@@ -158,7 +162,9 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
               children: [
                 Text(
                   '${_formatMetric(prog.currentValue)} ${ach.metricUnit}',
-                  style: AppText.labelSmall.copyWith(color: AppColors.textPrimary),
+                  style: AppText.labelSmall.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                 ),
                 Text(
                   prog.nextBadgeHint,

@@ -226,15 +226,11 @@ class PermissionPrimerSheet extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: AppText.bodyBold.copyWith(
-                  color: AppColors.textPrimary,
-                ),
+                style: AppText.bodyBold.copyWith(color: AppColors.textPrimary),
               ),
               Text(
                 description,
-                style: AppText.bodySmall.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.bodySmall.copyWith(color: AppColors.textMuted),
               ),
             ],
           ),

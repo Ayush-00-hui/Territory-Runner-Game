@@ -122,7 +122,12 @@ class RunLogService {
       loaded.sort((a, b) => b.startedAt.compareTo(a.startedAt));
       runsNotifier.value = loaded;
     } catch (e, st) {
-      AppLogger.error('Failed reading run log entries from box: $e', error: e, stackTrace: st, tag: 'RunLogService');
+      AppLogger.error(
+        'Failed reading run log entries from box: $e',
+        error: e,
+        stackTrace: st,
+        tag: 'RunLogService',
+      );
     }
   }
 
@@ -138,7 +143,10 @@ class RunLogService {
       if (raw == null) return null;
       return RunLogEntry.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (e) {
-      AppLogger.warning('Failed to deserialize run log entry $id: $e', tag: 'RunLogService');
+      AppLogger.warning(
+        'Failed to deserialize run log entry $id: $e',
+        tag: 'RunLogService',
+      );
       return null;
     }
   }

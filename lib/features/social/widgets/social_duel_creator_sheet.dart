@@ -65,9 +65,7 @@ Future<void> showCreateDuelSheet(
                 // Opponent Picker
                 Text(
                   'Opponent runner',
-                  style: AppText.label.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.label.copyWith(color: AppColors.textMuted),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 if (friends.isNotEmpty)
@@ -119,9 +117,7 @@ Future<void> showCreateDuelSheet(
                 // Target Type Selector
                 Text(
                   'Metric',
-                  style: AppText.label.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.label.copyWith(color: AppColors.textMuted),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 Row(
@@ -171,9 +167,7 @@ Future<void> showCreateDuelSheet(
                 // Target Preset Chips
                 Text(
                   'Goal target',
-                  style: AppText.label.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.label.copyWith(color: AppColors.textMuted),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 Wrap(
@@ -238,9 +232,7 @@ Future<void> showCreateDuelSheet(
                 // XP Stake
                 Text(
                   'XP stake',
-                  style: AppText.label.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.label.copyWith(color: AppColors.textMuted),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 Wrap(

@@ -185,7 +185,10 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
         });
       }
     } catch (e) {
-      AppLogger.debug('Failed to fetch season standings: $e', tag: 'ProfileDialogs');
+      AppLogger.debug(
+        'Failed to fetch season standings: $e',
+        tag: 'ProfileDialogs',
+      );
       if (mounted) {
         setState(() {
           _serverTeams = [];
@@ -227,7 +230,10 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
           return;
         }
       } catch (e) {
-        AppLogger.debug('Team update offline fallback note: $e', tag: 'ProfileDialogs');
+        AppLogger.debug(
+          'Team update offline fallback note: $e',
+          tag: 'ProfileDialogs',
+        );
       }
 
       widget.profile.faction = sanitized;
@@ -501,9 +507,7 @@ void showStatDetailModal(
             children: [
               Text(
                 'Stats Summary',
-                style: AppText.labelSmall.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
               ),
               Text(
                 value,

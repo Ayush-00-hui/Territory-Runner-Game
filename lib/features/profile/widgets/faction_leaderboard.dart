@@ -280,9 +280,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                 const SizedBox(height: AppSpacing.s8),
                 Text(
                   _errorMessage!,
-                  style: AppText.bodySmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.bodySmall.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ],
@@ -501,17 +499,13 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
             const SizedBox(height: AppSpacing.s10),
             Text(
               emptyTitle,
-              style: AppText.titleSmall.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppText.titleSmall.copyWith(color: AppColors.textPrimary),
             ),
             const SizedBox(height: AppSpacing.s4),
             Text(
               emptySubtitle,
               textAlign: TextAlign.center,
-              style: AppText.caption.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.caption.copyWith(color: AppColors.textMuted),
             ),
           ],
         ),
@@ -598,9 +592,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
       rankColor = AppColors.textMuted;
       rankIcon = Text(
         '#${entry.rank}',
-        style: AppText.statSmall.copyWith(
-          color: rankColor,
-        ),
+        style: AppText.statSmall.copyWith(color: rankColor),
       );
     }
 
@@ -679,9 +671,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                 const SizedBox(height: 2),
                 Text(
                   '${entry.faction.isNotEmpty ? "${entry.faction} • " : ""}Lvl ${entry.level}',
-                  style: AppText.caption.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.caption.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ),
@@ -701,9 +691,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
               const SizedBox(height: 2),
               Text(
                 'Controlled',
-                style: AppText.labelSmall.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
               ),
             ],
           ),

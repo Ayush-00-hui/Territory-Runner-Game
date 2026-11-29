@@ -20,11 +20,7 @@ import 'package:territory_runner/features/training/training_plans_sheet.dart';
 Widget wrapWithTheme(Widget child) {
   return MaterialApp(
     theme: AppTheme.darkTheme,
-    home: Scaffold(
-      body: SingleChildScrollView(
-        child: child,
-      ),
-    ),
+    home: Scaffold(body: SingleChildScrollView(child: child)),
   );
 }
 
@@ -99,10 +95,7 @@ void main() {
       final emptyService = FakeSavedLoopService(const []);
       await tester.pumpWidget(
         wrapWithTheme(
-          SavedLoopsSheet(
-            loopService: emptyService,
-            onStartLoop: (_) {},
-          ),
+          SavedLoopsSheet(loopService: emptyService, onStartLoop: (_) {}),
         ),
       );
       await tester.pump();
@@ -111,32 +104,35 @@ void main() {
       expect(find.text('No saved loops yet'), findsOneWidget);
     });
 
-    testWidgets('F1: SavedLoopsSheet renders populated list and triggers callback',
-        (tester) async {
-      SavedLoop? startedLoop;
-      final populatedService = FakeSavedLoopService([testLoop]);
+    testWidgets(
+      'F1: SavedLoopsSheet renders populated list and triggers callback',
+      (tester) async {
+        SavedLoop? startedLoop;
+        final populatedService = FakeSavedLoopService([testLoop]);
 
-      await tester.pumpWidget(
-        wrapWithTheme(
-          SavedLoopsSheet(
-            loopService: populatedService,
-            onStartLoop: (loop) => startedLoop = loop,
+        await tester.pumpWidget(
+          wrapWithTheme(
+            SavedLoopsSheet(
+              loopService: populatedService,
+              onStartLoop: (loop) => startedLoop = loop,
+            ),
           ),
-        ),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
 
-      expect(find.text('River Trail Loop'), findsOneWidget);
-      expect(find.text('Run this loop'), findsOneWidget);
+        expect(find.text('River Trail Loop'), findsOneWidget);
+        expect(find.text('Run this loop'), findsOneWidget);
 
-      await tester.tap(find.text('Run this loop'));
-      await tester.pump();
-      expect(startedLoop?.id, equals(testLoop.id));
-    });
+        await tester.tap(find.text('Run this loop'));
+        await tester.pump();
+        expect(startedLoop?.id, equals(testLoop.id));
+      },
+    );
 
-    testWidgets('F2: TrainingPlansSheet renders plans and enrollment action',
-        (tester) async {
+    testWidgets('F2: TrainingPlansSheet renders plans and enrollment action', (
+      tester,
+    ) async {
       final trainingService = FakeTrainingPlanService();
       bool planChanged = false;
 
@@ -162,8 +158,9 @@ void main() {
       expect(planChanged, isTrue);
     });
 
-    testWidgets('F4: WeeklyRecapCard renders real weekly summary metrics',
-        (tester) async {
+    testWidgets('F4: WeeklyRecapCard renders real weekly summary metrics', (
+      tester,
+    ) async {
       final now = DateTime.now();
       final mockRecap = WeeklyRecap(
         weekStart: now.subtract(const Duration(days: 6)),
@@ -182,11 +179,7 @@ void main() {
       final recapService = FakeWeeklyRecapService(mockRecap);
 
       await tester.pumpWidget(
-        wrapWithTheme(
-          WeeklyRecapCard(
-            recapService: recapService,
-          ),
-        ),
+        wrapWithTheme(WeeklyRecapCard(recapService: recapService)),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
@@ -199,13 +192,10 @@ void main() {
       expect(find.text('92%'), findsOneWidget);
     });
 
-    testWidgets('F5: CityExplorationSheet renders fog-of-war summary',
-        (tester) async {
-      await tester.pumpWidget(
-        wrapWithTheme(
-          const CityExplorationSheet(),
-        ),
-      );
+    testWidgets('F5: CityExplorationSheet renders fog-of-war summary', (
+      tester,
+    ) async {
+      await tester.pumpWidget(wrapWithTheme(const CityExplorationSheet()));
       await tester.pump();
 
       expect(find.text('METROPOLITAN EXPLORATION'), findsOneWidget);
@@ -215,19 +205,16 @@ void main() {
       expect(find.text('Incursions Repelled'), findsOneWidget);
     });
 
-    testWidgets('F6: AchievementsSheet renders milestones and progress bars',
-        (tester) async {
+    testWidgets('F6: AchievementsSheet renders milestones and progress bars', (
+      tester,
+    ) async {
       final progressList = TieredAchievement.standardCatalog
           .map((ach) => ach.evaluate(25.0))
           .toList();
       final achService = FakeTieredAchievementService(progressList);
 
       await tester.pumpWidget(
-        wrapWithTheme(
-          AchievementsSheet(
-            achievementService: achService,
-          ),
-        ),
+        wrapWithTheme(AchievementsSheet(achievementService: achService)),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));

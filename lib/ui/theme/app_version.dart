@@ -41,7 +41,10 @@ class AppVersion {
         _buildNumber = info.buildNumber;
       }
     } catch (e) {
-      AppLogger.debug('PackageInfo unavailable; using default app version: $e', tag: 'AppVersion');
+      AppLogger.debug(
+        'PackageInfo unavailable; using default app version: $e',
+        tag: 'AppVersion',
+      );
     }
   }
 

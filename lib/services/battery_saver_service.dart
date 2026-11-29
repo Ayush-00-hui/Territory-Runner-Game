@@ -44,7 +44,10 @@ class BatterySaverService {
       isBatterySaverNotifier.value = enabled;
       _isInitialized = true;
     } catch (e) {
-      AppLogger.debug('SharedPreferences unavailable during init, using in-memory defaults: $e', tag: 'BatterySaverService');
+      AppLogger.debug(
+        'SharedPreferences unavailable during init, using in-memory defaults: $e',
+        tag: 'BatterySaverService',
+      );
       // In-memory fallback for test environments
       _isInitialized = true;
     }
@@ -60,7 +63,10 @@ class BatterySaverService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_prefBatterySaverKey, enabled);
     } catch (e) {
-      AppLogger.warning('Failed to persist battery saver setting: $e', tag: 'BatterySaverService');
+      AppLogger.warning(
+        'Failed to persist battery saver setting: $e',
+        tag: 'BatterySaverService',
+      );
     }
   }
 

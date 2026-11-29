@@ -64,9 +64,7 @@ class MapRivalLayer extends StatelessWidget {
                     runner.username,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppText.micro.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
+                    style: AppText.micro.copyWith(color: AppColors.textPrimary),
                   ),
                 ),
                 const SizedBox(height: 2),

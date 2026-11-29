@@ -96,9 +96,7 @@ class RunRecoveryDialog extends StatelessWidget {
                 ),
                 Text(
                   '${snapshot.coordinates.length} GPS Points',
-                  style: AppText.caption.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.caption.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ),

@@ -101,7 +101,9 @@ class _AvatarWidgetState extends State<AvatarWidget>
             avatar: effectiveAvatar,
             progress: reduceMotion ? 0.0 : _strideController.value,
             isReadyPose:
-                effectiveAvatar.isReadyPose || !widget.isRunning || reduceMotion,
+                effectiveAvatar.isReadyPose ||
+                !widget.isRunning ||
+                reduceMotion,
           ),
         ),
       );

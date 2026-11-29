@@ -133,13 +133,19 @@ class ElevationGradePipeline {
       _barometerSubscription = stream.listen(
         _onBarometerEvent,
         onError: (e) {
-          AppLogger.debug('Barometer stream error: $e', tag: 'ElevationInclineService');
+          AppLogger.debug(
+            'Barometer stream error: $e',
+            tag: 'ElevationInclineService',
+          );
           _isBarometerActive = false;
         },
         cancelOnError: false,
       );
     } catch (e) {
-      AppLogger.debug('Barometer hardware unavailable: $e', tag: 'ElevationInclineService');
+      AppLogger.debug(
+        'Barometer hardware unavailable: $e',
+        tag: 'ElevationInclineService',
+      );
       _isBarometerActive = false;
     }
   }

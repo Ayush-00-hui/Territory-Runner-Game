@@ -320,9 +320,7 @@ class _StatItem extends StatelessWidget {
       children: [
         Text(
           label,
-          style: AppText.caption.copyWith(
-            color: AppColors.textMuted,
-          ),
+          style: AppText.caption.copyWith(color: AppColors.textMuted),
         ),
         const SizedBox(height: 2),
         Text(
@@ -362,9 +360,7 @@ class _GhostEmptyStateCard extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: AppText.bodySmall.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.bodySmall.copyWith(color: AppColors.textMuted),
             ),
           ),
         ],

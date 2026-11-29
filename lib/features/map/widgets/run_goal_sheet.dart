@@ -334,9 +334,7 @@ class _RunGoalSheetState extends State<RunGoalSheet>
               const SizedBox(height: AppSpacing.s4),
               Text(
                 prediction.sourceLabel,
-                style: AppText.caption.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.caption.copyWith(color: AppColors.textMuted),
               ),
               const SizedBox(height: AppSpacing.s10),
               Row(

@@ -642,7 +642,10 @@ class ApiClient {
     try {
       return jsonDecode(body) as Map<String, dynamic>;
     } catch (e) {
-      AppLogger.debug('Error response body is not JSON ($e): $body', tag: 'ApiClient');
+      AppLogger.debug(
+        'Error response body is not JSON ($e): $body',
+        tag: 'ApiClient',
+      );
       return {'error': 'UNKNOWN', 'detail': body};
     }
   }
@@ -764,7 +767,10 @@ class ApiClient {
     try {
       data = jsonDecode(response.body) as Map<String, dynamic>?;
     } catch (e) {
-      AppLogger.debug('Friend request response was not JSON: ${response.body}', tag: 'ApiClient');
+      AppLogger.debug(
+        'Friend request response was not JSON: ${response.body}',
+        tag: 'ApiClient',
+      );
     }
     final errorMsg =
         data?['detail'] as String? ??

@@ -28,7 +28,10 @@ Future<void> showFriendRequestsInboxSheet(
       if (resolvedName.isEmpty) resolvedName = profile.username;
       if (resolvedId.isEmpty) resolvedId = profile.displayRunnerId;
     } catch (e) {
-      AppLogger.debug('Friend requests sheet profile lookup note: $e', tag: 'FriendRequestsInbox');
+      AppLogger.debug(
+        'Friend requests sheet profile lookup note: $e',
+        tag: 'FriendRequestsInbox',
+      );
     }
   }
 
@@ -148,7 +151,10 @@ class _FriendRequestsInboxContentState
       });
       await SocialHubCache.saveCachedRequests(fetched);
     } catch (e) {
-      AppLogger.warning('Failed to fetch friend requests: $e', tag: 'FriendRequestsInbox');
+      AppLogger.warning(
+        'Failed to fetch friend requests: $e',
+        tag: 'FriendRequestsInbox',
+      );
       if (!mounted) return;
       setState(() {
         _isSyncing = false;

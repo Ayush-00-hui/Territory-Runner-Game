@@ -37,23 +37,26 @@ class BoxQuarantineService {
 
     try {
       final completer = Completer<Box<T>>();
-      runZonedGuarded(() async {
-        try {
-          final box = await Hive.openBox<T>(
-            boxName,
-            encryptionCipher: cipher,
-            crashRecovery: crashRecovery,
-          );
-          if (!completer.isCompleted) completer.complete(box);
-        } catch (e, st) {
-          if (!completer.isCompleted) completer.completeError(e, st);
-        }
-      }, (error, stackTrace) {
-        // Swallow unhandled zone error originating from Hive's orphaned _openingBoxes completer
-        if (!completer.isCompleted) {
-          completer.completeError(error, stackTrace);
-        }
-      });
+      runZonedGuarded(
+        () async {
+          try {
+            final box = await Hive.openBox<T>(
+              boxName,
+              encryptionCipher: cipher,
+              crashRecovery: crashRecovery,
+            );
+            if (!completer.isCompleted) completer.complete(box);
+          } catch (e, st) {
+            if (!completer.isCompleted) completer.completeError(e, st);
+          }
+        },
+        (error, stackTrace) {
+          // Swallow unhandled zone error originating from Hive's orphaned _openingBoxes completer
+          if (!completer.isCompleted) {
+            completer.completeError(error, stackTrace);
+          }
+        },
+      );
       return await completer.future;
     } catch (error, stackTrace) {
       AppLogger.error(
@@ -66,7 +69,8 @@ class BoxQuarantineService {
       await _quarantineBoxFiles(boxName, directoryPath: directoryPath);
 
       // Notify reactive listeners so a calm, informative notice can be shown.
-      final updated = Set<String>.from(quarantinedBoxesNotifier.value)..add(boxName);
+      final updated = Set<String>.from(quarantinedBoxesNotifier.value)
+        ..add(boxName);
       quarantinedBoxesNotifier.value = updated;
 
       // Retry opening - now with fresh clean storage
@@ -110,7 +114,10 @@ class BoxQuarantineService {
           tag: 'BoxQuarantineService',
         );
       } catch (e) {
-        AppLogger.debug('File rename failed, falling back to copy+delete: $e', tag: 'BoxQuarantineService');
+        AppLogger.debug(
+          'File rename failed, falling back to copy+delete: $e',
+          tag: 'BoxQuarantineService',
+        );
         // Fallback for cross-device or permission quirks
         await hiveFile.copy(bakPath);
         await hiveFile.delete();
@@ -122,7 +129,10 @@ class BoxQuarantineService {
       try {
         await compFile.rename(compBakPath);
       } catch (e) {
-        AppLogger.debug('Compacted file rename failed, falling back to copy+delete: $e', tag: 'BoxQuarantineService');
+        AppLogger.debug(
+          'Compacted file rename failed, falling back to copy+delete: $e',
+          tag: 'BoxQuarantineService',
+        );
         await compFile.copy(compBakPath);
         await compFile.delete();
       }
@@ -132,7 +142,10 @@ class BoxQuarantineService {
       try {
         await lockFile.delete();
       } catch (e) {
-        AppLogger.debug('Could not delete stale lock file ${lockFile.path}: $e', tag: 'BoxQuarantineService');
+        AppLogger.debug(
+          'Could not delete stale lock file ${lockFile.path}: $e',
+          tag: 'BoxQuarantineService',
+        );
       }
     }
   }
@@ -149,14 +162,20 @@ class BoxQuarantineService {
         return homePath;
       }
     } catch (e) {
-      AppLogger.debug('Could not read Hive.homePath: $e', tag: 'BoxQuarantineService');
+      AppLogger.debug(
+        'Could not read Hive.homePath: $e',
+        tag: 'BoxQuarantineService',
+      );
     }
 
     try {
       final docsDir = await getApplicationDocumentsDirectory();
       return docsDir.path;
     } catch (e) {
-      AppLogger.debug('Could not resolve getApplicationDocumentsDirectory: $e', tag: 'BoxQuarantineService');
+      AppLogger.debug(
+        'Could not resolve getApplicationDocumentsDirectory: $e',
+        tag: 'BoxQuarantineService',
+      );
       return null;
     }
   }
@@ -175,8 +194,10 @@ class BoxQuarantineService {
     return dir
         .listSync()
         .whereType<File>()
-        .where((f) =>
-            f.path.contains('$boxName.corrupted.') && f.path.endsWith('.bak'))
+        .where(
+          (f) =>
+              f.path.contains('$boxName.corrupted.') && f.path.endsWith('.bak'),
+        )
         .toList();
   }
 }

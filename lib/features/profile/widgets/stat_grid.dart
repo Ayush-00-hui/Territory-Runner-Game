@@ -274,9 +274,7 @@ class ProfileStatCard extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 title,
-                style: AppText.labelSmall.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
               ),
             ),
           ],

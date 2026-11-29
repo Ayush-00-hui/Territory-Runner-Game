@@ -269,7 +269,10 @@ class SocialSquadTab extends StatelessWidget {
               try {
                 await SharePlus.instance.share(ShareParams(text: inviteText));
               } catch (e) {
-                AppLogger.debug('System share sheet note ($e), falling back to clipboard copy', tag: 'SocialSquadTab');
+                AppLogger.debug(
+                  'System share sheet note ($e), falling back to clipboard copy',
+                  tag: 'SocialSquadTab',
+                );
                 await Clipboard.setData(ClipboardData(text: inviteText));
                 AppToast.showGlobal(
                   'Invite copied to clipboard!',

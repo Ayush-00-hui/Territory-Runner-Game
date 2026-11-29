@@ -65,7 +65,10 @@ class TileCacheService {
           try {
             entity.deleteSync(recursive: true);
           } catch (e) {
-            AppLogger.debug('Failed to delete cached tile entity $entity: $e', tag: 'TileCacheService');
+            AppLogger.debug(
+              'Failed to delete cached tile entity $entity: $e',
+              tag: 'TileCacheService',
+            );
           }
         }
       }
@@ -235,7 +238,10 @@ class TileCacheService {
             newlySaved++;
           }
         } catch (e) {
-          AppLogger.debug('Pre-cache tile download note ($z/$x/$y): $e', tag: 'TileCacheService');
+          AppLogger.debug(
+            'Pre-cache tile download note ($z/$x/$y): $e',
+            tag: 'TileCacheService',
+          );
         }
       }
 
@@ -259,7 +265,10 @@ class TileCacheService {
       }
       return count;
     } catch (e) {
-      AppLogger.warning('Failed reading cached tile count: $e', tag: 'TileCacheService');
+      AppLogger.warning(
+        'Failed reading cached tile count: $e',
+        tag: 'TileCacheService',
+      );
       return 0;
     }
   }
@@ -277,7 +286,10 @@ class TileCacheService {
       }
       return totalBytes;
     } catch (e) {
-      AppLogger.warning('Failed reading cache size bytes: $e', tag: 'TileCacheService');
+      AppLogger.warning(
+        'Failed reading cache size bytes: $e',
+        tag: 'TileCacheService',
+      );
       return 0;
     }
   }
@@ -376,7 +388,10 @@ class _OfflineFirstImageProvider
         lastModified = await file.lastModified();
         cachedBytes = await file.readAsBytes();
       } catch (e) {
-        AppLogger.debug('Could not read cached tile $file: $e', tag: 'TileCacheService');
+        AppLogger.debug(
+          'Could not read cached tile $file: $e',
+          tag: 'TileCacheService',
+        );
         hasCachedFile = false;
         cachedBytes = null;
       }
@@ -423,13 +438,19 @@ class _OfflineFirstImageProvider
         try {
           await file.setLastModified(DateTime.now());
         } catch (e) {
-          AppLogger.debug('Could not touch tile lastModified: $e', tag: 'TileCacheService');
+          AppLogger.debug(
+            'Could not touch tile lastModified: $e',
+            tag: 'TileCacheService',
+          );
         }
         final buffer = await ui.ImmutableBuffer.fromUint8List(cachedBytes);
         return await decode(buffer);
       }
     } catch (e) {
-      AppLogger.debug('Network tile fetch failed ($url): $e, serving cache fallback', tag: 'TileCacheService');
+      AppLogger.debug(
+        'Network tile fetch failed ($url): $e, serving cache fallback',
+        tag: 'TileCacheService',
+      );
       // Network failed or timed out: fall back to cached tile if available
       if (cachedBytes != null && cachedBytes.isNotEmpty) {
         final buffer = await ui.ImmutableBuffer.fromUint8List(cachedBytes);

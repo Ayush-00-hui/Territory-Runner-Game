@@ -39,7 +39,10 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
     try {
       await _service.refresh();
     } catch (e) {
-      AppLogger.debug('Crew refresh offline fallback note: $e', tag: 'RunnerCrewView');
+      AppLogger.debug(
+        'Crew refresh offline fallback note: $e',
+        tag: 'RunnerCrewView',
+      );
     }
   }
 
@@ -49,7 +52,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
       builder: (ctx) => _CreateTeamDialog(
         onCreate: (name) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.createCrew(name);
             AppToast.showGlobal(
               'Team created successfully! Invite teammates with your code.',
@@ -60,8 +63,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
               'Could not create team: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );
@@ -73,7 +75,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
       builder: (ctx) => _JoinTeamDialog(
         onJoin: (code) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.joinCrew(code);
             AppToast.showGlobal(
               'Joined team successfully!',
@@ -84,8 +86,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
               'Could not join team: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );
@@ -97,7 +98,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
       builder: (ctx) => _SetGoalDialog(
         onSave: (type, target) async {
           Navigator.pop(ctx);
-                    try {
+          try {
             await _service.setCrewGoal(type, target);
             AppToast.showGlobal(
               'Weekly target updated!',
@@ -108,8 +109,7 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
               'Could not set target: ',
               type: AppToastType.error,
             );
-          } finally {
-                      }
+          } finally {}
         },
       ),
     );

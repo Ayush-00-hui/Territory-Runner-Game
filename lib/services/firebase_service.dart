@@ -318,7 +318,10 @@ class FirebaseService {
             .get();
         return snapshot.docs.map((doc) => doc.data()).toList();
       } catch (e) {
-        AppLogger.debug('totalTerritoriesClaimed index fallback to totalHexesClaimed: $e', tag: 'FirebaseService');
+        AppLogger.debug(
+          'totalTerritoriesClaimed index fallback to totalHexesClaimed: $e',
+          tag: 'FirebaseService',
+        );
         final fallbackSnapshot = await _firestore!
             .collection('users')
             .orderBy('totalHexesClaimed', descending: true)

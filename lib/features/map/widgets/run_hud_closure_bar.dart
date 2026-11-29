@@ -166,7 +166,9 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                               style: AppText.micro.copyWith(
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w700,
-                                fontFeatures: const [FontFeature.tabularFigures()],
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                               ),
                             ),
                           ),

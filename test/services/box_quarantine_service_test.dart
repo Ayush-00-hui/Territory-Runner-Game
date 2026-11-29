@@ -37,11 +37,16 @@ void main() {
     await box1.put('run_1', '{"id":"run_1","points":100}');
     await box1.close();
 
-    final hiveFile = File('${tempDir.path}${Platform.pathSeparator}$boxName.hive');
+    final hiveFile = File(
+      '${tempDir.path}${Platform.pathSeparator}$boxName.hive',
+    );
     expect(await hiveFile.exists(), isTrue);
 
     // 2. Corrupt the file with invalid/damaged bytes (simulating disk bit rot or key mismatch)
-    await hiveFile.writeAsBytes(Uint8List.fromList([0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02, 0x03, 0x04]), mode: FileMode.writeOnly);
+    await hiveFile.writeAsBytes(
+      Uint8List.fromList([0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02, 0x03, 0x04]),
+      mode: FileMode.writeOnly,
+    );
     final corruptedBytes = await hiveFile.readAsBytes();
 
     // 3. safeOpenBox should quarantine the file to .bak and open a fresh box
@@ -59,36 +64,79 @@ void main() {
     // 4. Verify that the original corrupted file was NOT lost - a .bak quarantine file exists with original bytes
     final bakFiles = tempDir
         .listSync()
-        .where((f) => f.path.contains('$boxName.corrupted.') && f.path.endsWith('.bak'))
+        .where(
+          (f) =>
+              f.path.contains('$boxName.corrupted.') && f.path.endsWith('.bak'),
+        )
         .toList();
-    expect(bakFiles.length, 1, reason: 'Exactly one quarantine .bak file should exist');
+    expect(
+      bakFiles.length,
+      1,
+      reason: 'Exactly one quarantine .bak file should exist',
+    );
 
     final quarantinedBytes = await File(bakFiles.first.path).readAsBytes();
-    expect(quarantinedBytes, equals(corruptedBytes), reason: 'Quarantined file must preserve original disk bytes');
+    expect(
+      quarantinedBytes,
+      equals(corruptedBytes),
+      reason: 'Quarantined file must preserve original disk bytes',
+    );
 
     // 5. Verify quarantine notification state
-    expect(BoxQuarantineService.quarantinedBoxesNotifier.value.contains(boxName), isTrue);
+    expect(
+      BoxQuarantineService.quarantinedBoxesNotifier.value.contains(boxName),
+      isTrue,
+    );
   });
 
-  test('RunLogService recovers gracefully when box file is corrupted on disk', () async {
-    final hiveFile = File('${tempDir.path}${Platform.pathSeparator}${RunLogService.boxName}.hive');
-    await hiveFile.writeAsBytes([0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02], mode: FileMode.writeOnly);
+  test(
+    'RunLogService recovers gracefully when box file is corrupted on disk',
+    () async {
+      final hiveFile = File(
+        '${tempDir.path}${Platform.pathSeparator}${RunLogService.boxName}.hive',
+      );
+      await hiveFile.writeAsBytes([
+        0xDE,
+        0xAD,
+        0xBE,
+        0xEF,
+        0x01,
+        0x02,
+      ], mode: FileMode.writeOnly);
 
-    final service = RunLogService();
-    // init() should not throw, should quarantine the file, and should initialize clean
-    await service.init();
-    expect(service.runsNotifier.value, isEmpty);
+      final service = RunLogService();
+      // init() should not throw, should quarantine the file, and should initialize clean
+      await service.init();
+      expect(service.runsNotifier.value, isEmpty);
 
-    final bakFiles = tempDir
-        .listSync()
-        .where((f) => f.path.contains('${RunLogService.boxName}.corrupted.') && f.path.endsWith('.bak'))
-        .toList();
-    expect(bakFiles.isNotEmpty, isTrue, reason: 'Corrupted run log box should be quarantined');
-  });
+      final bakFiles = tempDir
+          .listSync()
+          .where(
+            (f) =>
+                f.path.contains('${RunLogService.boxName}.corrupted.') &&
+                f.path.endsWith('.bak'),
+          )
+          .toList();
+      expect(
+        bakFiles.isNotEmpty,
+        isTrue,
+        reason: 'Corrupted run log box should be quarantined',
+      );
+    },
+  );
 
   test('RunRecoveryService recovers gracefully when box file is corrupted on disk', () async {
-    final hiveFile = File('${tempDir.path}${Platform.pathSeparator}${RunRecoveryService.boxName}.hive');
-    await hiveFile.writeAsBytes([0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02], mode: FileMode.writeOnly);
+    final hiveFile = File(
+      '${tempDir.path}${Platform.pathSeparator}${RunRecoveryService.boxName}.hive',
+    );
+    await hiveFile.writeAsBytes([
+      0xDE,
+      0xAD,
+      0xBE,
+      0xEF,
+      0x01,
+      0x02,
+    ], mode: FileMode.writeOnly);
 
     final service = RunRecoveryService();
     await service.init();
@@ -97,8 +145,16 @@ void main() {
 
     final bakFiles = tempDir
         .listSync()
-        .where((f) => f.path.contains('${RunRecoveryService.boxName}.corrupted.') && f.path.endsWith('.bak'))
+        .where(
+          (f) =>
+              f.path.contains('${RunRecoveryService.boxName}.corrupted.') &&
+              f.path.endsWith('.bak'),
+        )
         .toList();
-    expect(bakFiles.isNotEmpty, isTrue, reason: 'Corrupted recovery box should be quarantined');
+    expect(
+      bakFiles.isNotEmpty,
+      isTrue,
+      reason: 'Corrupted recovery box should be quarantined',
+    );
   });
 }

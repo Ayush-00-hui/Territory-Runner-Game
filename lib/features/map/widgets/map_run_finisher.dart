@@ -194,7 +194,12 @@ Future<void> handleFinishRun({
           );
         }
       } catch (e, stack) {
-        AppLogger.warning('Preflight anti-cheat anomaly check failed', error: e, stackTrace: stack, tag: 'MapRunFinisher');
+        AppLogger.warning(
+          'Preflight anti-cheat anomaly check failed',
+          error: e,
+          stackTrace: stack,
+          tag: 'MapRunFinisher',
+        );
       }
     }
     (syncQueueService ?? SyncQueueService()).enqueueRun(

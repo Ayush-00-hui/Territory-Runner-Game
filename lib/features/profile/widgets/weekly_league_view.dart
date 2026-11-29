@@ -36,7 +36,8 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
     _apiClient = widget.apiClient ?? ApiClient();
     if (widget.initialStanding != null) {
       _standing = widget.initialStanding;
-      _remainingSecondsNotifier.value = widget.initialStanding!.secondsUntilReset;
+      _remainingSecondsNotifier.value =
+          widget.initialStanding!.secondsUntilReset;
       _startCountdown();
     } else {
       _fetchLeagueStandings();
@@ -356,9 +357,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 'Resets Monday 00:00 UTC',
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.right,
-                style: AppText.caption.copyWith(
-                  color: AppColors.textMuted,
-                ),
+                style: AppText.caption.copyWith(color: AppColors.textMuted),
               ),
             ),
           ],
@@ -522,9 +521,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 ),
                 Text(
                   participant.faction,
-                  style: AppText.caption.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.caption.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ),

@@ -72,7 +72,12 @@ class DailyQuestService {
       await prefs.setInt(key, prev + count);
       revisionNotifier.value++;
     } catch (e, stack) {
-      AppLogger.warning('Failed to record new blocks today', error: e, stackTrace: stack, tag: 'DailyQuestService');
+      AppLogger.warning(
+        'Failed to record new blocks today',
+        error: e,
+        stackTrace: stack,
+        tag: 'DailyQuestService',
+      );
     }
   }
 
@@ -84,7 +89,12 @@ class DailyQuestService {
       await prefs.setBool(key, true);
       revisionNotifier.value++;
     } catch (e, stack) {
-      AppLogger.warning('Failed to record new blocks today', error: e, stackTrace: stack, tag: 'DailyQuestService');
+      AppLogger.warning(
+        'Failed to record new blocks today',
+        error: e,
+        stackTrace: stack,
+        tag: 'DailyQuestService',
+      );
     }
   }
 
@@ -279,7 +289,12 @@ class DailyQuestService {
         claimedIds = (jsonDecode(rawClaimed) as List).cast<String>().toSet();
       }
     } catch (e, stack) {
-      AppLogger.warning('Failed to load today quest preferences', error: e, stackTrace: stack, tag: 'DailyQuestService');
+      AppLogger.warning(
+        'Failed to load today quest preferences',
+        error: e,
+        stackTrace: stack,
+        tag: 'DailyQuestService',
+      );
     }
 
     return getTodayQuestsSync(

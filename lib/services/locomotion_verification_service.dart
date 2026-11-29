@@ -140,7 +140,10 @@ class LocomotionVerificationService {
 
       _isModelLoaded = true;
     } catch (e) {
-      AppLogger.debug('Locomotion metadata load notice (using calibrated defaults): $e', tag: 'LocomotionVerificationService');
+      AppLogger.debug(
+        'Locomotion metadata load notice (using calibrated defaults): $e',
+        tag: 'LocomotionVerificationService',
+      );
       _isModelLoaded = true;
     }
   }

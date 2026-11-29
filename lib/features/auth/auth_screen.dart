@@ -293,7 +293,11 @@ class _AuthScreenState extends State<AuthScreen> {
           const Duration(seconds: 2),
         );
       } catch (e) {
-        AppLogger.warning('Guest anonymous sign in timed out or failed; continuing offline', error: e, tag: 'AuthScreen');
+        AppLogger.warning(
+          'Guest anonymous sign in timed out or failed; continuing offline',
+          error: e,
+          tag: 'AuthScreen',
+        );
       }
     }
     if (!mounted) return;

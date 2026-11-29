@@ -28,12 +28,7 @@ Widget wrapWith2xScale(Widget child) {
         textScaler: TextScaler.linear(2.0),
       ),
       child: Scaffold(
-        body: SingleChildScrollView(
-          child: SizedBox(
-            width: 390,
-            child: child,
-          ),
-        ),
+        body: SingleChildScrollView(child: SizedBox(width: 390, child: child)),
       ),
     ),
   );
@@ -135,37 +130,33 @@ void main() {
   ];
 
   group('Accessibility: Text Scale 2.0 Overflow Resilience', () {
-    testWidgets('Home: WeeklySummaryCard renders at 2.0x without overflow',
-        (tester) async {
+    testWidgets('Home: WeeklySummaryCard renders at 2.0x without overflow', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
         wrapWith2xScale(
-          WeeklySummaryCard(
-            profile: testProfile,
-            territories: [testTerritory],
-          ),
+          WeeklySummaryCard(profile: testProfile, territories: [testTerritory]),
         ),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Home: TodayWorkoutCard renders at 2.0x without overflow',
-        (tester) async {
+    testWidgets('Home: TodayWorkoutCard renders at 2.0x without overflow', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
-        wrapWith2xScale(
-          TodayWorkoutCard(
-            onStartWorkout: (_) {},
-          ),
-        ),
+        wrapWith2xScale(TodayWorkoutCard(onStartWorkout: (_) {})),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Map HUD: RunHud renders at 2.0x without overflow',
-        (tester) async {
+    testWidgets('Map HUD: RunHud renders at 2.0x without overflow', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
         MaterialApp(
@@ -210,33 +201,36 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Run Summary: SummaryStatsGrid renders at 2.0x without overflow',
-        (tester) async {
-      await tester.binding.setSurfaceSize(const Size(390, 844));
-      final controller = AnimationController(
-        vsync: const TestVSync(),
-        duration: const Duration(milliseconds: 300),
-      );
-      controller.value = 1.0;
+    testWidgets(
+      'Run Summary: SummaryStatsGrid renders at 2.0x without overflow',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        final controller = AnimationController(
+          vsync: const TestVSync(),
+          duration: const Duration(milliseconds: 300),
+        );
+        controller.value = 1.0;
 
-      await tester.pumpWidget(
-        wrapWith2xScale(
-          SummaryStatsGrid(
-            distanceKm: 7.82,
-            durationSeconds: 2450,
-            territoriesClaimed: 3,
-            effectiveArea: 14200,
-            countUpAnimation: controller,
-            realSplits: sampleSplits,
+        await tester.pumpWidget(
+          wrapWith2xScale(
+            SummaryStatsGrid(
+              distanceKm: 7.82,
+              durationSeconds: 2450,
+              territoriesClaimed: 3,
+              effectiveArea: 14200,
+              countUpAnimation: controller,
+              realSplits: sampleSplits,
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-    });
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('History: HistoryRunCard renders at 2.0x without overflow',
-        (tester) async {
+    testWidgets('History: HistoryRunCard renders at 2.0x without overflow', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
         wrapWith2xScale(
@@ -251,15 +245,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('History: SplitsTable renders at 2.0x without overflow',
-        (tester) async {
+    testWidgets('History: SplitsTable renders at 2.0x without overflow', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
         wrapWith2xScale(
-          SplitsTable(
-            splits: sampleSplits,
-            unit: DistanceUnit.metric,
-          ),
+          SplitsTable(splits: sampleSplits, unit: DistanceUnit.metric),
         ),
       );
       await tester.pumpAndSettle();

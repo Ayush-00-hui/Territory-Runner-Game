@@ -102,9 +102,7 @@ class SummaryStatsGrid extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppText.label.copyWith(
-            color: AppColors.textMuted,
-          ),
+          style: AppText.label.copyWith(color: AppColors.textMuted),
         ),
         const SizedBox(height: 3),
         FittedBox(

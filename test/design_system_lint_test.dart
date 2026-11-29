@@ -31,7 +31,8 @@ void main() {
       expect(
         violations,
         isEmpty,
-        reason: 'Zero-glow violation: colored/non-neutral BoxShadow found:\n${violations.join('\n')}',
+        reason:
+            'Zero-glow violation: colored/non-neutral BoxShadow found:\n${violations.join('\n')}',
       );
     });
 
@@ -65,7 +66,8 @@ void main() {
       expect(
         violations,
         isEmpty,
-        reason: 'Hardcoded fontSize violations found in UI code:\n${violations.take(15).join('\n')}\n...total ${violations.length} violations.',
+        reason:
+            'Hardcoded fontSize violations found in UI code:\n${violations.take(15).join('\n')}\n...total ${violations.length} violations.',
       );
     });
   });

@@ -94,7 +94,10 @@ class AtlasCoachService {
       _metadata = jsonDecode(metaStr) as Map<String, dynamic>;
       _isModelLoaded = true;
     } catch (e) {
-      AppLogger.debug('Atlas coach metadata not found in bundle, using default rules: $e', tag: 'AtlasCoachService');
+      AppLogger.debug(
+        'Atlas coach metadata not found in bundle, using default rules: $e',
+        tag: 'AtlasCoachService',
+      );
       _isModelLoaded = true;
     }
   }

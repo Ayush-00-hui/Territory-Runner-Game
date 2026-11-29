@@ -31,7 +31,10 @@ class AvatarService {
           _box = await Hive.openBox<String>(boxName);
         }
       } catch (e) {
-        AppLogger.warning('Avatar box init fallback ($e)', tag: 'AvatarService');
+        AppLogger.warning(
+          'Avatar box init fallback ($e)',
+          tag: 'AvatarService',
+        );
       }
     }
 
@@ -81,7 +84,10 @@ class AvatarService {
     try {
       await _box?.put(currentAvatarKey, avatarNotifier.value.serialize());
     } catch (e) {
-      AppLogger.warning('Failed to save avatar to disk: $e', tag: 'AvatarService');
+      AppLogger.warning(
+        'Failed to save avatar to disk: $e',
+        tag: 'AvatarService',
+      );
     }
   }
 

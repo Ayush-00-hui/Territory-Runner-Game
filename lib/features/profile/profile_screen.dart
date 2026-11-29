@@ -75,7 +75,11 @@ class _ProfilePageState extends State<ProfilePage>
     try {
       return _territoryService.getProfile();
     } catch (e) {
-      AppLogger.warning('Failed to resolve profile from TerritoryService', error: e, tag: 'ProfileScreen');
+      AppLogger.warning(
+        'Failed to resolve profile from TerritoryService',
+        error: e,
+        tag: 'ProfileScreen',
+      );
       return null;
     }
   }

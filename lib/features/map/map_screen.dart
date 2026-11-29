@@ -131,7 +131,10 @@ class _MapScreenState extends State<MapScreen>
     try {
       return Provider.of<MapRunController>(context, listen: false);
     } catch (e) {
-      AppLogger.debug('Provider lookup not found, using local controller fallback: $e', tag: 'MapScreen');
+      AppLogger.debug(
+        'Provider lookup not found, using local controller fallback: $e',
+        tag: 'MapScreen',
+      );
       return _localController ??= MapRunController();
     }
   }
@@ -357,14 +360,20 @@ class _MapScreenState extends State<MapScreen>
             zoomTween.evaluate(curved),
           );
         } catch (e) {
-          AppLogger.debug('Animated camera frame move note: $e', tag: 'MapScreen');
+          AppLogger.debug(
+            'Animated camera frame move note: $e',
+            tag: 'MapScreen',
+          );
         }
       };
 
       curved.addListener(_cameraListener!);
       _cameraAnimationController.forward();
     } catch (e) {
-      AppLogger.debug('Animated camera move failed ($e), falling back to immediate move', tag: 'MapScreen');
+      AppLogger.debug(
+        'Animated camera move failed ($e), falling back to immediate move',
+        tag: 'MapScreen',
+      );
       try {
         _mapController.move(destLocation, destZoom);
       } catch (err) {
@@ -435,7 +444,10 @@ class _MapScreenState extends State<MapScreen>
         _refreshTerritoryCache();
       }
     } catch (e) {
-      AppLogger.debug('Remote territory fetch note (offline/unauthenticated): $e', tag: 'MapScreen');
+      AppLogger.debug(
+        'Remote territory fetch note (offline/unauthenticated): $e',
+        tag: 'MapScreen',
+      );
     }
   }
 
@@ -724,7 +736,10 @@ class _MapScreenState extends State<MapScreen>
     try {
       readController = context.read<MapRunController>();
     } catch (e) {
-      AppLogger.debug('context.read<MapRunController> note: $e', tag: 'MapScreen');
+      AppLogger.debug(
+        'context.read<MapRunController> note: $e',
+        tag: 'MapScreen',
+      );
     }
     controller = readController ?? (_localController ??= MapRunController());
 
@@ -791,19 +806,23 @@ class _MapScreenState extends State<MapScreen>
                 top: pad.top + 10,
                 left: 16,
                 right: 16,
-                child: Selector<MapRunController, ({double? accuracy, bool searching})>(
-                  selector: (_, c) => (
-                    accuracy: c.satelliteAccuracyMeters,
-                    searching: c.currentLocation == null,
-                  ),
-                  builder: (context, gpsState, _) {
-                    return MapTopBar(
-                      athleteName: athleteName,
-                      satelliteAccuracyMeters: gpsState.accuracy,
-                      isGpsSearching: gpsState.searching,
-                    );
-                  },
-                ),
+                child:
+                    Selector<
+                      MapRunController,
+                      ({double? accuracy, bool searching})
+                    >(
+                      selector: (_, c) => (
+                        accuracy: c.satelliteAccuracyMeters,
+                        searching: c.currentLocation == null,
+                      ),
+                      builder: (context, gpsState, _) {
+                        return MapTopBar(
+                          athleteName: athleteName,
+                          satelliteAccuracyMeters: gpsState.accuracy,
+                          isGpsSearching: gpsState.searching,
+                        );
+                      },
+                    ),
               ),
 
               // Incursion Alert & Sector Guardian HUD
@@ -842,7 +861,8 @@ class _MapScreenState extends State<MapScreen>
                             onOpenLayers: () => MapLayersSheet.show(
                               context: context,
                               onLocateNearestRival: () {
-                                final rivals = controller.activeRivalRunners.values;
+                                final rivals =
+                                    controller.activeRivalRunners.values;
                                 if (rivals.isEmpty) {
                                   AppToast.show(
                                     context,

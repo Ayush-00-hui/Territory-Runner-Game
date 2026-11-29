@@ -129,18 +129,14 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             // Contact Name
             Text(
               'Contact name',
-              style: AppText.labelSmall.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
             ),
             const SizedBox(height: 4),
             TextField(
               controller: _nameController,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.name],
-              style: AppText.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppText.bodyMedium.copyWith(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 hintText: 'e.g. Partner, Mom, Roommate',
                 hintStyle: const TextStyle(color: AppColors.textMuted),
@@ -161,9 +157,7 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             // Contact Phone
             Text(
               'Phone number (with country code)',
-              style: AppText.labelSmall.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
             ),
             const SizedBox(height: 4),
             TextField(
@@ -171,9 +165,7 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.telephoneNumber],
-              style: AppText.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppText.bodyMedium.copyWith(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 hintText: 'e.g. +1 555 123 4567',
                 hintStyle: const TextStyle(color: AppColors.textMuted),
@@ -194,9 +186,7 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             // SOS Message template
             Text(
               'Distress message preview',
-              style: AppText.labelSmall.copyWith(
-                color: AppColors.textMuted,
-              ),
+              style: AppText.labelSmall.copyWith(color: AppColors.textMuted),
             ),
             const SizedBox(height: 4),
             TextField(
@@ -204,9 +194,7 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
               maxLines: 2,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _save(),
-              style: AppText.bodySmall.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppText.bodySmall.copyWith(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.surface2,

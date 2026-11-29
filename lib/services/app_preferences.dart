@@ -259,7 +259,12 @@ class AppPreferences {
               )
               .toList();
         } catch (e, stack) {
-          AppLogger.warning('Failed to parse watchCalibrationSessions', error: e, stackTrace: stack, tag: 'AppPreferences');
+          AppLogger.warning(
+            'Failed to parse watchCalibrationSessions',
+            error: e,
+            stackTrace: stack,
+            tag: 'AppPreferences',
+          );
         }
       }
 
@@ -306,14 +311,20 @@ class AppPreferences {
   Future<void> toggleLeftHandedMode(bool enabled) async {
     _isLeftHandedMode = enabled;
     leftHandedModeNotifier.value = enabled;
-    await _safeSet(_prefLeftHandedKey, (prefs) => prefs.setBool(_prefLeftHandedKey, enabled));
+    await _safeSet(
+      _prefLeftHandedKey,
+      (prefs) => prefs.setBool(_prefLeftHandedKey, enabled),
+    );
   }
 
   /// Toggles persistent haptic feedback
   Future<void> toggleHaptics(bool enabled) async {
     _isHapticsEnabled = enabled;
     AppMotion.hapticsEnabled = enabled;
-    await _safeSet(_prefHapticsKey, (prefs) => prefs.setBool(_prefHapticsKey, enabled));
+    await _safeSet(
+      _prefHapticsKey,
+      (prefs) => prefs.setBool(_prefHapticsKey, enabled),
+    );
   }
 
   /// Toggles opt-in sharing of completed runs with mutual accepted friends (default OFF)
@@ -606,7 +617,8 @@ class AppPreferences {
 
     await _safeSet(
       _prefBodyProfileKey,
-      (prefs) => prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
+      (prefs) =>
+          prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
     );
   }
 
@@ -619,7 +631,8 @@ class AppPreferences {
 
     await _safeSet(
       _prefBodyProfileKey,
-      (prefs) => prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
+      (prefs) =>
+          prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
     );
   }
 

@@ -366,8 +366,15 @@ class _MainScreenState extends State<MainScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Pre-cache core image assets to prevent raster decode jank during runs and tab transitions
-    unawaited(precacheImage(const AssetImage('assets/icons/logo.png'), context));
-    unawaited(precacheImage(const AssetImage('assets/icons/logo_foreground.png'), context));
+    unawaited(
+      precacheImage(const AssetImage('assets/icons/logo.png'), context),
+    );
+    unawaited(
+      precacheImage(
+        const AssetImage('assets/icons/logo_foreground.png'),
+        context,
+      ),
+    );
   }
 
   @override
@@ -418,7 +425,11 @@ class _MainScreenState extends State<MainScreen> {
                                 trainingWorkoutId: day.id,
                               );
                             } catch (e, stack) {
-                              AppLogger.warning('Failed to load workout plan into MapRunController', error: e, stackTrace: stack);
+                              AppLogger.warning(
+                                'Failed to load workout plan into MapRunController',
+                                error: e,
+                                stackTrace: stack,
+                              );
                             }
                             _onTabSelected(1);
                           },

@@ -251,9 +251,7 @@ class _LayerToggleTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: AppText.bodySmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+                  style: AppText.bodySmall.copyWith(color: AppColors.textMuted),
                 ),
               ],
             ),

@@ -125,7 +125,10 @@ class _SocialHubViewState extends State<SocialHubView> {
       _myCallsign = profile.username;
       _myRunnerId = profile.displayRunnerId;
     } catch (e) {
-      AppLogger.debug('Social hub profile lookup note: $e', tag: 'SocialHubSheet');
+      AppLogger.debug(
+        'Social hub profile lookup note: $e',
+        tag: 'SocialHubSheet',
+      );
     }
     unawaited(_hydrateCacheInitial());
     unawaited(_refreshData());

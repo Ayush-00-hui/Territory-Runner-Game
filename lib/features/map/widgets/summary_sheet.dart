@@ -224,7 +224,12 @@ class _SummarySheetState extends State<SummarySheet>
         );
       }
     } catch (e, stack) {
-      AppLogger.warning('Failed to render or save run share card', error: e, stackTrace: stack, tag: 'SummarySheet');
+      AppLogger.warning(
+        'Failed to render or save run share card',
+        error: e,
+        stackTrace: stack,
+        tag: 'SummarySheet',
+      );
     }
   }
 

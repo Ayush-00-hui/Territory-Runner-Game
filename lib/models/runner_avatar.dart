@@ -77,7 +77,11 @@ class RunnerAvatar {
         return RunnerAvatar.fromJson(decoded);
       }
     } catch (e) {
-      AppLogger.warning('Failed to deserialize RunnerAvatar; falling back to default', error: e, tag: 'RunnerAvatar');
+      AppLogger.warning(
+        'Failed to deserialize RunnerAvatar; falling back to default',
+        error: e,
+        tag: 'RunnerAvatar',
+      );
     }
     return defaultAvatar;
   }

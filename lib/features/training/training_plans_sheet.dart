@@ -105,7 +105,9 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                         onPressed: _unenroll,
                         child: Text(
                           'Leave active plan',
-                          style: AppText.labelSmall.copyWith(color: AppColors.error),
+                          style: AppText.labelSmall.copyWith(
+                            color: AppColors.error,
+                          ),
                         ),
                       ),
                     ),
@@ -169,7 +171,9 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
             const SizedBox(height: AppSpacing.s8),
             Text(
               plan.description,
-              style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
+              style: AppText.bodyMedium.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: AppSpacing.s8),
             Row(
@@ -192,7 +196,9 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
             if (isCurrent) ...[
               Text(
                 'Progress: $completedCount of $total sessions',
-                style: AppText.labelSmall.copyWith(color: AppColors.textPrimary),
+                style: AppText.labelSmall.copyWith(
+                  color: AppColors.textPrimary,
+                ),
               ),
               const SizedBox(height: AppSpacing.s6),
               LinearProgressIndicator(

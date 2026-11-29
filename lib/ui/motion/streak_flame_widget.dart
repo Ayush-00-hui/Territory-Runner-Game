@@ -91,10 +91,7 @@ class _StreakFlameWidgetState extends State<StreakFlameWidget>
       flameIcon = AnimatedBuilder(
         animation: _flameController,
         builder: (context, child) {
-          return Transform.scale(
-            scale: _scaleAnimation.value,
-            child: child,
-          );
+          return Transform.scale(scale: _scaleAnimation.value, child: child);
         },
         child: flameIcon,
       );

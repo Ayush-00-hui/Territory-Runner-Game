@@ -35,7 +35,10 @@ class CountdownAudioService {
         'Test',
       );
     } catch (e) {
-      AppLogger.debug('Could not determine test env binding: $e', tag: 'CountdownAudio');
+      AppLogger.debug(
+        'Could not determine test env binding: $e',
+        tag: 'CountdownAudio',
+      );
     }
     if (isTestEnv) {
       _initialized = true;

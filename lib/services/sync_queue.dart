@@ -660,7 +660,12 @@ class SyncQueueService {
           )
           .toList();
     } catch (e, stack) {
-      AppLogger.warning('Failed to load rejected runs from box', error: e, stackTrace: stack, tag: 'SyncQueue');
+      AppLogger.warning(
+        'Failed to load rejected runs from box',
+        error: e,
+        stackTrace: stack,
+        tag: 'SyncQueue',
+      );
       return [];
     }
   }

@@ -39,7 +39,9 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
     (_) => FocusNode(),
   );
 
-  late final ValueNotifier<int> _countdownNotifier = ValueNotifier<int>(widget.resendTimeoutSeconds);
+  late final ValueNotifier<int> _countdownNotifier = ValueNotifier<int>(
+    widget.resendTimeoutSeconds,
+  );
   Timer? _timer;
 
   @override
@@ -196,7 +198,9 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
                   countdown > 0
                       ? 'Resend code in ${countdown}s'
                       : "Didn't receive the code? ",
-                  style: AppText.bodySmall.copyWith(color: AppColors.textSecondary),
+                  style: AppText.bodySmall.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 if (countdown == 0)
                   GestureDetector(

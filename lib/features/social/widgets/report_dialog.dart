@@ -70,7 +70,10 @@ class _ReportDialogState extends State<ReportDialog> {
         AppToast.show(context, 'Failed to submit report. Please retry.');
       }
     } catch (e) {
-      AppLogger.warning('Failed to submit moderation report: $e', tag: 'ReportDialog');
+      AppLogger.warning(
+        'Failed to submit moderation report: $e',
+        tag: 'ReportDialog',
+      );
       if (!mounted) return;
       Navigator.of(context).pop();
       AppToast.show(context, 'Network error. Please try again later.');

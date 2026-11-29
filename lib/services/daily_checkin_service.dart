@@ -135,7 +135,10 @@ class DailyCheckInService {
       try {
         nextWorkout = await TrainingPlanService().getNextWorkout();
       } catch (e) {
-        AppLogger.warning('Failed to load next workout for daily checkin: $e', tag: 'DailyCheckinService');
+        AppLogger.warning(
+          'Failed to load next workout for daily checkin: $e',
+          tag: 'DailyCheckinService',
+        );
       }
     }
 

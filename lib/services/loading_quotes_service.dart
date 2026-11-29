@@ -85,7 +85,10 @@ class LoadingQuotesService {
             .toList();
       }
     } catch (e) {
-      AppLogger.debug('Loading quotes asset fallback: $e', tag: 'LoadingQuotesService');
+      AppLogger.debug(
+        'Loading quotes asset fallback: $e',
+        tag: 'LoadingQuotesService',
+      );
     }
 
     if (_cachedQuotes == null || _cachedQuotes!.isEmpty) {

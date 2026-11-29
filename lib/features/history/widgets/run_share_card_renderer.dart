@@ -144,9 +144,7 @@ class RunShareCardRenderer {
       canvas,
       'TERRITORY RUNNER',
       const Offset(64, 64),
-      AppText.displaySmall.copyWith(
-        letterSpacing: 2.0,
-      ),
+      AppText.displaySmall.copyWith(letterSpacing: 2.0),
     );
 
     final pillRect = const Rect.fromLTWH(targetSize - 280, 56, 216, 44);
@@ -189,18 +187,14 @@ class RunShareCardRenderer {
       canvas,
       callsign.toUpperCase(),
       const Offset(64, 680),
-      AppText.displayLarge.copyWith(
-        letterSpacing: 1.5,
-      ),
+      AppText.displayLarge.copyWith(letterSpacing: 1.5),
     );
 
     _drawText(
       canvas,
       _formatDate(),
       const Offset(64, 735),
-      AppText.statMedium.copyWith(
-        color: AppColors.textMuted,
-      ),
+      AppText.statMedium.copyWith(color: AppColors.textMuted),
     );
 
     // 7. Stats Panel (Bottom Container: 952 x 180)
