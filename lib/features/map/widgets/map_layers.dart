@@ -9,6 +9,7 @@ import '../../../models/territory.dart';
 import '../../../models/ws_events.dart';
 import '../../../ui/theme/app_colors.dart';
 import '../../../ui/theme/app_palette.dart';
+import '../../../ui/theme/app_text.dart';
 import '../../../services/tile_cache_service.dart';
 import '../../gameplay/polygon_enclosure_engine.dart';
 import 'ghost_runner_marker.dart';
@@ -303,9 +304,8 @@ class MapLayers {
                 const SizedBox(width: 3),
                 Text(
                   badgeText,
-                  style: TextStyle(
+                  style: AppText.labelSmall.copyWith(
                     color: palette.textPrimary,
-                    fontSize: 10,
                     fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],
                     letterSpacing: 0.5,
@@ -513,9 +513,8 @@ class MapLayers {
                     Flexible(
                       child: Text(
                         rival.username,
-                        style: TextStyle(
+                        style: AppText.micro.copyWith(
                           color: palette.textPrimary,
-                          fontSize: 9,
                           fontWeight: FontWeight.w600,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -525,9 +524,8 @@ class MapLayers {
                       const SizedBox(width: 4),
                       Text(
                         '⚡${speedKmh.toStringAsFixed(1)}',
-                        style: TextStyle(
+                        style: AppText.micro.copyWith(
                           color: rivalColor,
-                          fontSize: 8.5,
                           fontWeight: FontWeight.w700,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),

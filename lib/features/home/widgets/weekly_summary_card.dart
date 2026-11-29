@@ -283,11 +283,9 @@ class _WeeklyBarChartPainter extends CustomPainter {
       final isToday = i == currentDayIndex;
       final textSpan = TextSpan(
         text: dayNames[i],
-        style: TextStyle(
+        style: AppText.labelSmall.copyWith(
           color: isToday ? AppColors.accent : AppColors.textMuted,
-          fontSize: 10,
           fontWeight: isToday ? FontWeight.w700 : FontWeight.w600,
-          fontFamily: AppText.fontFamily,
         ),
       );
       final textPainter = TextPainter(

@@ -112,7 +112,6 @@ class GpsSyncChip extends StatelessWidget {
                       gpsLabel,
                       style: AppText.labelSmall.copyWith(
                         color: AppColors.textPrimary,
-                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

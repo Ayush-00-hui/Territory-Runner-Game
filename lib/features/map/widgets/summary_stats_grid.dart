@@ -104,7 +104,6 @@ class SummaryStatsGrid extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: AppText.label.copyWith(
             color: AppColors.textMuted,
-            fontSize: 9.5,
           ),
         ),
         const SizedBox(height: 3),
@@ -114,7 +113,6 @@ class SummaryStatsGrid extends StatelessWidget {
             value,
             maxLines: 1,
             style: AppText.statSmall.copyWith(
-              fontSize: 14,
               color: color,
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],
@@ -269,7 +267,6 @@ class SummaryStatsGrid extends StatelessWidget {
                             style: AppText.labelSmall.copyWith(
                               color: AppColors.textSecondary,
                               fontWeight: FontWeight.w600,
-                              fontSize: 10.5,
                             ),
                           ),
                         ),
@@ -300,7 +297,6 @@ class SummaryStatsGrid extends StatelessWidget {
                             fontWeight: isBest
                                 ? FontWeight.w700
                                 : FontWeight.w600,
-                            fontSize: 11,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
                         ),
@@ -337,7 +333,6 @@ class SummaryStatsGrid extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: AppText.bodySmall.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 11,
                   ),
                 ),
               ),

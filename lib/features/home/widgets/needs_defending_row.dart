@@ -106,7 +106,6 @@ class NeedsDefendingRow extends StatelessWidget {
                                 areaText,
                                 style: AppText.bodyBold.copyWith(
                                   color: AppColors.textPrimary,
-                                  fontSize: 14,
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.s8),
@@ -130,7 +129,6 @@ class NeedsDefendingRow extends StatelessWidget {
                                         ? AppColors.error
                                         : AppColors.warning,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 10,
                                   ),
                                 ),
                               ),
@@ -141,7 +139,6 @@ class NeedsDefendingRow extends StatelessWidget {
                             'A short loop through this area will restore it.',
                             style: AppText.bodySmall.copyWith(
                               color: AppColors.textSecondary,
-                              fontSize: 11,
                             ),
                           ),
                         ],

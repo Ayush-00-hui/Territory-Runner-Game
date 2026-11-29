@@ -86,13 +86,10 @@ class IntervalWorkoutBanner extends StatelessWidget {
                       children: [
                         Text(
                           bannerCopy,
-                          style: const TextStyle(
-                            fontFamily: AppText.fontFamily,
+                          style: AppText.statSmall.copyWith(
                             color: AppColors.textPrimary,
                             fontWeight: FontWeight.w700,
-                            fontSize: 16,
                             letterSpacing: 0.5,
-                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -102,7 +99,6 @@ class IntervalWorkoutBanner extends StatelessWidget {
                           'Step ${snapshot.phaseIndex + 1} of ${snapshot.totalPhases} • ${snapshot.plan.name}',
                           style: AppText.caption.copyWith(
                             color: AppColors.textMuted,
-                            fontSize: 11,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

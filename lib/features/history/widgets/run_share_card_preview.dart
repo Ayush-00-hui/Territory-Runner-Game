@@ -154,7 +154,6 @@ class RunShareCardPreview extends StatelessWidget {
                                 'TERRITORY RUNNER',
                                 style: AppText.label.copyWith(
                                   color: AppColors.textPrimary,
-                                  fontSize: 9.5,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.0,
                                 ),
@@ -181,7 +180,6 @@ class RunShareCardPreview extends StatelessWidget {
                           'Closed loop',
                           style: AppText.label.copyWith(
                             color: accentColor,
-                            fontSize: 8.5,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -201,7 +199,6 @@ class RunShareCardPreview extends StatelessWidget {
                             child: Text(
                               callsign.toUpperCase(),
                               style: AppText.headingMedium.copyWith(
-                                fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
@@ -213,7 +210,6 @@ class RunShareCardPreview extends StatelessWidget {
                             _formatDate(),
                             style: AppText.bodySmall.copyWith(
                               color: AppColors.textMuted,
-                              fontSize: 9,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -280,7 +276,6 @@ class RunShareCardPreview extends StatelessWidget {
           label,
           style: AppText.label.copyWith(
             color: AppColors.textSecondary,
-            fontSize: 8.5,
             fontWeight: FontWeight.w700,
           ),
           textAlign: TextAlign.center,
@@ -289,7 +284,6 @@ class RunShareCardPreview extends StatelessWidget {
         Text(
           value,
           style: AppText.statSmall.copyWith(
-            fontSize: 12.5,
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w700,
             fontFeatures: const [FontFeature.tabularFigures()],

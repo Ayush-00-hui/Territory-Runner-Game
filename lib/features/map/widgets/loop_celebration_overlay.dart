@@ -127,18 +127,9 @@ class _LoopCelebrationOverlayState extends State<LoopCelebrationOverlay>
                           borderRadius: AppRadius.brFull,
                           border: Border.all(
                             color: AppColors.accent,
-                            width: 1.2,
+                            width: 1.0,
                           ),
-                          boxShadow: [
-                            ...AppElevation.floating,
-                            BoxShadow(
-                              color: AppColors.accent.withValues(
-                                alpha: 0.25 * opacity,
-                              ),
-                              blurRadius: 16,
-                              spreadRadius: 2,
-                            ),
-                          ],
+                          boxShadow: AppElevation.floating,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -153,7 +144,6 @@ class _LoopCelebrationOverlayState extends State<LoopCelebrationOverlay>
                               '+$areaDisplay claimed',
                               style: AppText.bodyBold.copyWith(
                                 color: AppColors.textPrimary,
-                                fontSize: 13,
                                 fontFeatures: const [
                                   FontFeature.tabularFigures(),
                                 ],
@@ -174,7 +164,6 @@ class _LoopCelebrationOverlayState extends State<LoopCelebrationOverlay>
                                   '+${widget.xpAwarded} XP',
                                   style: AppText.labelSmall.copyWith(
                                     color: AppColors.accent,
-                                    fontSize: 11,
                                     fontWeight: FontWeight.w700,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),

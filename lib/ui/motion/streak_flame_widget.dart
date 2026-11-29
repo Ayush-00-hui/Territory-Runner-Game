@@ -32,7 +32,6 @@ class _StreakFlameWidgetState extends State<StreakFlameWidget>
     with SingleTickerProviderStateMixin {
   late final AnimationController _flameController;
   late final Animation<double> _scaleAnimation;
-  late final Animation<double> _glowAnimation;
 
   @override
   void initState() {
@@ -43,10 +42,6 @@ class _StreakFlameWidgetState extends State<StreakFlameWidget>
     );
 
     _scaleAnimation = Tween<double>(begin: 1.0, end: 1.10).animate(
-      CurvedAnimation(parent: _flameController, curve: Curves.easeInOutSine),
-    );
-
-    _glowAnimation = Tween<double>(begin: 0.15, end: 0.40).animate(
       CurvedAnimation(parent: _flameController, curve: Curves.easeInOutSine),
     );
 
@@ -96,20 +91,9 @@ class _StreakFlameWidgetState extends State<StreakFlameWidget>
       flameIcon = AnimatedBuilder(
         animation: _flameController,
         builder: (context, child) {
-          return Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.warning.withValues(
-                    alpha: _glowAnimation.value,
-                  ),
-                  blurRadius: widget.iconSize * 0.6,
-                  spreadRadius: 1.0,
-                ),
-              ],
-            ),
-            child: Transform.scale(scale: _scaleAnimation.value, child: child),
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: child,
           );
         },
         child: flameIcon,

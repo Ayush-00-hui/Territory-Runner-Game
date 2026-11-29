@@ -67,19 +67,15 @@ class _BreathingPaceRingState extends State<BreathingPaceRing>
       animation: _breatheController,
       builder: (context, _) {
         final breath = _breatheController.value;
-        final spread = 2.0 + (breath * 5.0);
         final alpha = 0.15 + (breath * 0.20);
 
         return Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: ringColor.withValues(alpha: alpha),
-                blurRadius: 14.0,
-                spreadRadius: spread,
-              ),
-            ],
+            border: Border.all(
+              color: ringColor.withValues(alpha: alpha),
+              width: 1.5,
+            ),
           ),
           child: widget.child,
         );

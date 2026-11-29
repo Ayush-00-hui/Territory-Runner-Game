@@ -106,7 +106,6 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
           Text(
             'Emergency SOS Contact',
             style: AppText.headingSmall.copyWith(
-              fontSize: 16,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
@@ -131,7 +130,6 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             Text(
               'Contact name',
               style: AppText.labelSmall.copyWith(
-                fontSize: 11,
                 color: AppColors.textMuted,
               ),
             ),
@@ -140,9 +138,8 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
               controller: _nameController,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.name],
-              style: const TextStyle(
+              style: AppText.bodyMedium.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 13,
               ),
               decoration: InputDecoration(
                 hintText: 'e.g. Partner, Mom, Roommate',
@@ -165,7 +162,6 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             Text(
               'Phone number (with country code)',
               style: AppText.labelSmall.copyWith(
-                fontSize: 11,
                 color: AppColors.textMuted,
               ),
             ),
@@ -175,9 +171,8 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.telephoneNumber],
-              style: const TextStyle(
+              style: AppText.bodyMedium.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 13,
               ),
               decoration: InputDecoration(
                 hintText: 'e.g. +1 555 123 4567',
@@ -200,7 +195,6 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
             Text(
               'Distress message preview',
               style: AppText.labelSmall.copyWith(
-                fontSize: 11,
                 color: AppColors.textMuted,
               ),
             ),
@@ -210,9 +204,8 @@ class _EmergencyContactDialogState extends State<_EmergencyContactDialog> {
               maxLines: 2,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _save(),
-              style: const TextStyle(
+              style: AppText.bodySmall.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 12,
               ),
               decoration: InputDecoration(
                 filled: true,

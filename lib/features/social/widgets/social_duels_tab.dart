@@ -76,10 +76,9 @@ class SocialDuelsTab extends StatelessWidget {
           const SizedBox(height: AppSpacing.s8),
           Text(
             'Active duels (${activeDuels.length})',
-            style: const TextStyle(
+            style: AppText.labelMedium.copyWith(
               color: AppColors.accent,
               fontWeight: FontWeight.w700,
-              fontSize: 11,
               letterSpacing: 0.6,
             ),
           ),
@@ -106,22 +105,20 @@ class SocialDuelsTab extends StatelessWidget {
                   size: 40,
                 ),
                 const SizedBox(height: AppSpacing.s12),
-                const Text(
+                Text(
                   'No duels in progress',
-                  style: TextStyle(
+                  style: AppText.titleSmall.copyWith(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 14,
                     letterSpacing: 0.4,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
-                const Text(
+                Text(
                   'Challenge friends to a 24-hour Area Match or Distance Sprint. Runs submitted during the duel automatically advance your meter.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: AppText.bodySmall.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
                     height: 1.4,
                   ),
                 ),
@@ -144,7 +141,6 @@ class SocialDuelsTab extends StatelessWidget {
               color: AppColors.textMuted,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.8,
-              fontSize: 11,
             ),
           ),
           const SizedBox(height: AppSpacing.s8),
@@ -220,10 +216,9 @@ class SocialDuelsTab extends StatelessWidget {
                   const SizedBox(width: AppSpacing.s6),
                   Text(
                     '${duel.targetType == 'distance' ? 'Distance' : 'Area'}: $targetDisplay',
-                    style: const TextStyle(
+                    style: AppText.bodyMedium.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w700,
-                      fontSize: 13,
                     ),
                   ),
                 ],
@@ -237,10 +232,9 @@ class SocialDuelsTab extends StatelessWidget {
                 ),
                 child: Text(
                   statusText,
-                  style: TextStyle(
+                  style: AppText.labelSmall.copyWith(
                     color: statusColor,
                     fontWeight: FontWeight.w700,
-                    fontSize: 10,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -253,10 +247,9 @@ class SocialDuelsTab extends StatelessWidget {
           // Opponent info
           Text(
             'VS $opponentName • Stake: ${duel.xpStake} XP',
-            style: const TextStyle(
+            style: AppText.bodySmall.copyWith(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w700,
-              fontSize: 12,
             ),
           ),
 
@@ -268,19 +261,17 @@ class SocialDuelsTab extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'You',
-                  style: TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textPrimary,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   '$myProgressDisplay / $targetDisplay (${(duel.myProgressFraction(myUid) * 100).toStringAsFixed(0)}%)',
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.accent,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -304,17 +295,15 @@ class SocialDuelsTab extends StatelessWidget {
               children: [
                 Text(
                   opponentName,
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   '$theirProgressDisplay / $targetDisplay (${(duel.theirProgressFraction(myUid) * 100).toStringAsFixed(0)}%)',
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.accent,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -57,15 +57,9 @@ class GhostDuelHud extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.0),
             border: Border.all(
               color: deltaColor.withValues(alpha: 0.6),
-              width: 1.5,
+              width: 1.0,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: deltaColor.withValues(alpha: 0.15),
-                blurRadius: 12.0,
-                spreadRadius: 1.0,
-              ),
-            ],
+            boxShadow: AppElevation.floating,
           ),
           child: Row(
             children: [

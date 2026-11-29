@@ -26,17 +26,16 @@ void showEditCallsignDialog(
         borderRadius: AppSpacing.br20,
         side: const BorderSide(color: AppColors.border),
       ),
-      title: const Row(
+      title: Row(
         children: [
-          Icon(Icons.badge_rounded, color: AppColors.accent, size: 20),
-          SizedBox(width: AppSpacing.s8),
+          const Icon(Icons.badge_rounded, color: AppColors.accent, size: 20),
+          const SizedBox(width: AppSpacing.s8),
           Expanded(
             child: Text(
               'Edit Runner Name',
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: AppText.titleMedium.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 16,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -51,7 +50,6 @@ void showEditCallsignDialog(
             'Choose your runner name displayed on leaderboards and team standings:',
             style: AppText.bodySmall.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13,
               height: 1.4,
             ),
           ),
@@ -270,7 +268,6 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
           'Join an active team or create your own:',
           style: AppText.bodySmall.copyWith(
             color: AppColors.textSecondary,
-            fontSize: 13,
             height: 1.4,
           ),
         ),
@@ -341,15 +338,13 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
                                     ? AppColors.accent
                                     : AppColors.textPrimary,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 14,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               '${team.memberCount} ${team.memberCount == 1 ? "member" : "members"} • ${_formatArea(team.totalAreaSqm)}',
-                              style: AppText.labelSmall.copyWith(
+                              style: AppText.caption.copyWith(
                                 color: AppColors.textMuted,
-                                fontSize: 11,
                               ),
                             ),
                           ],
@@ -367,10 +362,8 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
                           ),
                           child: Text(
                             'Active',
-                            style: AppText.labelSmall.copyWith(
+                            style: AppText.badge.copyWith(
                               color: AppColors.accent,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -409,15 +402,13 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
                 ),
                 decoration: InputDecoration(
                   hintText: 'e.g. Morning Striders',
-                  hintStyle: const TextStyle(
+                  hintStyle: AppText.bodySmall.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 13,
                   ),
                   errorText: _errorMessage,
                   errorMaxLines: 2,
-                  errorStyle: const TextStyle(
+                  errorStyle: AppText.caption.copyWith(
                     color: AppColors.rival,
-                    fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
                   counterText: '',
@@ -512,15 +503,12 @@ void showStatDetailModal(
                 'Stats Summary',
                 style: AppText.labelSmall.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
               Text(
                 value,
                 style: AppText.headlineSmall.copyWith(
                   color: AppColors.accent,
-                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
@@ -532,7 +520,6 @@ void showStatDetailModal(
             description,
             style: AppText.bodySmall.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13,
               height: 1.4,
             ),
           ),
@@ -555,7 +542,6 @@ void showStatDetailModal(
                         m['label'] ?? '',
                         style: AppText.bodySmall.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
                         ),
                       ),
                       Text(
@@ -563,7 +549,6 @@ void showStatDetailModal(
                         style: AppText.bodyMedium.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.w600,
-                          fontSize: 13,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -655,8 +640,6 @@ void showBadgeDetailModal(
                   'Criteria',
                   style: AppText.labelSmall.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -664,7 +647,6 @@ void showBadgeDetailModal(
                   criteria,
                   style: AppText.bodySmall.copyWith(
                     color: AppColors.textPrimary,
-                    fontSize: 13,
                     height: 1.4,
                   ),
                 ),
@@ -673,8 +655,6 @@ void showBadgeDetailModal(
                   'Reward',
                   style: AppText.labelSmall.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -682,7 +662,6 @@ void showBadgeDetailModal(
                   reward,
                   style: AppText.bodyMedium.copyWith(
                     color: AppColors.accent,
-                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

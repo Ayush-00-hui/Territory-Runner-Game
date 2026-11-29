@@ -78,7 +78,6 @@ class PremiumBottomNav extends StatelessWidget {
                         ? AppColors.primary
                         : AppColors.textSecondary,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                    fontSize: 10,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

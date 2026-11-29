@@ -113,47 +113,50 @@ class _GpsStatusChipState extends State<GpsStatusChip> {
         onTap: widget.onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 32),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s10,
-            vertical: AppSpacing.s4,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.surface2,
-            borderRadius: AppRadius.brFull,
-            border: Border.all(
-              color: _dotColor.withValues(alpha: 0.35),
-              width: 1.0,
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          alignment: Alignment.center,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 32),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s10,
+              vertical: AppSpacing.s4,
             ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 7,
-                height: 7,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _dotColor,
-                ),
+            decoration: BoxDecoration(
+              color: AppColors.surface2,
+              borderRadius: AppRadius.brFull,
+              border: Border.all(
+                color: _dotColor.withValues(alpha: 0.35),
+                width: 1.0,
               ),
-              const SizedBox(width: AppSpacing.s6),
-              Flexible(
-                child: Text(
-                  _label,
-                  style: AppText.labelSmall.copyWith(
-                    color: _dotColor == AppColors.error
-                        ? AppColors.error
-                        : AppColors.textSecondary,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.2,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _dotColor,
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-            ],
+                const SizedBox(width: AppSpacing.s6),
+                Flexible(
+                  child: Text(
+                    _label,
+                    style: AppText.labelSmall.copyWith(
+                      color: _dotColor == AppColors.error
+                          ? AppColors.error
+                          : AppColors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.2,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

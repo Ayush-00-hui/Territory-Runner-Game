@@ -266,24 +266,22 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
                         children: [
                           Text(
                             preset.title,
-                            style: TextStyle(
+                            style: AppText.labelSmall.copyWith(
                               color: isSelected
                                   ? AppColors.accent
                                   : AppColors.textSecondary,
                               fontWeight: FontWeight.w700,
-                              fontSize: 10,
                               letterSpacing: 0.8,
                             ),
                           ),
                           const SizedBox(height: 3),
                           Text(
                             preset.label,
-                            style: TextStyle(
+                            style: AppText.labelMedium.copyWith(
                               color: isSelected
                                   ? AppColors.textPrimary
                                   : AppColors.textMuted,
                               fontWeight: FontWeight.bold,
-                              fontSize: 11,
                             ),
                           ),
                         ],
@@ -318,10 +316,9 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
                 ),
                 child: Text(
                   '${_targetAreaSqM.toStringAsFixed(0)} m²',
-                  style: const TextStyle(
+                  style: AppText.bodyMedium.copyWith(
                     color: AppColors.accent,
                     fontWeight: FontWeight.w700,
-                    fontSize: 13,
                   ),
                 ),
               ),
@@ -358,20 +355,19 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
                   width: 1.2,
                 ),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.wifi_off_rounded,
                     color: AppColors.warning,
                     size: 18,
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Offline Mode: Synthetic geodesic loop generated locally without network.',
-                      style: TextStyle(
+                      style: AppText.caption.copyWith(
                         color: AppColors.warning,
-                        fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -391,19 +387,18 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
                   width: 1.0,
                 ),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.directions_walk_rounded,
                     color: AppColors.accent,
                     size: 16,
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Text(
                     'Real-road pedestrian network matched via OSRM',
-                    style: TextStyle(
+                    style: AppText.caption.copyWith(
                       color: AppColors.accent,
-                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -514,9 +509,8 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
                 const SizedBox(width: 5),
                 Text(
                   label,
-                  style: const TextStyle(
+                  style: AppText.micro.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 9.5,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.8,
                   ),
@@ -526,9 +520,8 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
             const SizedBox(height: 4),
             Text(
               value,
-              style: TextStyle(
+              style: AppText.statSmall.copyWith(
                 color: color,
-                fontSize: 16,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -536,9 +529,8 @@ class _ClaimPlannerSheetState extends State<ClaimPlannerSheet> {
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: AppText.micro.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 9,
                   fontWeight: FontWeight.w600,
                 ),
               ),

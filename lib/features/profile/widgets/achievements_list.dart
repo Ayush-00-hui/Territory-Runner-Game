@@ -177,7 +177,6 @@ class ProfileAchievementTile extends StatelessWidget {
                             ? AppColors.textPrimary
                             : AppColors.disabled,
                         fontWeight: FontWeight.w700,
-                        fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -185,7 +184,6 @@ class ProfileAchievementTile extends StatelessWidget {
                       subtitle,
                       style: AppText.bodySmall.copyWith(
                         color: AppColors.textSecondary,
-                        fontSize: 12,
                       ),
                     ),
                   ],

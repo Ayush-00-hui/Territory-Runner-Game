@@ -84,7 +84,7 @@ class _DesignGalleryScreenState extends State<DesignGalleryScreen> {
                   children: [
                     const Text('14.85', style: AppText.displayLarge),
                     const SizedBox(width: AppSpacing.s6),
-                    Text('KM', style: AppText.statUnit.copyWith(fontSize: 16)),
+                    const Text('KM', style: AppText.statSmall),
                   ],
                 ),
                 const Divider(height: AppSpacing.s24),
@@ -508,13 +508,12 @@ class _DesignGalleryScreenState extends State<DesignGalleryScreen> {
                 s.name,
                 style: AppText.labelSmall.copyWith(
                   color: AppColors.textPrimary,
-                  fontSize: 10,
                   letterSpacing: 0.0,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              Text(s.hex, style: AppText.caption.copyWith(fontSize: 9)),
+              Text(s.hex, style: AppText.micro),
             ],
           ),
         );

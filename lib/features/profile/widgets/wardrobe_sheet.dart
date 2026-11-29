@@ -92,27 +92,14 @@ class _WardrobeSheetState extends State<WardrobeSheet> {
               // 1. Large Live Interactive Athletic Showcase Stage
               Builder(
                 builder: (context) {
-                  final topAccent = WardrobeCatalog.findById(
-                    currentAvatar.topId,
-                  ).accentColor;
-                  final stageGlow = topAccent == Colors.transparent
-                      ? AppColors.accent
-                      : topAccent;
                   return Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
                       vertical: AppSpacing.s14,
                     ),
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(0, -0.05),
-                        radius: 0.9,
-                        colors: [
-                          stageGlow.withValues(alpha: 0.14),
-                          AppColors.bgDeep,
-                        ],
-                      ),
-                      border: const Border(
+                    decoration: const BoxDecoration(
+                      color: AppColors.bgDeep,
+                      border: Border(
                         bottom: BorderSide(color: AppColors.border, width: 1),
                       ),
                     ),

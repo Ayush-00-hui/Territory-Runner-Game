@@ -47,21 +47,20 @@ class RunRecoveryDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: AppColors.accent, width: 1.2),
       ),
-      title: const Row(
+      title: Row(
         children: [
-          Icon(
+          const Icon(
             Icons.history_toggle_off_rounded,
             color: AppColors.accent,
             size: 22,
           ),
-          SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s8),
           Text(
-            'RESUME RUN?',
-            style: TextStyle(
+            'Resume run?',
+            style: AppText.titleSmall.copyWith(
               color: AppColors.textPrimary,
               fontWeight: FontWeight.w700,
-              fontSize: 15,
-              letterSpacing: 1.0,
+              letterSpacing: 0.5,
             ),
           ),
         ],
@@ -72,13 +71,12 @@ class RunRecoveryDialog extends StatelessWidget {
         children: [
           Text(
             'An interrupted run with ${snapshot.distanceKm.toStringAsFixed(2)} km recorded was recovered from local cache.',
-            style: const TextStyle(
+            style: AppText.bodyMedium.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13,
               height: 1.4,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
@@ -91,17 +89,15 @@ class RunRecoveryDialog extends StatelessWidget {
               children: [
                 Text(
                   'Distance: ${snapshot.distanceKm.toStringAsFixed(2)} km',
-                  style: const TextStyle(
+                  style: AppText.bodySmall.copyWith(
                     color: AppColors.textPrimary,
-                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   '${snapshot.coordinates.length} GPS Points',
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
               ],

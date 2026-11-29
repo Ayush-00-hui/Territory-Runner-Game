@@ -31,7 +31,7 @@ void showMlDebugExportDialog(
             SizedBox(width: AppSpacing.s8),
             Text(
               'ML Debug Trace Export',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: AppText.statSmall,
             ),
           ],
         ),
@@ -39,9 +39,9 @@ void showMlDebugExportDialog(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Select true transport modality to label this session for anti-cheat model training:',
-              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+              style: AppText.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.s12),
             DropdownButtonFormField<String>(

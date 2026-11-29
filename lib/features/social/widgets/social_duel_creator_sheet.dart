@@ -55,7 +55,6 @@ Future<void> showCreateDuelSheet(
                       'Send duel challenge',
                       style: AppText.headingSmall.copyWith(
                         color: AppColors.textPrimary,
-                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -68,7 +67,6 @@ Future<void> showCreateDuelSheet(
                   'Opponent runner',
                   style: AppText.label.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
@@ -123,7 +121,6 @@ Future<void> showCreateDuelSheet(
                   'Metric',
                   style: AppText.label.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
@@ -176,7 +173,6 @@ Future<void> showCreateDuelSheet(
                   'Goal target',
                   style: AppText.label.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
@@ -244,7 +240,6 @@ Future<void> showCreateDuelSheet(
                   'XP stake',
                   style: AppText.label.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
@@ -332,10 +327,9 @@ Widget _buildTargetChip(
     selected: isSelected,
     selectedColor: AppColors.accent,
     backgroundColor: AppColors.surface2,
-    labelStyle: TextStyle(
+    labelStyle: AppText.labelMedium.copyWith(
       color: isSelected ? AppColors.onAccent : AppColors.textPrimary,
       fontWeight: FontWeight.w700,
-      fontSize: 12,
     ),
     onSelected: (_) => onSelected(value),
   );

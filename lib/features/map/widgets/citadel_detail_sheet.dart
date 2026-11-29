@@ -34,15 +34,9 @@ class CitadelDetailSheet extends StatelessWidget {
         borderRadius: AppSpacing.br24,
         border: Border.all(
           color: factionColor.withValues(alpha: 0.8),
-          width: 1.8,
+          width: 1.0,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: factionColor.withValues(alpha: 0.3),
-            blurRadius: 24.0,
-            spreadRadius: 2.0,
-          ),
-        ],
+        boxShadow: AppElevation.floating,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

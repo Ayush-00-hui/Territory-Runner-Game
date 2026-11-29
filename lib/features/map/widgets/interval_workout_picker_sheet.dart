@@ -298,7 +298,6 @@ class _PlanTile extends StatelessWidget {
                       subtitle,
                       style: AppText.bodySmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 11,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -319,11 +318,10 @@ class _PlanTile extends StatelessWidget {
                 ),
                 child: Text(
                   badge,
-                  style: const TextStyle(
+                  style: AppText.labelSmall.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 10,
                     fontWeight: FontWeight.w600,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
@@ -417,11 +415,10 @@ class _NumberStepperRow extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   valueDisplay,
-                  style: const TextStyle(
+                  style: AppText.bodyMedium.copyWith(
                     color: AppColors.accent,
-                    fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),

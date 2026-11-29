@@ -793,28 +793,32 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
           setState(() => _timeFilter = filter);
         },
         behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: AppMotion.duration(context, AppMotion.fast),
-          curve: AppMotion.easeOut,
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.accent.withValues(alpha: 0.16)
-                : AppColors.surface,
-            borderRadius: AppRadius.brFull,
-            border: Border.all(
-              color: isSelected ? AppColors.accent : AppColors.borderSubtle,
-              width: isSelected ? 1.4 : 1.0,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          alignment: Alignment.center,
+          child: AnimatedContainer(
+            duration: AppMotion.duration(context, AppMotion.fast),
+            curve: AppMotion.easeOut,
+            constraints: const BoxConstraints(minHeight: 36),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? AppColors.accent.withValues(alpha: 0.16)
+                  : AppColors.surface,
+              borderRadius: AppRadius.brFull,
+              border: Border.all(
+                color: isSelected ? AppColors.accent : AppColors.borderSubtle,
+                width: isSelected ? 1.4 : 1.0,
+              ),
             ),
-          ),
-          child: Center(
-            child: Text(
-              label,
-              style: AppText.caption.copyWith(
-                color: isSelected ? AppColors.accent : AppColors.textMuted,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                letterSpacing: 0.2,
+            child: Center(
+              child: Text(
+                label,
+                style: AppText.caption.copyWith(
+                  color: isSelected ? AppColors.accent : AppColors.textMuted,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                  letterSpacing: 0.2,
+                ),
               ),
             ),
           ),

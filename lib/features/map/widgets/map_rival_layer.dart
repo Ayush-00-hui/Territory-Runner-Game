@@ -64,10 +64,8 @@ class MapRivalLayer extends StatelessWidget {
                     runner.username,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: AppText.micro.copyWith(
                       color: AppColors.textPrimary,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -80,15 +78,9 @@ class MapRivalLayer extends StatelessWidget {
                     color: AppColors.rival,
                     border: Border.all(
                       color: AppColors.textPrimary,
-                      width: 2.0,
+                      width: 1.5,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.rival.withValues(alpha: 0.5),
-                        blurRadius: 8,
-                        spreadRadius: 2,
-                      ),
-                    ],
+                    boxShadow: AppElevation.floating,
                   ),
                   child: const Center(
                     child: Icon(

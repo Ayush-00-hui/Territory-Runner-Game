@@ -47,7 +47,6 @@ class SplitsTable extends StatelessWidget {
                     style: AppText.labelSmall.copyWith(
                       color: AppColors.textMuted,
                       fontWeight: FontWeight.w700,
-                      fontSize: 10,
                     ),
                   ),
                 ),
@@ -59,7 +58,6 @@ class SplitsTable extends StatelessWidget {
                     style: AppText.labelSmall.copyWith(
                       color: AppColors.textMuted,
                       fontWeight: FontWeight.w700,
-                      fontSize: 10,
                     ),
                   ),
                 ),
@@ -72,7 +70,6 @@ class SplitsTable extends StatelessWidget {
                     style: AppText.labelSmall.copyWith(
                       color: AppColors.textMuted,
                       fontWeight: FontWeight.w700,
-                      fontSize: 10,
                     ),
                   ),
                 ),
@@ -85,7 +82,6 @@ class SplitsTable extends StatelessWidget {
                     style: AppText.labelSmall.copyWith(
                       color: AppColors.textMuted,
                       fontWeight: FontWeight.w700,
-                      fontSize: 10,
                     ),
                   ),
                 ),
@@ -136,7 +132,6 @@ class SplitsTable extends StatelessWidget {
                 style: AppText.bodyMedium.copyWith(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
-                  fontSize: 12,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -160,7 +155,6 @@ class SplitsTable extends StatelessWidget {
                           ? AppColors.accent
                           : AppColors.textPrimary,
                       fontWeight: FontWeight.w700,
-                      fontSize: 13,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
@@ -182,7 +176,6 @@ class SplitsTable extends StatelessWidget {
                         'BEST',
                         style: AppText.labelSmall.copyWith(
                           color: AppColors.accent,
-                          fontSize: 8.5,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
                         ),
@@ -208,7 +201,6 @@ class SplitsTable extends StatelessWidget {
                   color: split.elevationChangeMeters > 0
                       ? AppColors.textPrimary
                       : AppColors.textSecondary,
-                  fontSize: 11.5,
                   fontWeight: FontWeight.w400,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
@@ -230,7 +222,6 @@ class SplitsTable extends StatelessWidget {
                   color: split.averageGrade > 0
                       ? AppColors.textPrimary
                       : AppColors.textMuted,
-                  fontSize: 11.5,
                   fontWeight: FontWeight.w400,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

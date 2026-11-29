@@ -160,17 +160,8 @@ class _TerritoryBloomOverlayState extends State<TerritoryBloomOverlay>
                         color: AppColors.accent.withValues(
                           alpha: shockwaveAlpha,
                         ),
-                        width: 2.5,
+                        width: 1.5,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.accent.withValues(
-                            alpha: shockwaveAlpha * 0.4,
-                          ),
-                          blurRadius: 20.0,
-                          spreadRadius: 2.0,
-                        ),
-                      ],
                     ),
                   ),
 
@@ -191,15 +182,9 @@ class _TerritoryBloomOverlayState extends State<TerritoryBloomOverlay>
                           borderRadius: BorderRadius.circular(20.0),
                           border: Border.all(
                             color: AppColors.accent.withValues(alpha: 0.8),
-                            width: 2.0,
+                            width: 1.0,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.accent.withValues(alpha: 0.30),
-                              blurRadius: 24.0,
-                              spreadRadius: 2.0,
-                            ),
-                          ],
+                          boxShadow: AppElevation.floating,
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

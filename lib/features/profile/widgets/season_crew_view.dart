@@ -244,7 +244,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               'Offline • Showing cached season and crew standings',
               style: AppText.caption.copyWith(
                 color: AppColors.textSecondary,
-                fontSize: 12,
               ),
               overflow: TextOverflow.ellipsis,
             ),
@@ -279,7 +278,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                   style: AppText.label.copyWith(
                     color: AppColors.accent,
                     letterSpacing: 1.0,
-                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -313,7 +311,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                           style: AppText.caption.copyWith(
                             color: AppColors.textPrimary,
                             fontWeight: FontWeight.w600,
-                            fontSize: 11,
                           ),
                         );
                       },
@@ -328,7 +325,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
             season?.name ?? 'Monthly Season',
             style: AppText.headingSmall.copyWith(
               color: AppColors.textPrimary,
-              fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
             overflow: TextOverflow.ellipsis,
@@ -339,7 +335,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               'Ends ${_formatLocalDate(season.endsAt)} (Local time)',
               style: AppText.caption.copyWith(
                 color: AppColors.textMuted,
-                fontSize: 12,
               ),
             ),
           ],
@@ -383,7 +378,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                     'No season activity recorded yet. Run and capture territory this month to claim your standing.',
                     style: AppText.bodySmall.copyWith(
                       color: AppColors.textSecondary,
-                      fontSize: 13,
                     ),
                   ),
           ),
@@ -412,7 +406,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
           style: AppText.bodyLarge.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w700,
-            fontSize: 15,
           ),
           overflow: TextOverflow.ellipsis,
         ),
@@ -421,7 +414,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
           label,
           style: AppText.caption.copyWith(
             color: AppColors.textMuted,
-            fontSize: 11,
           ),
           overflow: TextOverflow.ellipsis,
         ),
@@ -454,7 +446,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               overflow: TextOverflow.ellipsis,
               style: AppText.caption.copyWith(
                 color: AppColors.textSecondary,
-                fontSize: 12,
               ),
             ),
           ),
@@ -495,7 +486,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                   style: AppText.label.copyWith(
                     color: AppColors.accent,
                     letterSpacing: 1.0,
-                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -533,7 +523,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                             color: AppColors.textPrimary,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
-                            fontSize: 11,
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -554,7 +543,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
             crew.name,
             style: AppText.headingSmall.copyWith(
               color: AppColors.textPrimary,
-              fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
             overflow: TextOverflow.ellipsis,
@@ -641,7 +629,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                         : 'No weekly goal active yet. Ask your crew leader to set one.',
                     style: AppText.bodySmall.copyWith(
                       color: AppColors.textMuted,
-                      fontSize: 13,
                     ),
                   ),
                 ],
@@ -660,7 +647,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                   style: AppText.bodyMedium.copyWith(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 14,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -671,7 +657,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                   'Weekly contribution',
                   style: AppText.caption.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                   textAlign: TextAlign.end,
                   overflow: TextOverflow.ellipsis,
@@ -732,7 +717,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                       'Leader',
                       style: AppText.caption.copyWith(
                         color: AppColors.accent,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -750,7 +734,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
               overflow: TextOverflow.ellipsis,
               style: AppText.caption.copyWith(
                 color: AppColors.textSecondary,
-                fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -789,7 +772,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
             'Crew Weekly Goals',
             style: AppText.headingSmall.copyWith(
               color: AppColors.textPrimary,
-              fontSize: 16,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -799,7 +781,6 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
             textAlign: TextAlign.center,
             style: AppText.bodySmall.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13,
               height: 1.4,
             ),
           ),

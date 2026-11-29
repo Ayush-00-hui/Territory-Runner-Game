@@ -383,7 +383,6 @@ class _CalorieFactorsSheetState extends State<CalorieFactorsSheet> {
                         'Not medical advice: Calorie calculations are mathematical estimates intended for fitness tracking only. Paused time is strictly excluded from locomotor work.',
                         style: AppText.bodySmall.copyWith(
                           color: AppColors.textMuted,
-                          fontSize: 10.5,
                         ),
                       ),
                     ),

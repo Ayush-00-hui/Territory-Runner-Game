@@ -190,7 +190,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                           child: Text(
                             'Team Standings',
                             style: AppText.headingSmall.copyWith(
-                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
                             ),
@@ -217,7 +216,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                       badgeText,
                       style: AppText.labelSmall.copyWith(
                         color: AppColors.accent,
-                        fontSize: 9.5,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.4,
                       ),
@@ -284,7 +282,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                   _errorMessage!,
                   style: AppText.bodySmall.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 10,
                   ),
                 ),
               ],
@@ -305,7 +302,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
               'Leaderboard',
               style: AppText.headingSmall.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: 14,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -363,14 +359,12 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                 name,
                 style: AppText.bodySmall.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
                 ),
               ),
               const SizedBox(width: 4),
               Text(
                 percentage,
                 style: AppText.labelSmall.copyWith(
-                  fontSize: 11,
                   color: color,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -388,7 +382,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
               area,
               style: AppText.bodySmall.copyWith(
                 color: AppColors.textMuted,
-                fontSize: 10,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
@@ -428,7 +421,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
               label,
               style: AppText.labelSmall.copyWith(
                 color: isSelected ? AppColors.accent : AppColors.textMuted,
-                fontSize: 10,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
               ),
             ),
@@ -509,8 +501,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
             const SizedBox(height: AppSpacing.s10),
             Text(
               emptyTitle,
-              style: AppText.headingSmall.copyWith(
-                fontSize: 14,
+              style: AppText.titleSmall.copyWith(
                 color: AppColors.textPrimary,
               ),
             ),
@@ -518,9 +509,8 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
             Text(
               emptySubtitle,
               textAlign: TextAlign.center,
-              style: AppText.bodySmall.copyWith(
+              style: AppText.caption.copyWith(
                 color: AppColors.textMuted,
-                fontSize: 11,
               ),
             ),
           ],
@@ -609,9 +599,7 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
       rankIcon = Text(
         '#${entry.rank}',
         style: AppText.statSmall.copyWith(
-          fontSize: 12,
           color: rankColor,
-          fontFeatures: const [FontFeature.tabularFigures()],
         ),
       );
     }
@@ -659,7 +647,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                       child: Text(
                         entry.username,
                         style: AppText.bodyMedium.copyWith(
-                          fontSize: 13,
                           color: isUser
                               ? AppColors.accent
                               : AppColors.textPrimary,
@@ -679,12 +666,10 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                           color: AppColors.accent,
                           borderRadius: AppSpacing.br8,
                         ),
-                        child: const Text(
+                        child: Text(
                           'You',
-                          style: TextStyle(
+                          style: AppText.badge.copyWith(
                             color: AppColors.onAccent,
-                            fontSize: 8.5,
-                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -694,9 +679,8 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                 const SizedBox(height: 2),
                 Text(
                   '${entry.faction.isNotEmpty ? "${entry.faction} • " : ""}Lvl ${entry.level}',
-                  style: AppText.bodySmall.copyWith(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
               ],
@@ -710,10 +694,8 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
               Text(
                 _formatArea(entry.totalAreaSqm),
                 style: AppText.statSmall.copyWith(
-                  fontSize: 13,
                   color: isUser ? AppColors.accent : AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
-                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
               const SizedBox(height: 2),
@@ -721,7 +703,6 @@ class _FactionLeaderboardState extends State<FactionLeaderboard> {
                 'Controlled',
                 style: AppText.labelSmall.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 9,
                 ),
               ),
             ],

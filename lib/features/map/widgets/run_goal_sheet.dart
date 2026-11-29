@@ -156,7 +156,6 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                         Text(
                           'Run goal',
                           style: AppText.headingSmall.copyWith(
-                            fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -164,7 +163,6 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                           'Set a target for your run',
                           style: AppText.label.copyWith(
                             color: AppColors.textMuted,
-                            fontSize: 11,
                           ),
                         ),
                       ],
@@ -194,13 +192,11 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                   ),
                   labelColor: AppColors.onAccent,
                   unselectedLabelColor: AppColors.textSecondary,
-                  labelStyle: const TextStyle(
+                  labelStyle: AppText.labelMedium.copyWith(
                     fontWeight: FontWeight.w700,
-                    fontSize: 12,
                   ),
-                  unselectedLabelStyle: const TextStyle(
+                  unselectedLabelStyle: AppText.labelMedium.copyWith(
                     fontWeight: FontWeight.w600,
-                    fontSize: 12,
                   ),
                   tabs: const [
                     Tab(text: 'Distance'),
@@ -249,10 +245,7 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                     _selectedType == GoalType.none
                         ? 'Start open run'
                         : 'Set goal',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
+                    style: AppText.button,
                   ),
                 ),
               ),
@@ -301,14 +294,13 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                   const SizedBox(width: AppSpacing.s6),
                   Expanded(
                     child: Text(
-                      'ADAPTIVE DAILY GOALS',
+                      'Adaptive daily goals',
                       overflow: TextOverflow.ellipsis,
                       style: AppText.caption.copyWith(
                         color: prediction.isColdStart
                             ? AppColors.textMuted
                             : AppColors.accent,
                         fontWeight: FontWeight.w700,
-                        fontSize: 10,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -330,7 +322,6 @@ class _RunGoalSheetState extends State<RunGoalSheet>
                           ? 'Level Baseline (<5 runs)'
                           : 'Personalized AI',
                       style: AppText.caption.copyWith(
-                        fontSize: 9,
                         fontWeight: FontWeight.w700,
                         color: prediction.isColdStart
                             ? AppColors.textMuted
@@ -344,7 +335,6 @@ class _RunGoalSheetState extends State<RunGoalSheet>
               Text(
                 prediction.sourceLabel,
                 style: AppText.caption.copyWith(
-                  fontSize: 10,
                   color: AppColors.textMuted,
                 ),
               ),
@@ -375,11 +365,10 @@ class _RunGoalSheetState extends State<RunGoalSheet>
         ),
         const SizedBox(height: AppSpacing.s14),
         Text(
-          'STANDARD PRESETS',
+          'Standard presets',
           style: AppText.caption.copyWith(
             color: AppColors.textMuted,
             fontWeight: FontWeight.w700,
-            fontSize: 10,
             letterSpacing: 0.8,
           ),
         ),
@@ -557,7 +546,6 @@ class _RunGoalSheetState extends State<RunGoalSheet>
               Text(
                 'No set target',
                 style: AppText.headingSmall.copyWith(
-                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -605,20 +593,18 @@ class _RunGoalSheetState extends State<RunGoalSheet>
           children: [
             Text(
               title,
-              style: TextStyle(
+              style: AppText.titleSmall.copyWith(
                 color: isSelected ? AppColors.accent : AppColors.textPrimary,
                 fontWeight: FontWeight.w700,
-                fontSize: 14,
               ),
             ),
             const SizedBox(height: 2),
             Text(
               subtitle,
-              style: TextStyle(
+              style: AppText.labelSmall.copyWith(
                 color: isSelected
                     ? AppColors.textSecondary
                     : AppColors.textMuted,
-                fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),
             ),

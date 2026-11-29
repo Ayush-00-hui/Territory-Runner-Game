@@ -138,13 +138,12 @@ class DemoControlsLab extends StatelessWidget {
                         title,
                         style: AppText.bodyBold.copyWith(
                           color: color,
-                          fontSize: 12.5,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.s2),
                       Text(
                         subtitle,
-                        style: AppText.bodySmall.copyWith(fontSize: 11),
+                        style: AppText.bodySmall,
                       ),
                     ],
                   ),

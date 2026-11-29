@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_text.dart';
 import 'primary_button.dart';
 
 /// A calm, non-jarring fallback screen replacing the default red error box.
@@ -51,26 +52,21 @@ class _CalmErrorScreenState extends State<CalmErrorScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s24),
-                const Text(
+                Text(
                   'RUNNER INTERFACE RECOVERED',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.5,
+                  style: AppText.titleMedium.copyWith(
                     color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s12),
-                const Text(
+                Text(
                   'A temporary interface issue occurred. Your run data, active GPS track, and claimed territories remain safely stored on your device.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 13,
-                    height: 1.5,
+                  style: AppText.bodyMedium.copyWith(
                     color: AppColors.textSecondary,
+                    height: 1.5,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s32),
@@ -106,9 +102,8 @@ class _CalmErrorScreenState extends State<CalmErrorScreen> {
                           _showDetails
                               ? 'Hide Diagnostics'
                               : 'Show Diagnostics (Debug Only)',
-                          style: const TextStyle(
+                          style: AppText.caption.copyWith(
                             color: AppColors.textMuted,
-                            fontSize: 12,
                           ),
                         ),
                         Icon(
@@ -130,9 +125,8 @@ class _CalmErrorScreenState extends State<CalmErrorScreen> {
                       ),
                       child: Text(
                         widget.details.exceptionAsString(),
-                        style: const TextStyle(
+                        style: AppText.caption.copyWith(
                           color: AppColors.error,
-                          fontSize: 11,
                           fontFamily: 'monospace',
                         ),
                       ),

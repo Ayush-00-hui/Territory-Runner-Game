@@ -72,20 +72,19 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                             width: 1.0,
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.battery_charging_full_rounded,
                               color: AppColors.accent,
                               size: 14,
                             ),
-                            SizedBox(width: AppSpacing.s4),
+                            const SizedBox(width: AppSpacing.s4),
                             Text(
                               'Battery saver active',
-                              style: TextStyle(
+                              style: AppText.labelSmall.copyWith(
                                 color: AppColors.accent,
-                                fontSize: 10,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5,
                               ),
@@ -112,20 +111,12 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                       // Elapsed Time
                       Text(
                         _formatDuration(elapsedSeconds),
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 64,
-                          fontWeight: FontWeight.w700,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                          letterSpacing: -1.0,
-                        ),
+                        style: AppText.displayHero,
                       ),
-                      const Text(
+                      Text(
                         'Duration',
-                        style: TextStyle(
+                        style: AppText.labelMedium.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -140,20 +131,15 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                         children: [
                           Text(
                             distanceKm.toStringAsFixed(2),
-                            style: const TextStyle(
+                            style: AppText.displayHero.copyWith(
                               color: AppColors.accent,
-                              fontSize: 54,
-                              fontWeight: FontWeight.w700,
-                              fontFeatures: [FontFeature.tabularFigures()],
                             ),
                           ),
                           const SizedBox(width: AppSpacing.s6),
-                          const Text(
+                          Text(
                             'km',
-                            style: TextStyle(
+                            style: AppText.titleMedium.copyWith(
                               color: AppColors.accent,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -169,20 +155,15 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                             children: [
                               Text(
                                 splitPace.isNotEmpty ? splitPace : "--'--\"",
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  fontFeatures: [FontFeature.tabularFigures()],
+                                style: AppText.titleLarge.copyWith(
+                                  fontFeatures: const [FontFeature.tabularFigures()],
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              const Text(
+                              Text(
                                 'Current pace',
-                                style: TextStyle(
+                                style: AppText.labelSmall.copyWith(
                                   color: AppColors.textSecondary,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
                               ),
@@ -197,20 +178,15 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                             children: [
                               Text(
                                 '${currentSpeedKmh.toStringAsFixed(1)} km/h',
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  fontFeatures: [FontFeature.tabularFigures()],
+                                style: AppText.titleLarge.copyWith(
+                                  fontFeatures: const [FontFeature.tabularFigures()],
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              const Text(
+                              Text(
                                 'Speed',
-                                style: TextStyle(
+                                style: AppText.labelSmall.copyWith(
                                   color: AppColors.textSecondary,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
                               ),
@@ -236,9 +212,8 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                           ),
                           child: Text(
                             runGoal!.title,
-                            style: const TextStyle(
+                            style: AppText.labelMedium.copyWith(
                               color: AppColors.gold,
-                              fontSize: 11,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                             ),
@@ -260,9 +235,8 @@ class AmoledBatterySaverOverlay extends StatelessWidget {
                       const SizedBox(height: AppSpacing.s6),
                       Text(
                         'Double-tap anywhere to wake map',
-                        style: TextStyle(
+                        style: AppText.caption.copyWith(
                           color: AppColors.textMuted,
-                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.5,
                         ),

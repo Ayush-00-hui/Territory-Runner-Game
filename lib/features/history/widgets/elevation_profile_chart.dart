@@ -83,7 +83,6 @@ class _ElevationProfileChartState extends State<ElevationProfileChart> {
                 widget.profileData.unavailableReason ?? 'Elevation chart unavailable: this run does not contain altitude data.',
                 style: AppText.bodySmall.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
                   height: 1.35,
                 ),
               ),
@@ -152,7 +151,6 @@ class _ElevationProfileChartState extends State<ElevationProfileChart> {
                 'Min ${data.formattedMinAltitude} • Max ${data.formattedMaxAltitude}',
                 style: AppText.labelSmall.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 10,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -407,9 +405,8 @@ class _ElevationChartPainter extends CustomPainter {
   void _drawText(Canvas canvas, String text, Offset offset, Color color) {
     final textSpan = TextSpan(
       text: text,
-      style: TextStyle(
+      style: AppText.micro.copyWith(
         color: color,
-        fontSize: 9.0,
         fontWeight: FontWeight.w400,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),

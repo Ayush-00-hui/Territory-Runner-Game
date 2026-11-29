@@ -121,7 +121,6 @@ class _RunHudControlsBarState extends State<RunHudControlsBar> {
                                       ? palette.textPrimary
                                       : palette.textMuted),
                             fontWeight: FontWeight.w700,
-                            fontSize: 11,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),

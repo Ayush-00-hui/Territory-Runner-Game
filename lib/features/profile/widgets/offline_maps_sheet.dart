@@ -153,7 +153,6 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                   Text(
                     'Offline Map Storage',
                     style: AppText.headingSmall.copyWith(
-                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
@@ -162,7 +161,6 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                     'Offline trail navigation',
                     style: AppText.labelSmall.copyWith(
                       color: AppColors.accent,
-                      fontSize: 10,
                     ),
                   ),
                 ],
@@ -199,14 +197,12 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                       'Cached Tiles',
                       style: AppText.labelSmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 10,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _isLoading ? '...' : '$_tileCount',
-                      style: AppText.statSmall.copyWith(
-                        fontSize: 18,
+                      style: AppText.titleMedium.copyWith(
                         color: AppColors.accent,
                         fontWeight: FontWeight.bold,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -221,14 +217,12 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                       'Disk Occupied',
                       style: AppText.labelSmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 10,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _isLoading ? '...' : _formatSize(_cacheSizeBytes),
-                      style: AppText.statSmall.copyWith(
-                        fontSize: 18,
+                      style: AppText.titleMedium.copyWith(
                         color: AppColors.textPrimary,
                         fontWeight: FontWeight.bold,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -248,11 +242,10 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Caching Map Tiles...',
-                      style: TextStyle(
+                      style: AppText.labelMedium.copyWith(
                         color: AppColors.accent,
-                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -260,9 +253,8 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                       _totalToDownload > 0
                           ? '$_downloaded / $_totalToDownload'
                           : 'Preparing...',
-                      style: const TextStyle(
+                      style: AppText.caption.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 11,
                       ),
                     ),
                   ],
@@ -314,7 +306,6 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                       'OSM Tile Usage Policy viewing cache active. Viewed areas remain cached offline.',
                       style: AppText.bodySmall.copyWith(
                         color: AppColors.textSecondary,
-                        fontSize: 11,
                       ),
                     ),
                   ),

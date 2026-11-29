@@ -167,7 +167,6 @@ class _MapLayersSheetState extends State<MapLayersSheet> {
                             'Focus map camera on closest active rival',
                             style: AppText.bodySmall.copyWith(
                               color: AppColors.textMuted,
-                              fontSize: 11,
                             ),
                           ),
                         ],
@@ -254,7 +253,6 @@ class _LayerToggleTile extends StatelessWidget {
                   subtitle,
                   style: AppText.bodySmall.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
               ],

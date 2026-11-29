@@ -127,7 +127,6 @@ class _HoldToFinishButtonState extends State<HoldToFinishButton>
                       'Hold to finish',
                       style: AppText.labelSmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 10,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -212,7 +211,6 @@ class _HoldToFinishButtonState extends State<HoldToFinishButton>
                           _isHolding ? 'Finishing...' : 'Hold to finish',
                           style: AppText.labelSmall.copyWith(
                             color: AppColors.error,
-                            fontSize: 10,
                             fontWeight: FontWeight.w700,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),

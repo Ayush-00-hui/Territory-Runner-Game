@@ -331,7 +331,6 @@ class _AuthScreenState extends State<AuthScreen> {
                           'TERRITORY RUNNER',
                           style: AppText.headingSmall.copyWith(
                             color: AppColors.textPrimary,
-                            fontSize: 16,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.4,
                           ),
@@ -341,7 +340,6 @@ class _AuthScreenState extends State<AuthScreen> {
                           'Claim real-world territory on foot',
                           style: AppText.label.copyWith(
                             color: AppColors.textSecondary,
-                            fontSize: 9.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
                           ),
@@ -359,7 +357,6 @@ class _AuthScreenState extends State<AuthScreen> {
                 'Athlete Access',
                 style: AppText.headingLarge.copyWith(
                   color: AppColors.textPrimary,
-                  fontSize: 28,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.5,
                 ),
@@ -369,7 +366,6 @@ class _AuthScreenState extends State<AuthScreen> {
                 'Sync your claimed territories, weekly league standing, and badges across devices.',
                 style: AppText.bodyMedium.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 13,
                   height: 1.4,
                 ),
               ),
@@ -425,7 +421,6 @@ class _AuthScreenState extends State<AuthScreen> {
                           _errorMessage!,
                           style: AppText.bodySmall.copyWith(
                             color: AppColors.textPrimary,
-                            fontSize: 12,
                             height: 1.35,
                           ),
                         ),
@@ -465,7 +460,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         'Instant Google Sign-In',
                         style: AppText.headingSmall.copyWith(
                           color: AppColors.textPrimary,
-                          fontSize: 17,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -475,7 +469,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         textAlign: TextAlign.center,
                         style: AppText.bodySmall.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 12,
                           height: 1.45,
                         ),
                       ),
@@ -730,7 +723,6 @@ class _AuthScreenState extends State<AuthScreen> {
                               style: AppText.label.copyWith(
                                 color: AppColors.accent,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12,
                               ),
                             ),
                           ),
@@ -816,7 +808,6 @@ class _AuthScreenState extends State<AuthScreen> {
           label,
           style: AppText.labelSmall.copyWith(
             color: AppColors.textSecondary,
-            fontSize: 11,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -900,7 +891,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         ? AppColors.textPrimary
                         : AppColors.textMuted,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                    fontSize: 11.5,
                   ),
                 ),
               ],

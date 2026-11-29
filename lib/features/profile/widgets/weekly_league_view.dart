@@ -223,7 +223,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                                 style: AppText.label.copyWith(
                                   color: tierColor,
                                   fontWeight: FontWeight.w700,
-                                  fontSize: 13,
                                   letterSpacing: 0.6,
                                 ),
                                 overflow: TextOverflow.ellipsis,
@@ -289,7 +288,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                         'Ends ${_formatResetLocal(standing.resetAt)}',
                         style: AppText.caption.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 10,
                         ),
                       ),
                     ],
@@ -347,7 +345,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 overflow: TextOverflow.ellipsis,
                 style: AppText.label.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
                 ),
@@ -361,7 +358,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 textAlign: TextAlign.right,
                 style: AppText.caption.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 10,
                 ),
               ),
             ),
@@ -431,9 +427,8 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
               label,
-              style: TextStyle(
+              style: AppText.micro.copyWith(
                 color: color,
-                fontSize: 9,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 1.2,
               ),
@@ -500,7 +495,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                               ? AppColors.accent
                               : AppColors.textPrimary,
                           fontWeight: isMe ? FontWeight.w700 : FontWeight.w600,
-                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -515,11 +509,10 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                           color: AppColors.accent,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: const Text(
+                        child: Text(
                           'You',
-                          style: TextStyle(
+                          style: AppText.micro.copyWith(
                             color: AppColors.onAccent,
-                            fontSize: 9,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -531,7 +524,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                   participant.faction,
                   style: AppText.caption.copyWith(
                     color: AppColors.textMuted,
-                    fontSize: 11,
                   ),
                 ),
               ],
@@ -554,7 +546,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 '${participant.weeklyRuns} runs',
                 style: AppText.caption.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 10,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -577,7 +568,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
           label,
           style: AppText.caption.copyWith(
             color: AppColors.textMuted,
-            fontSize: 9,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.6,
           ),
@@ -595,7 +585,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                 style: AppText.headingSmall.copyWith(
                   color: valueColor,
                   fontWeight: FontWeight.bold,
-                  fontSize: 16,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -605,7 +594,6 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                   unit,
                   style: AppText.caption.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 10,
                   ),
                 ),
               ],

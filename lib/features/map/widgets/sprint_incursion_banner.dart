@@ -53,10 +53,6 @@ class _SprintIncursionBannerState extends State<SprintIncursionBanner>
     return AnimatedBuilder(
       animation: _strobeController,
       builder: (context, child) {
-        final glowAlpha = isRepelled
-            ? 0.3
-            : (0.2 + 0.3 * _strobeController.value);
-
         return Container(
           margin: const EdgeInsets.symmetric(
             horizontal: AppSpacing.s16,
@@ -68,15 +64,9 @@ class _SprintIncursionBannerState extends State<SprintIncursionBanner>
             borderRadius: AppSpacing.br16,
             border: Border.all(
               color: primaryColor.withValues(alpha: 0.85),
-              width: 2.0,
+              width: 1.0,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: primaryColor.withValues(alpha: glowAlpha),
-                blurRadius: 18.0,
-                spreadRadius: 2.0,
-              ),
-            ],
+            boxShadow: AppElevation.floating,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

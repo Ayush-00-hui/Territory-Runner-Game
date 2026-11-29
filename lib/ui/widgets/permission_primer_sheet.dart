@@ -110,7 +110,6 @@ class PermissionPrimerSheet extends StatelessWidget {
                     Text(
                       config.title,
                       style: AppText.headingSmall.copyWith(
-                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
                         color: AppColors.textPrimary,
@@ -121,7 +120,6 @@ class PermissionPrimerSheet extends StatelessWidget {
                       config.subtitle,
                       style: AppText.label.copyWith(
                         color: AppColors.accent,
-                        fontSize: 9.5,
                         letterSpacing: 1.1,
                       ),
                     ),
@@ -137,7 +135,6 @@ class PermissionPrimerSheet extends StatelessWidget {
             config.description,
             style: AppText.bodyMedium.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13,
               height: 1.4,
             ),
           ),
@@ -230,14 +227,12 @@ class PermissionPrimerSheet extends StatelessWidget {
               Text(
                 title,
                 style: AppText.bodyBold.copyWith(
-                  fontSize: 12,
                   color: AppColors.textPrimary,
                 ),
               ),
               Text(
                 description,
                 style: AppText.bodySmall.copyWith(
-                  fontSize: 10.5,
                   color: AppColors.textMuted,
                 ),
               ),

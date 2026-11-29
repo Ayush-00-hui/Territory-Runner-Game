@@ -104,7 +104,6 @@ class _RunCountdownOverlayState extends State<RunCountdownOverlay>
                   Text(
                     'GET READY',
                     style: AppText.labelAccent.copyWith(
-                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 3.5,
                       color: AppColors.accent,
@@ -129,7 +128,6 @@ class _RunCountdownOverlayState extends State<RunCountdownOverlay>
                           child: Text(
                             '$_currentSecond',
                             style: AppText.statHero.copyWith(
-                              fontSize: 84,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
                               height: 1.0,
@@ -144,7 +142,6 @@ class _RunCountdownOverlayState extends State<RunCountdownOverlay>
                     'Tap anywhere to cancel',
                     style: AppText.bodySmall.copyWith(
                       color: AppColors.textMuted,
-                      fontSize: 12,
                       letterSpacing: 0.5,
                     ),
                   ),

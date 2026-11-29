@@ -79,16 +79,8 @@ class _LootCrateLayerState extends State<LootCrateLayer>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.bgDeep.withValues(alpha: 0.92),
-                    border: Border.all(color: themeColor, width: 2.2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: themeColor.withValues(
-                          alpha: 0.55 * _pulseController.value,
-                        ),
-                        blurRadius: 14.0 * scale,
-                        spreadRadius: 2.0,
-                      ),
-                    ],
+                    border: Border.all(color: themeColor, width: 1.5),
+                    boxShadow: AppElevation.floating,
                   ),
                   child: Center(
                     child: Icon(icon, color: themeColor, size: 24.0),

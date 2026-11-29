@@ -263,7 +263,6 @@ class ProfileStatCard extends StatelessWidget {
                 value,
                 style: AppText.statMedium.copyWith(
                   color: AppColors.textPrimary,
-                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
@@ -277,7 +276,6 @@ class ProfileStatCard extends StatelessWidget {
                 title,
                 style: AppText.labelSmall.copyWith(
                   color: AppColors.textMuted,
-                  fontSize: 11,
                 ),
               ),
             ),

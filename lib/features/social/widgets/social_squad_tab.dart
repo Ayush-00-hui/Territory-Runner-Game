@@ -107,10 +107,9 @@ class SocialSquadTab extends StatelessWidget {
                     const SizedBox(width: AppSpacing.s6),
                     Text(
                       'Incoming squad invitations (${incomingRequests.length})',
-                      style: const TextStyle(
+                      style: AppText.labelMedium.copyWith(
                         color: AppColors.accent,
                         fontWeight: FontWeight.w700,
-                        fontSize: 11,
                         letterSpacing: 0.6,
                       ),
                     ),
@@ -141,22 +140,20 @@ class SocialSquadTab extends StatelessWidget {
                   size: 40,
                 ),
                 const SizedBox(height: AppSpacing.s12),
-                const Text(
+                Text(
                   'No squad members yet',
-                  style: TextStyle(
+                  style: AppText.titleSmall.copyWith(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 14,
                     letterSpacing: 0.4,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s6),
-                const Text(
+                Text(
                   'Add rival athletes or team members to monitor their territories and challenge them to duels.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: AppText.bodySmall.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
                     height: 1.4,
                   ),
                 ),
@@ -331,19 +328,17 @@ class SocialSquadTab extends StatelessWidget {
               children: [
                 Text(
                   req.requesterName,
-                  style: const TextStyle(
+                  style: AppText.bodyMedium.copyWith(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 13,
                   ),
                 ),
                 Text(
                   req.requesterCode.isNotEmpty
                       ? '${req.requesterCode}${req.requesterFaction.isNotEmpty ? ' • ${req.requesterFaction}' : ''}'
                       : req.requesterFaction,
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 11,
                   ),
                 ),
               ],
@@ -412,10 +407,9 @@ class SocialSquadTab extends StatelessWidget {
                         friend.username,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: AppText.titleSmall.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.w700,
-                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -432,9 +426,8 @@ class SocialSquadTab extends StatelessWidget {
                       ),
                       child: Text(
                         'Lvl ${friend.level}',
-                        style: const TextStyle(
+                        style: AppText.micro.copyWith(
                           color: AppColors.accent,
-                          fontSize: 9,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -446,9 +439,8 @@ class SocialSquadTab extends StatelessWidget {
                   '${friend.runnerCode.isNotEmpty ? '${friend.runnerCode} • ' : ''}'
                   '${friend.faction.isNotEmpty ? '${friend.faction} • ' : ''}'
                   '$areaFormatted • ${friend.totalRuns} runs',
-                  style: const TextStyle(
+                  style: AppText.caption.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 11,
                   ),
                 ),
               ],

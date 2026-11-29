@@ -144,12 +144,8 @@ class RunShareCardRenderer {
       canvas,
       'TERRITORY RUNNER',
       const Offset(64, 64),
-      TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
+      AppText.displaySmall.copyWith(
         letterSpacing: 2.0,
-        fontFamily: 'Inter',
       ),
     );
 
@@ -172,11 +168,9 @@ class RunShareCardRenderer {
       canvas,
       'Closed loop',
       const Offset(targetSize - 230, 68),
-      TextStyle(
+      AppText.statSmall.copyWith(
         color: accentColor,
-        fontSize: 16,
         fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
       ),
     );
 
@@ -195,12 +189,8 @@ class RunShareCardRenderer {
       canvas,
       callsign.toUpperCase(),
       const Offset(64, 680),
-      TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 44,
-        fontWeight: FontWeight.w700,
+      AppText.displayLarge.copyWith(
         letterSpacing: 1.5,
-        fontFamily: 'Inter',
       ),
     );
 
@@ -208,11 +198,8 @@ class RunShareCardRenderer {
       canvas,
       _formatDate(),
       const Offset(64, 735),
-      TextStyle(
+      AppText.statMedium.copyWith(
         color: AppColors.textMuted,
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        fontFamily: 'Inter',
       ),
     );
 
@@ -240,22 +227,16 @@ class RunShareCardRenderer {
       canvas,
       'DISTANCE',
       Offset(64 + colWidth * 0.5 - 45, 808),
-      TextStyle(
+      AppText.titleMedium.copyWith(
         color: AppColors.textSecondary,
-        fontSize: 18,
         fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
       ),
     );
     _drawText(
       canvas,
       '${distanceKm.toStringAsFixed(2)} KM',
       Offset(64 + colWidth * 0.5 - 65, 846),
-      TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 32,
-        fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
+      AppText.displayMedium.copyWith(
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
@@ -274,22 +255,16 @@ class RunShareCardRenderer {
       canvas,
       'PACE',
       Offset(64 + colWidth * 1.5 - 28, 808),
-      TextStyle(
+      AppText.titleMedium.copyWith(
         color: AppColors.textSecondary,
-        fontSize: 18,
         fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
       ),
     );
     _drawText(
       canvas,
       '${_formatPace()} /KM',
       Offset(64 + colWidth * 1.5 - 60, 846),
-      TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 32,
-        fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
+      AppText.displayMedium.copyWith(
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
@@ -308,22 +283,17 @@ class RunShareCardRenderer {
       canvas,
       'CLAIMED',
       Offset(64 + colWidth * 2.5 - 42, 808),
-      TextStyle(
+      AppText.titleMedium.copyWith(
         color: AppColors.textSecondary,
-        fontSize: 18,
         fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
       ),
     );
     _drawText(
       canvas,
       _formatArea(),
       Offset(64 + colWidth * 2.5 - 65, 846),
-      TextStyle(
+      AppText.displayMedium.copyWith(
         color: accentColor,
-        fontSize: 32,
-        fontWeight: FontWeight.w700,
-        fontFamily: 'Inter',
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
@@ -333,12 +303,10 @@ class RunShareCardRenderer {
       canvas,
       'Server-verified territory • GPS spatial parity',
       const Offset(240, 990),
-      TextStyle(
+      AppText.titleSmall.copyWith(
         color: AppColors.textMuted.withValues(alpha: 0.6),
-        fontSize: 15,
         fontWeight: FontWeight.w700,
         letterSpacing: 1.0,
-        fontFamily: 'Inter',
       ),
     );
 

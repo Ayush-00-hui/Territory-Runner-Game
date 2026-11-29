@@ -271,7 +271,6 @@ class _BodyDetailsSheetState extends State<BodyDetailsSheet> {
                       'Stored on device only. Never sent to any server or shared.',
                       style: AppText.caption.copyWith(
                         color: AppColors.textSecondary,
-                        fontSize: 11,
                       ),
                     ),
                   ),

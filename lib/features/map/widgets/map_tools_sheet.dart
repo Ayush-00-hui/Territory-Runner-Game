@@ -406,7 +406,6 @@ class _ToolTile extends StatelessWidget {
                       subtitle,
                       style: AppText.bodySmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 11,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

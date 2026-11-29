@@ -154,12 +154,10 @@ class _SosShieldButtonState extends State<SosShieldButton>
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
                                 'SOS',
-                                style: TextStyle(
+                                style: AppText.micro.copyWith(
                                   color: AppColors.textPrimary,
-                                  fontSize: 8.5,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.6,
-                                  fontFamily: AppText.fontFamily,
                                 ),
                               ),
                             ),

@@ -41,15 +41,9 @@ class _TacticalLoadoutSheetState extends State<TacticalLoadoutSheet> {
         borderRadius: BorderRadius.circular(24.0),
         border: Border.all(
           color: AppColors.accent.withValues(alpha: 0.8),
-          width: 1.8,
+          width: 1.0,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.accent.withValues(alpha: 0.25),
-            blurRadius: 24.0,
-            spreadRadius: 2.0,
-          ),
-        ],
+        boxShadow: AppElevation.floating,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

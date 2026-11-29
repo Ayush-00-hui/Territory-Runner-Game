@@ -313,11 +313,8 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: palette.textPrimary, size: 20),
-        titleTextStyle: TextStyle(
-          fontFamily: AppText.fontFamily,
+        titleTextStyle: AppText.titleMedium.copyWith(
           color: palette.textPrimary,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
         ),
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,

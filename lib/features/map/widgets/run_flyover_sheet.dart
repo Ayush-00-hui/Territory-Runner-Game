@@ -217,14 +217,9 @@ class _RunFlyoverSheetState extends State<RunFlyoverSheet> {
                             color: AppColors.accent,
                             border: Border.all(
                               color: AppColors.surface,
-                              width: 2.5,
+                              width: 2.0,
                             ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.accent.withValues(alpha: 0.5),
-                                blurRadius: 10.0,
-                              ),
-                            ],
+                            boxShadow: AppElevation.floating,
                           ),
                         ),
                       ),

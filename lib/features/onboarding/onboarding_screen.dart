@@ -119,7 +119,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             overflow: TextOverflow.ellipsis,
                             style: AppText.label.copyWith(
                               color: AppColors.textPrimary,
-                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.4,
                             ),
@@ -141,7 +140,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           'SKIP',
                           style: AppText.label.copyWith(
                             color: AppColors.textMuted,
-                            fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.0,
                           ),
@@ -331,7 +329,6 @@ class _SlideView extends StatelessWidget {
                               statusPillText,
                               style: AppText.labelSmall.copyWith(
                                 color: AppColors.textPrimary,
-                                fontSize: 10,
                                 letterSpacing: 0.8,
                               ),
                             ),
@@ -370,7 +367,6 @@ class _SlideView extends StatelessWidget {
                       badge,
                       style: AppText.label.copyWith(
                         color: AppColors.accent,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
                       ),
@@ -382,7 +378,6 @@ class _SlideView extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: AppText.headingMedium.copyWith(
                       color: AppColors.textPrimary,
-                      fontSize: 22,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
                     ),
@@ -393,7 +388,6 @@ class _SlideView extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: AppText.bodyMedium.copyWith(
                       color: AppColors.textSecondary,
-                      fontSize: 13,
                       height: 1.45,
                     ),
                   ),

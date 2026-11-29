@@ -74,7 +74,6 @@ class RunShareCardThemeSelector extends StatelessWidget {
               label,
               style: AppText.label.copyWith(
                 color: isSelected ? AppColors.accent : AppColors.textSecondary,
-                fontSize: 10.5,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4,
               ),

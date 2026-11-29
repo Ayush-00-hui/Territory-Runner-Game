@@ -594,10 +594,9 @@ class _GhostHudChip extends StatelessWidget {
             const SizedBox(width: AppSpacing.s6),
             Text(
               telemetry.statusText,
-              style: TextStyle(
+              style: AppText.labelMedium.copyWith(
                 color: tint,
                 fontWeight: FontWeight.w600,
-                fontSize: 11,
                 letterSpacing: 0.2,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),

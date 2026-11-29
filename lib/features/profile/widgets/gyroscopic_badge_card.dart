@@ -95,15 +95,9 @@ class _GyroscopicBadgeCardState extends State<GyroscopicBadgeCard>
             borderRadius: BorderRadius.circular(20.0),
             border: Border.all(
               color: widget.accentColor.withValues(alpha: 0.6),
-              width: 1.5,
+              width: 1.0,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: widget.accentColor.withValues(alpha: 0.2),
-                blurRadius: 18.0,
-                offset: Offset(-_rotateY * 20.0, _rotateX * 20.0),
-              ),
-            ],
+            boxShadow: AppElevation.floating,
           ),
           child: Stack(
             children: [

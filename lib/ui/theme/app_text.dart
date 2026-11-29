@@ -17,6 +17,16 @@ class AppText {
   // ATHLETIC DISPLAY NUMBERS (TABULAR FIGURES)
   // ==========================================
 
+  /// Massive 64sp AMOLED ambient readout
+  static const TextStyle displayHero = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 64,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1.0,
+    color: AppColors.textPrimary,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
   /// Massive 44sp metric readout (live pace, distance hero)
   static const TextStyle displayLarge = TextStyle(
     fontFamily: fontFamily,
@@ -169,6 +179,9 @@ class AppText {
     fontWeight: FontWeight.w400,
     color: AppColors.textMuted,
   );
+
+  /// Micro-badge label (10sp w600)
+  static const TextStyle badge = labelSmall;
 
   /// Tabular unit style: smaller and muted next to hero digits
   static const TextStyle statUnit = TextStyle(

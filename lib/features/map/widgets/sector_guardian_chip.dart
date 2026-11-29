@@ -52,13 +52,8 @@ class _SectorGuardianChipState extends State<SectorGuardianChip> {
       decoration: BoxDecoration(
         color: AppColors.surface.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(color: themeColor, width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: themeColor.withValues(alpha: 0.35),
-            blurRadius: 10.0,
-          ),
-        ],
+        border: Border.all(color: themeColor, width: 1.0),
+        boxShadow: AppElevation.floating,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -224,7 +224,6 @@ class _ModeRadioTile extends StatelessWidget {
                       subtitle,
                       style: AppText.bodySmall.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 11,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -323,7 +322,6 @@ class _StatItem extends StatelessWidget {
           label,
           style: AppText.caption.copyWith(
             color: AppColors.textMuted,
-            fontSize: 10,
           ),
         ),
         const SizedBox(height: 2),
@@ -366,7 +364,6 @@ class _GhostEmptyStateCard extends StatelessWidget {
               message,
               style: AppText.bodySmall.copyWith(
                 color: AppColors.textMuted,
-                fontSize: 11,
               ),
             ),
           ),

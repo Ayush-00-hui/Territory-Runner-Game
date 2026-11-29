@@ -50,15 +50,9 @@ class LootCollectedSheet extends StatelessWidget {
         borderRadius: AppSpacing.br24,
         border: Border.all(
           color: themeColor.withValues(alpha: 0.8),
-          width: 1.8,
+          width: 1.0,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: themeColor.withValues(alpha: 0.35),
-            blurRadius: 24.0,
-            spreadRadius: 2.0,
-          ),
-        ],
+        boxShadow: AppElevation.floating,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

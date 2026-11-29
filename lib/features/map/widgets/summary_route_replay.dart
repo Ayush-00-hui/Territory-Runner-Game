@@ -107,7 +107,6 @@ class SummaryRouteReplay extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: AppText.label.copyWith(
                                 color: AppColors.accent,
-                                fontSize: 9.5,
                                 fontWeight: FontWeight.w700,
                                 fontFeatures: const [
                                   FontFeature.tabularFigures(),
@@ -160,7 +159,6 @@ class SummaryRouteReplay extends StatelessWidget {
                             isDone ? 'Replay' : 'Tap to skip',
                             style: AppText.labelSmall.copyWith(
                               color: AppColors.textSecondary,
-                              fontSize: 9,
                             ),
                           ),
                         ],

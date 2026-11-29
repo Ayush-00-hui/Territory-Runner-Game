@@ -51,7 +51,6 @@ class SocialHubHeader extends StatelessWidget {
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.6,
-                    fontSize: 15,
                   ),
                 ),
               ),
@@ -147,12 +146,11 @@ class SocialHubHeader extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: AppText.labelMedium.copyWith(
                   color: isSelected
                       ? AppColors.onAccent
                       : AppColors.textSecondary,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                  fontSize: 12,
                   letterSpacing: 0.4,
                 ),
               ),

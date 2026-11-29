@@ -56,19 +56,18 @@ void showProfileAuthModal(
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.sports_score_rounded,
                             color: AppColors.accent,
                             size: 24,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: AppSpacing.s8),
                           Text(
                             'Athlete cloud sync',
-                            style: TextStyle(
+                            style: AppText.titleMedium.copyWith(
                               color: AppColors.textPrimary,
-                              fontSize: 17,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.4,
                             ),
@@ -115,12 +114,11 @@ void showProfileAuthModal(
                               child: Center(
                                 child: Text(
                                   'Phone OTP',
-                                  style: TextStyle(
+                                  style: AppText.bodyMedium.copyWith(
                                     color: authMode == 0
                                         ? AppColors.onAccent
                                         : AppColors.textSecondary,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 13,
                                   ),
                                 ),
                               ),
@@ -145,12 +143,11 @@ void showProfileAuthModal(
                               child: Center(
                                 child: Text(
                                   'Email',
-                                  style: TextStyle(
+                                  style: AppText.bodyMedium.copyWith(
                                     color: authMode == 1
                                         ? AppColors.onAccent
                                         : AppColors.textSecondary,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 13,
                                   ),
                                 ),
                               ),
@@ -165,11 +162,10 @@ void showProfileAuthModal(
                   if (authMode == 0) ...[
                     // --- PHONE OTP MODE ---
                     if (!codeSent) ...[
-                      const Text(
+                      Text(
                         'Enter your mobile number to verify your runner profile and sync claimed territories:',
-                        style: TextStyle(
+                        style: AppText.bodyMedium.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 13,
                           height: 1.4,
                         ),
                       ),
@@ -184,9 +180,8 @@ void showProfileAuthModal(
                         decoration: InputDecoration(
                           labelText:
                               'Mobile Number (+ country code e.g. +91...)',
-                          labelStyle: const TextStyle(
+                          labelStyle: AppText.bodySmall.copyWith(
                             color: AppColors.textMuted,
-                            fontSize: 12,
                           ),
                           prefixIcon: const Icon(
                             Icons.phone_iphone,
@@ -263,9 +258,8 @@ void showProfileAuthModal(
                                     content: Text(
                                       'Firebase returned: ${e.message ?? e.code}\n\n'
                                       'To authenticate seamlessly in testing, you can tap Demo Login below.',
-                                      style: const TextStyle(
+                                      style: AppText.bodyMedium.copyWith(
                                         color: AppColors.textSecondary,
-                                        fontSize: 13,
                                         height: 1.4,
                                       ),
                                     ),
@@ -328,9 +322,8 @@ void showProfileAuthModal(
                     ] else ...[
                       Text(
                         'Enter the 6-digit OTP code sent to ${phoneController.text}:',
-                        style: const TextStyle(
+                        style: AppText.bodyMedium.copyWith(
                           color: AppColors.textSecondary,
-                          fontSize: 13,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -339,9 +332,8 @@ void showProfileAuthModal(
                         keyboardType: TextInputType.number,
                         maxLength: 6,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: AppText.headlineLarge.copyWith(
                           color: AppColors.textPrimary,
-                          fontSize: 24,
                           letterSpacing: 8,
                           fontWeight: FontWeight.bold,
                         ),

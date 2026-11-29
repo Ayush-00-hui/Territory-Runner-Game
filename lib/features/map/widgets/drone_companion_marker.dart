@@ -61,14 +61,8 @@ class _DroneCompanionMarkerState extends State<DroneCompanionMarker>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.surface,
-                    border: Border.all(color: AppColors.accent, width: 1.8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.accent.withValues(alpha: 0.5),
-                        blurRadius: 10.0,
-                        spreadRadius: 1.5,
-                      ),
-                    ],
+                    border: Border.all(color: AppColors.accent, width: 1.2),
+                    boxShadow: AppElevation.floating,
                   ),
                   child: const Center(
                     child: Icon(

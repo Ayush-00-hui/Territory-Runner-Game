@@ -93,7 +93,6 @@ class SummaryCoachCard extends StatelessWidget {
                                 'Coach debrief • ${insight?.moodTag.name.toLowerCase() ?? 'coach'}',
                                 style: AppText.label.copyWith(
                                   color: AppColors.accent,
-                                  fontSize: 10.5,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.4,
                                 ),
@@ -105,7 +104,6 @@ class SummaryCoachCard extends StatelessWidget {
                         Text(
                           insight?.summary ?? 'Run complete. Every closed loop expands your territory.',
                           style: AppText.body.copyWith(
-                            fontSize: 12,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -134,7 +132,6 @@ class SummaryCoachCard extends StatelessWidget {
                                   insight?.tip ?? 'Keep up the rhythm! Regular runs compound your territory.',
                                   style: AppText.bodySmall.copyWith(
                                     color: AppColors.textSecondary,
-                                    fontSize: 11,
                                   ),
                                 ),
                               ),

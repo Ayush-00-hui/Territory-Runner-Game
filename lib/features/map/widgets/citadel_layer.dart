@@ -56,14 +56,8 @@ class _CitadelLayerState extends State<CitadelLayer> {
                   decoration: BoxDecoration(
                     color: AppColors.bgDeep.withValues(alpha: 0.94),
                     shape: BoxShape.circle,
-                    border: Border.all(color: factionColor, width: 2.2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: factionColor.withValues(alpha: 0.45),
-                        blurRadius: 12.0,
-                        spreadRadius: 2.0,
-                      ),
-                    ],
+                    border: Border.all(color: factionColor, width: 1.5),
+                    boxShadow: AppElevation.floating,
                   ),
                   child: const Icon(
                     Icons.fort_rounded,

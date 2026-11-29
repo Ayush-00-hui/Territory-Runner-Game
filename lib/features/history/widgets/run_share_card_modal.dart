@@ -213,7 +213,6 @@ class _RunShareCardModalState extends State<RunShareCardModal> {
                         Text(
                           'Share run',
                           style: AppText.headingSmall.copyWith(
-                            fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
                           ),

@@ -88,7 +88,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                         : elapsedSeconds,
                                   ),
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
                                     ],
@@ -113,7 +112,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                 child: Text(
                                   _formatDuration(movingSeconds),
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
                                     ],
@@ -141,7 +139,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                       ? '${(currentAreaSqm / 10000).toStringAsFixed(1)} ha'
                                       : '0.0 ha',
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     color: AppColors.accent,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
@@ -177,7 +174,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                 child: Text(
                                   '+${elevationGainMeters.toStringAsFixed(0)} m',
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
                                     ],
@@ -199,7 +195,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                 child: Text(
                                   gradeString,
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     color: grade.abs() >= 0.05
                                         ? AppColors.warning
                                         : AppColors.textPrimary,
@@ -227,7 +222,6 @@ class RunHudExpandedDrawer extends StatelessWidget {
                                       ? '${cadenceSpm.toStringAsFixed(0)} spm'
                                       : '-- spm',
                                   style: AppText.bodyBold.copyWith(
-                                    fontSize: 12,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
                                     ],

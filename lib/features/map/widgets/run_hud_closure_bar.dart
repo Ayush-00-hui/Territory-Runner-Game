@@ -140,10 +140,9 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                                 const SizedBox(width: 5),
                                 Text(
                                   widget.runGoal!.title,
-                                  style: const TextStyle(
+                                  style: AppText.labelSmall.copyWith(
                                     color: AppColors.gold,
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 10,
                                     letterSpacing: 0.8,
                                   ),
                                 ),
@@ -164,11 +163,10 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                                     : widget.elapsedSeconds,
                                 currentAreaSqm: widget.currentAreaSqm,
                               ),
-                              style: const TextStyle(
+                              style: AppText.micro.copyWith(
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 9.5,
-                                fontFeatures: [FontFeature.tabularFigures()],
+                                fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
                           ),
@@ -265,7 +263,6 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                                       color: isNearClosure
                                           ? AppColors.accent
                                           : AppColors.textSecondary,
-                                      fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -282,7 +279,6 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                                       color: isNearClosure
                                           ? AppColors.accent
                                           : AppColors.textSecondary,
-                                      fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       fontFeatures: const [
                                         FontFeature.tabularFigures(),

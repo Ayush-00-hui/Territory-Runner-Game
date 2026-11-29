@@ -205,19 +205,22 @@ class _CombinedStatusIndicatorState extends State<CombinedStatusIndicator> {
         onTap: _showDiagnosticSheet,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 32, minWidth: 44),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s8,
-            vertical: 4,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.surface2,
-            borderRadius: AppRadius.brFull,
-            border: Border.all(color: AppColors.borderSubtle, width: 1.0),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          alignment: Alignment.center,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 32, minWidth: 44),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s8,
+              vertical: 4,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.surface2,
+              borderRadius: AppRadius.brFull,
+              border: Border.all(color: AppColors.borderSubtle, width: 1.0),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               Container(
                 width: 6,
                 height: 6,
@@ -232,12 +235,12 @@ class _CombinedStatusIndicatorState extends State<CombinedStatusIndicator> {
                 style: AppText.caption.copyWith(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
-                  fontSize: 11,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
             ],
           ),
+        ),
         ),
       ),
     );

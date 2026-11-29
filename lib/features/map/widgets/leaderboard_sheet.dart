@@ -195,11 +195,10 @@ class LeaderboardSheet extends StatelessWidget {
                                           color: AppColors.accent,
                                           borderRadius: AppSpacing.br8,
                                         ),
-                                        child: const Text(
+                                        child: Text(
                                           'You',
-                                          style: TextStyle(
+                                          style: AppText.micro.copyWith(
                                             color: AppColors.onAccent,
-                                            fontSize: 9,
                                             fontWeight: FontWeight.w700,
                                           ),
                                         ),

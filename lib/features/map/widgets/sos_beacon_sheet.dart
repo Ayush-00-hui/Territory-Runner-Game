@@ -102,7 +102,6 @@ class _SosBeaconSheetState extends State<_SosBeaconSheet> {
                       'Emergency SOS beacon',
                       style: AppText.headingSmall.copyWith(
                         color: AppColors.error,
-                        fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -111,7 +110,6 @@ class _SosBeaconSheetState extends State<_SosBeaconSheet> {
                       'GPS: ${position.latitude.toStringAsFixed(6)}, ${position.longitude.toStringAsFixed(6)}',
                       style: AppText.label.copyWith(
                         color: AppColors.textMuted,
-                        fontSize: 10,
                       ),
                     ),
                   ],
@@ -143,7 +141,7 @@ class _SosBeaconSheetState extends State<_SosBeaconSheet> {
               icon: const Icon(Icons.phone_in_talk_rounded, size: 22),
               label: const Text(
                 'Call emergency (911)',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                style: AppText.button,
               ),
               onPressed: () async {
                 final launched = await _safetyService.callEmergencyServices(
