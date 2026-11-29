@@ -12,6 +12,7 @@ import '../models/territory.dart';
 import '../features/gameplay/polygon_enclosure_engine.dart';
 import '../features/gameplay/territory_service.dart';
 import 'api_client.dart';
+import 'box_quarantine_service.dart';
 import 'hive_encryption_service.dart';
 import 'motion_sensor_service.dart';
 
@@ -336,7 +337,7 @@ class SyncQueueService {
 
   Future<Box<String>> _openEncryptedBox(String name) async {
     final cipher = await _encryptionService.getCipherForBox(name);
-    return Hive.openBox<String>(name, encryptionCipher: cipher);
+    return BoxQuarantineService.safeOpenBox<String>(name, cipher: cipher);
   }
 
   void _updateUnsettledCount() {

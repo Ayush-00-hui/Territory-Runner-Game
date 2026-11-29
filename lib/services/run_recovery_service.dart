@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../core/logging/app_logger.dart';
+import 'box_quarantine_service.dart';
 import 'hive_encryption_service.dart';
 
 /// Represents a persisted snapshot of an in-progress athletic run session.
@@ -144,21 +146,21 @@ class RunRecoveryService {
   RunRecoveryService._internal({HiveEncryptionService? encryptionService})
     : _encryptionService = encryptionService ?? HiveEncryptionService();
 
+  @visibleForTesting
+  static void resetForTesting() {
+    _instance._box = null;
+  }
+
   Future<void> init() async {
     if (_box == null || !_box!.isOpen) {
       if (Hive.isBoxOpen(boxName)) {
         _box = Hive.box<String>(boxName);
       } else {
-        try {
-          final cipher = await _encryptionService.getCipherForBox(boxName);
-          _box = await Hive.openBox<String>(boxName, encryptionCipher: cipher);
-        } catch (e) {
-          AppLogger.warning(
-            'Failed opening encrypted recovery box $boxName ($e)',
-            tag: 'RunRecoveryService',
-          );
-          rethrow;
-        }
+        final cipher = await _encryptionService.getCipherForBox(boxName);
+        _box = await BoxQuarantineService.safeOpenBox<String>(
+          boxName,
+          cipher: cipher,
+        );
       }
     }
   }

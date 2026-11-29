@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../core/logging/app_logger.dart';
 import '../models/run_log_entry.dart';
+import 'box_quarantine_service.dart';
 import 'hive_encryption_service.dart';
 
 /// Personal records calculated strictly from authentic recorded run sessions.
@@ -74,21 +75,22 @@ class RunLogService {
   RunLogService._internal({HiveEncryptionService? encryptionService})
     : _encryptionService = encryptionService ?? HiveEncryptionService();
 
+  @visibleForTesting
+  static void resetForTesting() {
+    _instance._box = null;
+    _instance.runsNotifier.value = [];
+  }
+
   Future<void> init() async {
     if (_box == null || !_box!.isOpen) {
       if (Hive.isBoxOpen(boxName)) {
         _box = Hive.box<String>(boxName);
       } else {
-        try {
-          final cipher = await _encryptionService.getCipherForBox(boxName);
-          _box = await Hive.openBox<String>(boxName, encryptionCipher: cipher);
-        } catch (e) {
-          AppLogger.warning(
-            'Failed opening encrypted box $boxName ($e). Retrying without wiping.',
-            tag: 'RunLogService',
-          );
-          rethrow;
-        }
+        final cipher = await _encryptionService.getCipherForBox(boxName);
+        _box = await BoxQuarantineService.safeOpenBox<String>(
+          boxName,
+          cipher: cipher,
+        );
       }
     }
     _loadRunsFromBox();
