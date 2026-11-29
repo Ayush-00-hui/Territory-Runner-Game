@@ -116,7 +116,8 @@ class _AddFriendSheetContentState extends State<AddFriendSheetContent> {
         _results = matches;
         _isSearching = false;
       });
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to search runners online: $e', tag: 'SocialAddFriend');
       if (!mounted || _searchController.text.trim() != trimmed) return;
       setState(() {
         _results = [];

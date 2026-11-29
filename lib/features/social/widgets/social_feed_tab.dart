@@ -57,7 +57,8 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
         _feedItems = items;
         _isLoading = false;
       });
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to fetch activity feed: $e', tag: 'SocialFeedTab');
       if (!mounted) return;
       setState(() {
         _isLoading = false;
@@ -101,7 +102,8 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
       } else {
         await _apiClient.sendKudos(item.id, reaction);
       }
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to update kudos: $e', tag: 'SocialFeedTab');
       // Revert on error
       if (!mounted) return;
       setState(() {
@@ -124,7 +126,8 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
       if (mounted) {
         AppToast.show(context, 'Post hidden from your feed.');
       }
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to hide post: $e', tag: 'SocialFeedTab');
       if (mounted) {
         AppToast.show(context, 'Network error hiding post.');
       }
@@ -180,7 +183,8 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
       if (mounted) {
         AppToast.show(context, 'User blocked.');
       }
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to hide post: $e', tag: 'SocialFeedTab');
       if (mounted) {
         AppToast.show(context, 'Failed to block user. Please retry.');
       }
@@ -307,7 +311,9 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
                           await _apiClient.updateSettings({
                             'share_runs_with_friends': true,
                           });
-                        } catch (_) {}
+                        } catch (e) {
+                          AppLogger.warning('Failed to sync share_runs_with_friends setting: $e', tag: 'SocialFeedTab');
+                        }
                         if (context.mounted) {
                           AppToast.show(
                             context,

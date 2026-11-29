@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Classifies the athletic locomotion regime of an active run.
 enum LocomotionRegime {
   humanRunning,
@@ -137,8 +139,8 @@ class LocomotionVerificationService {
       }
 
       _isModelLoaded = true;
-    } catch (_) {
-      // Graceful fallback to embedded calibrated parameters
+    } catch (e) {
+      AppLogger.debug('Locomotion metadata load notice (using calibrated defaults): $e', tag: 'LocomotionVerificationService');
       _isModelLoaded = true;
     }
   }

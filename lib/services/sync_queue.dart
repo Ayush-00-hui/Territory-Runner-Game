@@ -659,7 +659,8 @@ class SyncQueueService {
             (v) => RejectedRun.fromJson(jsonDecode(v) as Map<String, dynamic>),
           )
           .toList();
-    } catch (_) {
+    } catch (e, stack) {
+      AppLogger.warning('Failed to load rejected runs from box', error: e, stackTrace: stack, tag: 'SyncQueue');
       return [];
     }
   }

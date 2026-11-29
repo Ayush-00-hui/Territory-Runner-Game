@@ -92,7 +92,9 @@ class TieredAchievementService {
         try {
           final json = jsonDecode(raw) as Map<String, dynamic>;
           timeline.add(AchievementTimelineEntry.fromJson(json));
-        } catch (_) {}
+        } catch (e) {
+          AppLogger.warning('Failed to parse achievement timeline entry: $raw ($e)', tag: 'TieredAchievementService');
+        }
       }
       timeline.sort((a, b) => b.unlockedAt.compareTo(a.unlockedAt));
       return timeline;

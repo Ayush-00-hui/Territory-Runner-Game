@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../core/logging/app_logger.dart';
+
 /// Represents the customizable runner buddy / avatar configuration.
 class RunnerAvatar {
   final String headwearId;
@@ -74,7 +76,9 @@ class RunnerAvatar {
       if (decoded is Map<String, dynamic>) {
         return RunnerAvatar.fromJson(decoded);
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.warning('Failed to deserialize RunnerAvatar; falling back to default', error: e, tag: 'RunnerAvatar');
+    }
     return defaultAvatar;
   }
 

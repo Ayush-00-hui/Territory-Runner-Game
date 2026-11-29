@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Configuration constraints for synthesizing a generative running loop.
 class RouteLoopConstraints {
   final double targetDistanceKm;
@@ -86,8 +88,8 @@ class RouteLoopSynthesizerService {
             .toList();
       }
       _isModelLoaded = true;
-    } catch (_) {
-      // Fallback to embedded calibrated parameters
+    } catch (e) {
+      AppLogger.debug('Route loop synthesizer metadata load notice: $e', tag: 'RouteLoopSynthesizerService');
       _isModelLoaded = true;
     }
   }

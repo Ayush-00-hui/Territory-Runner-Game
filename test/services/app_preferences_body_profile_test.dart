@@ -112,5 +112,24 @@ void main() {
         expect(prefs.bodyProfile?.skippedRunCount, equals(3));
       },
     );
+
+    test('Zero speed or null duration does not crash with division by zero or NaN', () {
+      final prefs = AppPreferences();
+      final kcal = prefs.estimatePhysiologicalCalories(
+        distanceKm: 5.0,
+        speedKmh: 0.0,
+        durationMinutes: null,
+      );
+      expect(kcal.grossKcal.isFinite, isTrue);
+      expect(kcal.grossKcal, greaterThanOrEqualTo(0));
+
+      final estimate = prefs.estimateCalories(
+        distanceKm: 5.0,
+        speedKmh: 0.0,
+        durationMinutes: null,
+      );
+      expect(estimate, isA<int>());
+      expect(estimate, greaterThanOrEqualTo(0));
+    });
   });
 }

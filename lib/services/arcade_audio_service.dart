@@ -48,7 +48,9 @@ class ArcadeAudioService {
       } else {
         await HapticFeedback.lightImpact();
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Proximity cue haptics error: $e', tag: 'ArcadeAudioService');
+    }
   }
 
   /// Plays triumphant territory capture victory fanfare and double heavy haptic.
@@ -91,6 +93,8 @@ class ArcadeAudioService {
         await HapticFeedback.heavyImpact();
         await Future.delayed(const Duration(milliseconds: 150));
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Proximity cue haptics error: $e', tag: 'ArcadeAudioService');
+    }
   }
 }

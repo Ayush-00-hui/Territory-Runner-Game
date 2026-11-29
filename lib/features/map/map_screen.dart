@@ -130,7 +130,8 @@ class _MapScreenState extends State<MapScreen>
   MapRunController _resolveController() {
     try {
       return Provider.of<MapRunController>(context, listen: false);
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Provider lookup not found, using local controller fallback: $e', tag: 'MapScreen');
       return _localController ??= MapRunController();
     }
   }
@@ -168,7 +169,7 @@ class _MapScreenState extends State<MapScreen>
         _activeCelebration = TerritoryCaptureCelebration(
           xpEarned: xp,
           netAreaSqM: netArea,
-          timestamp: DateTime.now().toIso8601String(),
+          timestamp: DateTime.now().toUtc().toIso8601String(),
         );
       });
       LoopCelebrationOverlay.show(
@@ -317,7 +318,9 @@ class _MapScreenState extends State<MapScreen>
     if (AppMotion.isReducedMotion(context) || isTestEnv) {
       try {
         _mapController.move(destLocation, destZoom);
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.debug('Direct map move note: $e', tag: 'MapScreen');
+      }
       return;
     }
 
@@ -353,15 +356,20 @@ class _MapScreenState extends State<MapScreen>
             LatLng(latTween.evaluate(curved), lngTween.evaluate(curved)),
             zoomTween.evaluate(curved),
           );
-        } catch (_) {}
+        } catch (e) {
+          AppLogger.debug('Animated camera frame move note: $e', tag: 'MapScreen');
+        }
       };
 
       curved.addListener(_cameraListener!);
       _cameraAnimationController.forward();
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Animated camera move failed ($e), falling back to immediate move', tag: 'MapScreen');
       try {
         _mapController.move(destLocation, destZoom);
-      } catch (_) {}
+      } catch (err) {
+        AppLogger.debug('Fallback map move note: $err', tag: 'MapScreen');
+      }
     }
   }
 
@@ -426,8 +434,8 @@ class _MapScreenState extends State<MapScreen>
       if (merged > 0 && mounted) {
         _refreshTerritoryCache();
       }
-    } catch (_) {
-      // Offline or unauthenticated; retain local Hive territory cache silently.
+    } catch (e) {
+      AppLogger.debug('Remote territory fetch note (offline/unauthenticated): $e', tag: 'MapScreen');
     }
   }
 
@@ -715,7 +723,9 @@ class _MapScreenState extends State<MapScreen>
     MapRunController? watched;
     try {
       watched = context.watch<MapRunController>();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('context.watch<MapRunController> note: $e', tag: 'MapScreen');
+    }
     controller = watched ?? (_localController ??= MapRunController());
 
     final pad = MediaQuery.paddingOf(context);

@@ -1,5 +1,7 @@
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../core/logging/app_logger.dart';
+
 /// Territory Runner Version & Build Constants
 ///
 /// Automatically retrieves runtime package metadata from `package_info_plus`
@@ -38,8 +40,8 @@ class AppVersion {
       if (info.buildNumber.isNotEmpty) {
         _buildNumber = info.buildNumber;
       }
-    } catch (_) {
-      // In unit test environments or when channel is unavailable, preserve defaults
+    } catch (e) {
+      AppLogger.debug('PackageInfo unavailable; using default app version: $e', tag: 'AppVersion');
     }
   }
 

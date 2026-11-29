@@ -71,7 +71,9 @@ class DailyQuestService {
       final prev = prefs.getInt(key) ?? 0;
       await prefs.setInt(key, prev + count);
       revisionNotifier.value++;
-    } catch (_) {}
+    } catch (e, stack) {
+      AppLogger.warning('Failed to record new blocks today', error: e, stackTrace: stack, tag: 'DailyQuestService');
+    }
   }
 
   /// Records a territory defense/fortification action completed today.
@@ -81,7 +83,9 @@ class DailyQuestService {
       final key = '$_defendedPrefix${_dateKey(now ?? DateTime.now())}';
       await prefs.setBool(key, true);
       revisionNotifier.value++;
-    } catch (_) {}
+    } catch (e, stack) {
+      AppLogger.warning('Failed to record new blocks today', error: e, stackTrace: stack, tag: 'DailyQuestService');
+    }
   }
 
   /// Synchronously builds today's 3 rotating daily quests from the given state.
@@ -274,7 +278,9 @@ class DailyQuestService {
       if (rawClaimed != null && rawClaimed.isNotEmpty) {
         claimedIds = (jsonDecode(rawClaimed) as List).cast<String>().toSet();
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppLogger.warning('Failed to load today quest preferences', error: e, stackTrace: stack, tag: 'DailyQuestService');
+    }
 
     return getTodayQuestsSync(
       now: currentNow,

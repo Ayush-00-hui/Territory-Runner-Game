@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/logging/app_logger.dart';
@@ -278,9 +278,13 @@ class IntervalWorkoutTimeline {
       final announcement = isWorkoutEnding
           ? 'Workout completed. Great effort!'
           : '${phase.type.displayName}. ${phase.formattedTarget}.';
-      // ignore: deprecated_member_use
-      SemanticsService.announce(announcement, TextDirection.ltr);
-    } catch (_) {}
+      final view = WidgetsBinding.instance.platformDispatcher.views.firstOrNull;
+      if (view != null) {
+        SemanticsService.sendAnnouncement(view, announcement, TextDirection.ltr);
+      }
+    } catch (e) {
+      AppLogger.debug('Semantics announcement failed: $e', tag: 'IntervalWorkoutService');
+    }
   }
 
   void _dispatchSnapshot({required double currentDistanceM}) {

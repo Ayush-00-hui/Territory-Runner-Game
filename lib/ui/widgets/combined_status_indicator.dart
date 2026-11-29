@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../core/logging/app_logger.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
@@ -112,7 +114,9 @@ class _CombinedStatusIndicatorState extends State<CombinedStatusIndicator> {
     try {
       final enabled = await Geolocator.isLocationServiceEnabled();
       if (mounted) setState(() => _isLocationServiceEnabled = enabled);
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Failed to check location service status: $e', tag: 'CombinedStatusIndicator');
+    }
   }
 
   ({String label, Color dotColor, SystemStatusSeverity severity})
@@ -293,7 +297,9 @@ class _DiagnosticSheetContentState extends State<_DiagnosticSheetContent> {
     try {
       final enabled = await Geolocator.isLocationServiceEnabled();
       if (mounted) setState(() => _isLocationServiceEnabled = enabled);
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Failed to check location service status: $e', tag: 'CombinedStatusIndicator');
+    }
   }
 
   @override

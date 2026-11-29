@@ -74,7 +74,8 @@ class _ProfilePageState extends State<ProfilePage>
     if (widget.initialProfile != null) return widget.initialProfile;
     try {
       return _territoryService.getProfile();
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to resolve profile from TerritoryService', error: e, tag: 'ProfileScreen');
       return null;
     }
   }

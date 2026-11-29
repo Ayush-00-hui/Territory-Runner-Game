@@ -2,7 +2,7 @@ package geo
 
 import "math"
 
-const intersectionEpsilon = 1e-9
+const intersectionEpsilon = 1e-13
 
 // ccw computes the 2D cross product of vector (b - a) and vector (c - a).
 func ccw(a, b, c LatLng) float64 {

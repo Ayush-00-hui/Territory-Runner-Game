@@ -271,7 +271,8 @@ class SocialSquadTab extends StatelessWidget {
                   : 'Add me on Territory Runner: $primaryValue';
               try {
                 await SharePlus.instance.share(ShareParams(text: inviteText));
-              } catch (_) {
+              } catch (e) {
+                AppLogger.debug('System share sheet note ($e), falling back to clipboard copy', tag: 'SocialSquadTab');
                 await Clipboard.setData(ClipboardData(text: inviteText));
                 AppToast.showGlobal(
                   'Invite copied to clipboard!',

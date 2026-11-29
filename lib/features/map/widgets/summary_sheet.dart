@@ -223,7 +223,9 @@ class _SummarySheetState extends State<SummarySheet>
           type: AppToastType.success,
         );
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      AppLogger.warning('Failed to render or save run share card', error: e, stackTrace: stack, tag: 'SummarySheet');
+    }
   }
 
   @override

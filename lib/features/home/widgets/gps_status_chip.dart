@@ -94,7 +94,8 @@ class _GpsStatusChipState extends State<GpsStatusChip> {
           }
         });
       }
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Failed to get last known GPS position: $e', tag: 'GpsStatusChip');
       if (mounted) {
         setState(() {
           _label = 'GPS ready';

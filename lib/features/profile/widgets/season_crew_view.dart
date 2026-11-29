@@ -885,7 +885,7 @@ class _CreateCrewDialogState extends State<_CreateCrewDialog> {
             },
             decoration: InputDecoration(
               labelText: 'Crew name',
-              hintText: 'e.g. Apex Vanguard',
+              hintText: 'e.g. Apex Sprinters',
               labelStyle: const TextStyle(color: AppColors.textMuted),
               errorText: _validationError,
               filled: true,

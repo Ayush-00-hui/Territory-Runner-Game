@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:hive/hive.dart';
 
+import '../core/logging/app_logger.dart';
+
 import '../models/run_log_entry.dart';
 import '../models/training_plan.dart';
 import 'app_preferences.dart';
@@ -132,7 +134,9 @@ class DailyCheckInService {
     if (Hive.isBoxOpen(TrainingPlanService.boxName)) {
       try {
         nextWorkout = await TrainingPlanService().getNextWorkout();
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.warning('Failed to load next workout for daily checkin: $e', tag: 'DailyCheckinService');
+      }
     }
 
     return buildPlan(

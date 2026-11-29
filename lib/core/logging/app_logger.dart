@@ -26,7 +26,8 @@ class AppLogger {
     _crashlyticsEnabled = enabled;
     try {
       FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(enabled);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('[AppLogger] Crashlytics enable failed: $e');
       _crashlyticsEnabled = false;
     }
   }
@@ -149,8 +150,8 @@ class AppLogger {
         } else if (level == LogLevel.warning) {
           FirebaseCrashlytics.instance.log('[WARN] $tagPrefix$message');
         }
-      } catch (_) {
-        // Do not crash the app if Crashlytics dispatch fails
+      } catch (e) {
+        debugPrint('[AppLogger] Crashlytics dispatch failed: $e');
       }
     }
   }

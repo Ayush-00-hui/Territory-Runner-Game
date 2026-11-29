@@ -236,7 +236,9 @@ class FirebaseService {
       if (_isInitialized && _auth != null) {
         try {
           await _googleSignIn.signOut();
-        } catch (_) {}
+        } catch (e) {
+          AppLogger.debug('Google sign-out notice: $e', tag: 'FirebaseService');
+        }
         await _auth!.signOut();
       }
     } finally {
@@ -315,7 +317,8 @@ class FirebaseService {
             .limit(limit)
             .get();
         return snapshot.docs.map((doc) => doc.data()).toList();
-      } catch (_) {
+      } catch (e) {
+        AppLogger.debug('totalTerritoriesClaimed index fallback to totalHexesClaimed: $e', tag: 'FirebaseService');
         final fallbackSnapshot = await _firestore!
             .collection('users')
             .orderBy('totalHexesClaimed', descending: true)

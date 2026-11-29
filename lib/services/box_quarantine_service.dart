@@ -109,7 +109,8 @@ class BoxQuarantineService {
           'Quarantined corrupted box "$boxName" to "$bakPath"',
           tag: 'BoxQuarantineService',
         );
-      } catch (_) {
+      } catch (e) {
+        AppLogger.debug('File rename failed, falling back to copy+delete: $e', tag: 'BoxQuarantineService');
         // Fallback for cross-device or permission quirks
         await hiveFile.copy(bakPath);
         await hiveFile.delete();
@@ -120,7 +121,8 @@ class BoxQuarantineService {
       final compBakPath = '$dirPath$sep$boxName.corrupted.$timestamp.hivec.bak';
       try {
         await compFile.rename(compBakPath);
-      } catch (_) {
+      } catch (e) {
+        AppLogger.debug('Compacted file rename failed, falling back to copy+delete: $e', tag: 'BoxQuarantineService');
         await compFile.copy(compBakPath);
         await compFile.delete();
       }
@@ -129,7 +131,9 @@ class BoxQuarantineService {
     if (await lockFile.exists()) {
       try {
         await lockFile.delete();
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.debug('Could not delete stale lock file ${lockFile.path}: $e', tag: 'BoxQuarantineService');
+      }
     }
   }
 
@@ -144,12 +148,15 @@ class BoxQuarantineService {
       if (homePath is String && homePath.isNotEmpty) {
         return homePath;
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Could not read Hive.homePath: $e', tag: 'BoxQuarantineService');
+    }
 
     try {
       final docsDir = await getApplicationDocumentsDirectory();
       return docsDir.path;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Could not resolve getApplicationDocumentsDirectory: $e', tag: 'BoxQuarantineService');
       return null;
     }
   }

@@ -121,8 +121,8 @@ class WebSocketService with WidgetsBindingObserver {
   void _initObservers() {
     try {
       WidgetsBinding.instance.addObserver(this);
-    } catch (_) {
-      // In test environments WidgetsBinding may not be attached
+    } catch (e) {
+      AppLogger.debug('WidgetsBinding not available for observer: $e', tag: 'WebSocketService');
     }
 
     try {
@@ -131,8 +131,8 @@ class WebSocketService with WidgetsBindingObserver {
           onTokenRefreshed();
         }
       });
-    } catch (_) {
-      // Mock / non-Firebase environment
+    } catch (e) {
+      AppLogger.debug('Firebase auth token listener note: $e', tag: 'WebSocketService');
     }
   }
 
@@ -407,8 +407,9 @@ class WebSocketService with WidgetsBindingObserver {
       if (_isConnected && _channel != null) {
         try {
           _channel!.sink.add(jsonEncode({'type': 'heartbeat'}));
-        } catch (_) {
-          _handleDisconnect();
+        } catch (e) {
+          AppLogger.warning('WebSocket heartbeat failed: $e, disconnecting', tag: 'WebSocketService');
+          _handleDisconnect(error: e);
         }
       }
     });
@@ -426,7 +427,9 @@ class WebSocketService with WidgetsBindingObserver {
       _subscription = null;
       try {
         _channel?.sink.close();
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.debug('WebSocket sink close note on dispose: $e', tag: 'WebSocketService');
+      }
       _channel = null;
       return;
     }
@@ -445,7 +448,9 @@ class WebSocketService with WidgetsBindingObserver {
 
     try {
       _channel?.sink.close();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('WebSocket sink close note: $e', tag: 'WebSocketService');
+    }
     _channel = null;
 
     final formattedError = _cleanErrorString(error);
@@ -648,7 +653,9 @@ class WebSocketService with WidgetsBindingObserver {
     _subscription = null;
     try {
       _channel?.sink.close();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('WebSocket sink close note on disconnect: $e', tag: 'WebSocketService');
+    }
     _channel = null;
     _isConnected = false;
     _isConnecting = false;
@@ -668,7 +675,9 @@ class WebSocketService with WidgetsBindingObserver {
     _heartbeatTimer = null;
     try {
       WidgetsBinding.instance.removeObserver(this);
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('WidgetsBinding removeObserver note on dispose: $e', tag: 'WebSocketService');
+    }
     _authSub?.cancel();
     disconnect();
     _presenceController.close();

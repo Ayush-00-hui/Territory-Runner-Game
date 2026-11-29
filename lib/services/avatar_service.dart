@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../core/logging/app_logger.dart';
 import '../models/runner_avatar.dart';
 import '../models/wardrobe_catalog.dart';
 
@@ -29,8 +30,8 @@ class AvatarService {
         } else {
           _box = await Hive.openBox<String>(boxName);
         }
-      } catch (_) {
-        // Fallback gracefully in testing / headless environments
+      } catch (e) {
+        AppLogger.warning('Avatar box init fallback ($e)', tag: 'AvatarService');
       }
     }
 
@@ -79,7 +80,9 @@ class AvatarService {
   Future<void> _saveToDisk() async {
     try {
       await _box?.put(currentAvatarKey, avatarNotifier.value.serialize());
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.warning('Failed to save avatar to disk: $e', tag: 'AvatarService');
+    }
   }
 
   /// Clears stored avatar data (e.g. on account deletion or local data wipe).
@@ -87,7 +90,9 @@ class AvatarService {
     avatarNotifier.value = RunnerAvatar.defaultAvatar;
     try {
       await _box?.clear();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.warning('Failed to clear avatar box: $e', tag: 'AvatarService');
+    }
   }
 
   /// Sets avatar directly for unit testing.

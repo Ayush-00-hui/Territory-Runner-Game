@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Road hierarchy categorization for graph valuation.
 enum RoadClassification {
   pedestrianFootway,
@@ -47,7 +49,8 @@ class TerritoryRoadGnnService {
       );
       _metadata = jsonDecode(metaStr) as Map<String, dynamic>;
       _isModelLoaded = true;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Spatial road GNN metadata not found in assets: $e', tag: 'TerritoryRoadGnnService');
       _isModelLoaded = true;
     }
   }

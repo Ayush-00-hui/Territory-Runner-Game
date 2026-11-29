@@ -186,7 +186,8 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
           _isLoading = false;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Failed to fetch season standings: $e', tag: 'ProfileDialogs');
       if (mounted) {
         setState(() {
           _serverTeams = [];
@@ -227,8 +228,8 @@ class _TeamSelectionSheetState extends State<TeamSelectionSheet> {
           AppToast.showGlobal(e.message);
           return;
         }
-      } catch (_) {
-        // Offline / network failure: allow local persistence for offline-first resilience
+      } catch (e) {
+        AppLogger.debug('Team update offline fallback note: $e', tag: 'ProfileDialogs');
       }
 
       widget.profile.faction = sanitized;

@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Strategic & Biomechanical Coaching Intent emitted by Atlas.
 enum AtlasCoachingIntent {
   paceCadenceCorrection,
@@ -91,7 +93,8 @@ class AtlasCoachService {
       );
       _metadata = jsonDecode(metaStr) as Map<String, dynamic>;
       _isModelLoaded = true;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Atlas coach metadata not found in bundle, using default rules: $e', tag: 'AtlasCoachService');
       _isModelLoaded = true;
     }
   }

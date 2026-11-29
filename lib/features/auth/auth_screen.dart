@@ -292,7 +292,9 @@ class _AuthScreenState extends State<AuthScreen> {
         await _firebaseService.signInAnonymously().timeout(
           const Duration(seconds: 2),
         );
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.warning('Guest anonymous sign in timed out or failed; continuing offline', error: e, tag: 'AuthScreen');
+      }
     }
     if (!mounted) return;
     _finishAuth('Athlete');

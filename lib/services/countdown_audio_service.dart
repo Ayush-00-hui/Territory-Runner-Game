@@ -34,7 +34,9 @@ class CountdownAudioService {
       isTestEnv = WidgetsBinding.instance.runtimeType.toString().contains(
         'Test',
       );
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Could not determine test env binding: $e', tag: 'CountdownAudio');
+    }
     if (isTestEnv) {
       _initialized = true;
       return;
@@ -148,9 +150,13 @@ class CountdownAudioService {
   Future<void> stop() async {
     try {
       await _player?.stop();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Error stopping audio player: $e', tag: 'CountdownAudio');
+    }
     try {
       await _tts?.stop();
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Error stopping TTS: $e', tag: 'CountdownAudio');
+    }
   }
 }

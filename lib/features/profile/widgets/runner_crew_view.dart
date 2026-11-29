@@ -38,8 +38,8 @@ class _RunnerCrewViewState extends State<RunnerCrewView> {
   Future<void> _refresh() async {
     try {
       await _service.refresh();
-    } catch (_) {
-      // Offline fallback already loaded from cache
+    } catch (e) {
+      AppLogger.debug('Crew refresh offline fallback note: $e', tag: 'RunnerCrewView');
     }
   }
 

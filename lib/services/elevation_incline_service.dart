@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Snapshot result from the elevation and incline sensing pipeline.
 class ElevationResult {
   final double smoothedAltitudeMeters;
@@ -130,12 +132,14 @@ class ElevationGradePipeline {
       final stream = customBarometerStream ?? barometerEventStream();
       _barometerSubscription = stream.listen(
         _onBarometerEvent,
-        onError: (_) {
+        onError: (e) {
+          AppLogger.debug('Barometer stream error: $e', tag: 'ElevationInclineService');
           _isBarometerActive = false;
         },
         cancelOnError: false,
       );
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Barometer hardware unavailable: $e', tag: 'ElevationInclineService');
       _isBarometerActive = false;
     }
   }

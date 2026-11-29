@@ -409,7 +409,9 @@ class _MainScreenState extends State<MainScreen> {
                                 day.intervalPlan,
                                 trainingWorkoutId: day.id,
                               );
-                            } catch (_) {}
+                            } catch (e, stack) {
+                              AppLogger.warning('Failed to load workout plan into MapRunController', error: e, stackTrace: stack);
+                            }
                             _onTabSelected(1);
                           },
                           scrollController: _homeScrollController,

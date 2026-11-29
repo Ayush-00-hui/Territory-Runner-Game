@@ -156,7 +156,9 @@ class LocationService {
         _lastValidPosition = lastPos;
         return lastPos;
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+    }
 
     try {
       final pos = await Geolocator.getCurrentPosition(
@@ -428,7 +430,9 @@ class LocationService {
         _lastValidPosition = lastPos;
         _locationController.add(lastPos);
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+    }
 
     try {
       // 2. Pre-warm hardware GNSS with a fast high-accuracy one-shot fix
@@ -445,7 +449,9 @@ class LocationService {
           _locationController.add(pos);
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('getLastKnownPosition note, proceeding to getCurrentPosition: $e', tag: 'LocationService');
+    }
   }
 
   void setVirtualPacer(VirtualPacerMode mode) {

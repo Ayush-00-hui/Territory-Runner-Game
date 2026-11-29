@@ -258,7 +258,9 @@ class AppPreferences {
                 ),
               )
               .toList();
-        } catch (_) {}
+        } catch (e, stack) {
+          AppLogger.warning('Failed to parse watchCalibrationSessions', error: e, stackTrace: stack, tag: 'AppPreferences');
+        }
       }
 
       // Initialize ML surrogate calorie engine in background
@@ -270,75 +272,85 @@ class AppPreferences {
     }
   }
 
+  Future<void> _safeSet(
+    String key,
+    Future<void> Function(SharedPreferences prefs) action,
+  ) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await action(prefs);
+    } catch (e, st) {
+      AppLogger.warning(
+        'Failed to persist preference "$key": $e',
+        error: e,
+        stackTrace: st,
+        tag: 'AppPreferences',
+      );
+    }
+  }
+
   /// Sets or clears the user's daily running distance goal in kilometers
   Future<void> setDailyGoalKm(double? goalKm) async {
     _dailyGoalKm = (goalKm != null && goalKm > 0) ? goalKm : null;
     dailyGoalKmNotifier.value = _dailyGoalKm;
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet(_prefDailyGoalKmKey, (prefs) async {
       if (_dailyGoalKm != null) {
         await prefs.setDouble(_prefDailyGoalKmKey, _dailyGoalKm!);
       } else {
         await prefs.remove(_prefDailyGoalKmKey);
       }
-    } catch (_) {}
+    });
   }
 
   /// Toggles persistent left-handed mirror mode for map screen controls
   Future<void> toggleLeftHandedMode(bool enabled) async {
     _isLeftHandedMode = enabled;
     leftHandedModeNotifier.value = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefLeftHandedKey, enabled);
-    } catch (_) {}
+    await _safeSet(_prefLeftHandedKey, (prefs) => prefs.setBool(_prefLeftHandedKey, enabled));
   }
 
   /// Toggles persistent haptic feedback
   Future<void> toggleHaptics(bool enabled) async {
     _isHapticsEnabled = enabled;
     AppMotion.hapticsEnabled = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefHapticsKey, enabled);
-    } catch (_) {}
+    await _safeSet(_prefHapticsKey, (prefs) => prefs.setBool(_prefHapticsKey, enabled));
   }
 
   /// Toggles opt-in sharing of completed runs with mutual accepted friends (default OFF)
   Future<void> toggleShareRunsWithFriends(bool enabled) async {
     _isShareRunsWithFriends = enabled;
     shareRunsWithFriendsNotifier.value = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefShareRunsWithFriendsKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefShareRunsWithFriendsKey,
+      (prefs) => prefs.setBool(_prefShareRunsWithFriendsKey, enabled),
+    );
   }
 
   /// Toggles countdown voice announcements and audio beeps
   Future<void> toggleCountdownVoice(bool enabled) async {
     _isCountdownVoiceEnabled = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefCountdownVoiceKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefCountdownVoiceKey,
+      (prefs) => prefs.setBool(_prefCountdownVoiceKey, enabled),
+    );
   }
 
   /// Toggles audio cues and sound effects for intervals and countdowns
   Future<void> toggleSoundEffects(bool enabled) async {
     _isSoundEffectsEnabled = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefSoundEffectsKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefSoundEffectsKey,
+      (prefs) => prefs.setBool(_prefSoundEffectsKey, enabled),
+    );
   }
 
   /// Toggles hands-free spoken audio coach cues during runs.
   Future<void> toggleVoiceCoachCues(bool enabled) async {
     _isVoiceCoachCuesEnabled = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefVoiceCoachCuesKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefVoiceCoachCuesKey,
+      (prefs) => prefs.setBool(_prefVoiceCoachCuesKey, enabled),
+    );
   }
 
   /// Updates the preferred daily run reminder cadence ('off', 'daily_2', 'daily_3',
@@ -348,10 +360,10 @@ class AppPreferences {
     final normalized = allowed.contains(window) ? window : 'off';
     _dailyReminderWindow = normalized;
     dailyReminderWindowNotifier.value = normalized;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefDailyReminderWindowKey, normalized);
-    } catch (_) {}
+    await _safeSet(
+      _prefDailyReminderWindowKey,
+      (prefs) => prefs.setString(_prefDailyReminderWindowKey, normalized),
+    );
   }
 
   /// Updates persisted map overlay visibility toggles and notifies [mapLayersNotifier].
@@ -366,8 +378,7 @@ class AppPreferences {
     if (showExploredGrid != null) _showExploredGridLayer = showExploredGrid;
     if (highContrast != null) _highContrastMapLayer = highContrast;
     mapLayersNotifier.value++;
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet('map_layers', (prefs) async {
       if (showTerritories != null) {
         await prefs.setBool(_prefShowTerritoriesLayerKey, showTerritories);
       }
@@ -380,58 +391,58 @@ class AppPreferences {
       if (highContrast != null) {
         await prefs.setBool(_prefHighContrastMapLayerKey, highContrast);
       }
-    } catch (_) {}
+    });
   }
 
   /// Updates runtime theme preference (Dark, Light, System)
   Future<void> setThemePreference(AppThemePreference mode) async {
     _themePreference = mode;
     themePreferenceNotifier.value = mode;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefThemeModeKey, mode.name);
-    } catch (_) {}
+    await _safeSet(
+      _prefThemeModeKey,
+      (prefs) => prefs.setString(_prefThemeModeKey, mode.name),
+    );
   }
 
   /// Toggles automatic gallery export when completing a GPS run
   Future<void> toggleAutoSaveCard(bool enabled) async {
     _isAutoSaveCardEnabled = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefAutoSaveCardKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefAutoSaveCardKey,
+      (prefs) => prefs.setBool(_prefAutoSaveCardKey, enabled),
+    );
   }
 
   /// Updates persistent measurement unit system (metric or imperial)
   Future<void> setUnit(DistanceUnit unit) async {
     _unit = unit;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
+    await _safeSet(
+      _prefUnitKey,
+      (prefs) => prefs.setString(
         _prefUnitKey,
         unit == DistanceUnit.imperial ? 'imperial' : 'metric',
-      );
-    } catch (_) {}
+      ),
+    );
   }
 
   /// Unlocks demo & simulation developer settings (e.g. after tapping version row 7 times)
   Future<void> unlockDemoMode() async {
     _isDemoModeUnlocked = true;
     demoUnlockedNotifier.value = true;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefDemoModeUnlockedKey, true);
-    } catch (_) {}
+    await _safeSet(
+      _prefDemoModeUnlockedKey,
+      (prefs) => prefs.setBool(_prefDemoModeUnlockedKey, true),
+    );
   }
 
   /// Toggles demo mode & GPS simulation controls
   Future<void> toggleDemoMode(bool enabled) async {
     _isDemoModeEnabled = enabled;
     demoModeNotifier.value = enabled;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefDemoModeEnabledKey, enabled);
-    } catch (_) {}
+    await _safeSet(
+      _prefDemoModeEnabledKey,
+      (prefs) => prefs.setBool(_prefDemoModeEnabledKey, enabled),
+    );
   }
 
   /// Manually inject demo mode state for testing
@@ -456,8 +467,7 @@ class AppPreferences {
       }
       bodyProfileNotifier.value = _bodyProfile;
     }
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet(_prefBodyWeightKgKey, (prefs) async {
       if (_bodyWeightKg != null) {
         await prefs.setDouble(_prefBodyWeightKgKey, _bodyWeightKg!);
       } else {
@@ -469,7 +479,7 @@ class AppPreferences {
           jsonEncode(_bodyProfile!.toJson()),
         );
       }
-    } catch (_) {}
+    });
   }
 
   /// Manually inject body weight state for testing
@@ -489,8 +499,7 @@ class AppPreferences {
     _bodyWeightKg = profile?.weightKg;
     bodyWeightKgNotifier.value = _bodyWeightKg;
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet(_prefBodyProfileKey, (prefs) async {
       if (_bodyProfile != null) {
         await prefs.setString(
           _prefBodyProfileKey,
@@ -503,7 +512,7 @@ class AppPreferences {
         await prefs.remove(_prefBodyProfileKey);
         await prefs.remove(_prefBodyWeightKgKey);
       }
-    } catch (_) {}
+    });
   }
 
   /// Permanently removes body details from device storage ("Remove my body details").
@@ -516,12 +525,11 @@ class AppPreferences {
 
     await resetWatchCalibration();
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet('clear_body_profile', (prefs) async {
       await prefs.remove(_prefBodyProfileKey);
       await prefs.remove(_prefBodyWeightKgKey);
       await prefs.remove(_prefHasSkippedBodyDetailsKey);
-    } catch (_) {}
+    });
   }
 
   /// Records a comparison session between user's trusted watch calories and app estimate.
@@ -551,8 +559,7 @@ class AppPreferences {
       watchCalorieFactorNotifier.value = _watchCalorieFactor;
     }
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet(_prefWatchCalorieSessionsKey, (prefs) async {
       await prefs.setString(
         _prefWatchCalorieSessionsKey,
         jsonEncode(_watchCalibrationSessions),
@@ -560,7 +567,7 @@ class AppPreferences {
       if (_watchCalorieFactor != null) {
         await prefs.setDouble(_prefWatchCalorieFactorKey, _watchCalorieFactor!);
       }
-    } catch (_) {}
+    });
   }
 
   /// Clears watch calibration data and returns to default uncalibrated state.
@@ -569,20 +576,19 @@ class AppPreferences {
     _watchCalibrationSessions.clear();
     watchCalorieFactorNotifier.value = null;
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
+    await _safeSet('reset_watch_calibration', (prefs) async {
       await prefs.remove(_prefWatchCalorieFactorKey);
       await prefs.remove(_prefWatchCalorieSessionsKey);
-    } catch (_) {}
+    });
   }
 
   /// Records user skipping the first-run body details prompt.
   Future<void> setSkippedBodyDetails(bool skipped) async {
     _hasSkippedBodyDetails = skipped;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefHasSkippedBodyDetailsKey, skipped);
-    } catch (_) {}
+    await _safeSet(
+      _prefHasSkippedBodyDetailsKey,
+      (prefs) => prefs.setBool(_prefHasSkippedBodyDetailsKey, skipped),
+    );
   }
 
   /// Records completed run for body profile reminder counter.
@@ -598,10 +604,10 @@ class AppPreferences {
     _bodyProfile = updated;
     bodyProfileNotifier.value = updated;
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson()));
-    } catch (_) {}
+    await _safeSet(
+      _prefBodyProfileKey,
+      (prefs) => prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
+    );
   }
 
   /// Dismisses the one-time post-run reminder card permanently.
@@ -611,10 +617,10 @@ class AppPreferences {
     _bodyProfile = updated;
     bodyProfileNotifier.value = updated;
 
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson()));
-    } catch (_) {}
+    await _safeSet(
+      _prefBodyProfileKey,
+      (prefs) => prefs.setString(_prefBodyProfileKey, jsonEncode(updated.toJson())),
+    );
   }
 
   /// Injects mock body profile for testing.

@@ -27,7 +27,9 @@ Future<void> showFriendRequestsInboxSheet(
       final profile = TerritoryService().getProfile();
       if (resolvedName.isEmpty) resolvedName = profile.username;
       if (resolvedId.isEmpty) resolvedId = profile.displayRunnerId;
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Friend requests sheet profile lookup note: $e', tag: 'FriendRequestsInbox');
+    }
   }
 
   return AppSheet.show<void>(
@@ -145,7 +147,8 @@ class _FriendRequestsInboxContentState
         _isOffline = false;
       });
       await SocialHubCache.saveCachedRequests(fetched);
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Failed to fetch friend requests: $e', tag: 'FriendRequestsInbox');
       if (!mounted) return;
       setState(() {
         _isSyncing = false;

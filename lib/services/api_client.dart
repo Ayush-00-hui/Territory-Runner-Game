@@ -199,7 +199,8 @@ class ApiClient {
           .get(uri)
           .timeout(const Duration(seconds: 4));
       return res.statusCode == 200;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Health check failed: $e', tag: 'ApiClient');
       return false;
     }
   }
@@ -640,7 +641,8 @@ class ApiClient {
   Map<String, dynamic> _parseError(String body) {
     try {
       return jsonDecode(body) as Map<String, dynamic>;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Error response body is not JSON ($e): $body', tag: 'ApiClient');
       return {'error': 'UNKNOWN', 'detail': body};
     }
   }
@@ -761,7 +763,9 @@ class ApiClient {
     Map<String, dynamic>? data;
     try {
       data = jsonDecode(response.body) as Map<String, dynamic>?;
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Friend request response was not JSON: ${response.body}', tag: 'ApiClient');
+    }
     final errorMsg =
         data?['detail'] as String? ??
         data?['error'] as String? ??

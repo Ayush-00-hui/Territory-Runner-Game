@@ -124,7 +124,9 @@ class _SocialHubViewState extends State<SocialHubView> {
       final profile = TerritoryService().getProfile();
       _myCallsign = profile.username;
       _myRunnerId = profile.displayRunnerId;
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.debug('Social hub profile lookup note: $e', tag: 'SocialHubSheet');
+    }
     unawaited(_hydrateCacheInitial());
     unawaited(_refreshData());
   }

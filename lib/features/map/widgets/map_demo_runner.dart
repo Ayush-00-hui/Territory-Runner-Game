@@ -96,7 +96,9 @@ class MapDemoRunner {
       runController.processPosition(pos);
       try {
         mapController.move(pt, mapController.camera.zoom);
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.debug('MapController move notice during demo step: $e', tag: 'MapDemoRunner');
+      }
 
       currentStep++;
     });
@@ -259,7 +261,9 @@ class MapDemoRunner {
     if (nearest != null) {
       try {
         mapController.move(nearest.position, 17.5);
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.debug('MapController move notice during rival focus: $e', tag: 'MapDemoRunner');
+      }
 
       AppToast.show(
         context,

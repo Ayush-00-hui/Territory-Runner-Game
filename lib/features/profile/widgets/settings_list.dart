@@ -228,8 +228,8 @@ class _ProfileSettingsListState extends State<ProfileSettingsList> {
 
     try {
       await ApiClient().deleteAccount();
-    } catch (_) {
-      // Offline fallback: continue with local purge
+    } catch (e, stack) {
+      AppLogger.warning('Remote account deletion failed; proceeding with local purge', error: e, stackTrace: stack);
     }
 
     try {
@@ -928,7 +928,9 @@ class _ProfileSettingsListState extends State<ProfileSettingsList> {
                     await ApiClient().updateSettings({
                       'share_runs_with_friends': next,
                     });
-                  } catch (_) {}
+                  } catch (e, stack) {
+                    AppLogger.warning('Failed to sync share_runs_with_friends setting to remote backend', error: e, stackTrace: stack);
+                  }
                 },
               );
             },

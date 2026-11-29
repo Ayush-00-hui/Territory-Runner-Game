@@ -60,7 +60,8 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
             : 'Run archive is up to date',
         type: merged > 0 ? AppToastType.success : AppToastType.info,
       );
-    } catch (_) {
+    } catch (e) {
+      AppLogger.warning('Cloud run sync note: $e', tag: 'RunHistoryScreen');
       if (!mounted) return;
       AppToast.show(
         context,

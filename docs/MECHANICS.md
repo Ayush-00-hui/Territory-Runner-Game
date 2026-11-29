@@ -118,6 +118,10 @@ This document serves as the authoritative source of truth for core game mechanic
 ## 4.1 Shape Quality, Thinness & Geometry Hygiene (Phase T7 & T8)
 
 ### Shape Thinness & Out-and-Back Spur Rejection
+- **Micro-Scale Intersection Precision (Phase T7)**:
+  - Coordinate space cross-product tolerance: $\epsilon = 1.0 \times 10^{-13}$ degrees.
+  - Previous coarse epsilon ($10^{-9}$) caused false negative non-intersections for small urban running crossings ($\le 3.5\text{ m}$ segments, where cross-product magnitudes reach $\approx 7.3 \times 10^{-10}$).
+  - Setting $\epsilon = 1.0 \times 10^{-13}$ guarantees deterministic detection of tight 1m–3.5m loop completions across both Dart (`PolygonEnclosureEngine._doSegmentsIntersect`) and Go (`geo.DoSegmentsIntersect`).
 - **Collinear Overlap Detection**:
   - `geo.DoSegmentsIntersect` and `PolygonEnclosureEngine._doSegmentsIntersect` detect both proper crossings and collinear overlapping segments.
   - Foldback out-and-back spurs create self-intersections and are rejected (`"Loop crossed itself — try again"`).

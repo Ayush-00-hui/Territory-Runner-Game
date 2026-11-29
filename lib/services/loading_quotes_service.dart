@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// A calm, athletic, or biomechanical fact or quote displayed during loading.
 class RunningQuote {
   final String text;
@@ -82,8 +84,8 @@ class LoadingQuotesService {
             .where((q) => q.text.isNotEmpty)
             .toList();
       }
-    } catch (_) {
-      // Fallback silently if assets cannot be read in a test or headless shell.
+    } catch (e) {
+      AppLogger.debug('Loading quotes asset fallback: $e', tag: 'LoadingQuotesService');
     }
 
     if (_cachedQuotes == null || _cachedQuotes!.isEmpty) {

@@ -54,7 +54,8 @@ class NotificationService {
   bool get _isTestEnv {
     try {
       return WidgetsBinding.instance.runtimeType.toString().contains('Test');
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Could not inspect WidgetsBinding runtimeType: $e', tag: 'NotificationService');
       return false;
     }
   }
@@ -82,7 +83,8 @@ class NotificationService {
   bool get isFirebaseAvailable {
     try {
       return Firebase.apps.isNotEmpty;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('Firebase.apps access failed: $e', tag: 'NotificationService');
       return false;
     }
   }
@@ -222,7 +224,9 @@ class NotificationService {
         await androidImpl?.requestNotificationsPermission();
       }
       await prefs.setBool('local_daily_notif_prompted', true);
-    } catch (_) {}
+    } catch (e, stack) {
+      AppLogger.warning('Failed to request or persist notification permission: $e', error: e, stackTrace: stack, tag: 'NotificationService');
+    }
   }
 
   Future<void> _initLocalNotifications() async {
@@ -341,7 +345,9 @@ class NotificationService {
     if (Hive.isBoxOpen(TrainingPlanService.boxName)) {
       try {
         nextWorkout = await TrainingPlanService().getNextWorkout();
-      } catch (_) {}
+      } catch (e) {
+        AppLogger.warning('Failed to load next workout for notification cue: $e', tag: 'NotificationService');
+      }
     }
 
     final todayStart = DateTime(now.year, now.month, now.day);

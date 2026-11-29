@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/logging/app_logger.dart';
+
 /// Service managing Endurance Battery Saver mode for marathon and long runs.
 ///
 /// Reduces AMOLED display battery consumption, tunes GPS sampling intervals,
@@ -41,7 +43,8 @@ class BatterySaverService {
       final enabled = prefs.getBool(_prefBatterySaverKey) ?? false;
       isBatterySaverNotifier.value = enabled;
       _isInitialized = true;
-    } catch (_) {
+    } catch (e) {
+      AppLogger.debug('SharedPreferences unavailable during init, using in-memory defaults: $e', tag: 'BatterySaverService');
       // In-memory fallback for test environments
       _isInitialized = true;
     }
@@ -56,7 +59,9 @@ class BatterySaverService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_prefBatterySaverKey, enabled);
-    } catch (_) {}
+    } catch (e) {
+      AppLogger.warning('Failed to persist battery saver setting: $e', tag: 'BatterySaverService');
+    }
   }
 
   /// Activates or deactivates the pure black AMOLED low-power HUD
