@@ -34,6 +34,10 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
     _pinLength,
     (_) => FocusNode(),
   );
+  final List<FocusNode> _keyboardFocusNodes = List.generate(
+    _pinLength,
+    (_) => FocusNode(),
+  );
 
   int _countdown = 0;
   Timer? _timer;
@@ -108,6 +112,9 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
     for (final f in _focusNodes) {
       f.dispose();
     }
+    for (final k in _keyboardFocusNodes) {
+      k.dispose();
+    }
     super.dispose();
   }
 
@@ -147,10 +154,10 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
                   width: _controllers[index].text.isNotEmpty ? 1.8 : 1.0,
                 ),
               ),
-              child: RawKeyboardListener(
-                focusNode: FocusNode(),
-                onKey: (event) {
-                  if (event is RawKeyDownEvent &&
+              child: KeyboardListener(
+                focusNode: _keyboardFocusNodes[index],
+                onKeyEvent: (event) {
+                  if (event is KeyDownEvent &&
                       event.logicalKey == LogicalKeyboardKey.backspace &&
                       _controllers[index].text.isEmpty &&
                       index > 0) {

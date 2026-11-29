@@ -149,7 +149,8 @@ class _TacticalLoadoutSheetState extends State<TacticalLoadoutSheet> {
                 ),
                 trailing: Switch(
                   value: isEquipped,
-                  activeColor: AppColors.accent,
+                  activeTrackColor: AppColors.accent,
+                  activeThumbColor: AppColors.surface,
                   onChanged: (val) {
                     setState(() {
                       _loadoutService.toggleEquip(perk.type);

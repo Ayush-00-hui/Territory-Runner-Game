@@ -884,7 +884,8 @@ class _ProfileSettingsListState extends State<ProfileSettingsList> {
             subtitle: 'Secure profile access with fingerprint or face ID',
             trailing: Switch.adaptive(
               value: BiometricAuthService().isEnabled,
-              activeColor: AppColors.accent,
+              activeTrackColor: AppColors.accent,
+              activeThumbColor: AppColors.surface,
               onChanged: (val) async {
                 final canCheck = await BiometricAuthService()
                     .canCheckBiometrics();
