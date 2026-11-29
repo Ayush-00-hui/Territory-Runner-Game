@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../ui/ui.dart';
 import '../controllers/map_run_controller.dart';
+import '../models/run_telemetry.dart';
 
 /// Fullscreen pure-black ambient runner mode with accidental tap protection.
 class SweatLockOverlay extends StatefulWidget {
@@ -24,7 +23,6 @@ class SweatLockOverlay extends StatefulWidget {
 class _SweatLockOverlayState extends State<SweatLockOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _holdController;
-  Timer? _uiRefreshTimer;
 
   @override
   void initState() {
@@ -40,16 +38,11 @@ class _SweatLockOverlayState extends State<SweatLockOverlay>
         widget.onUnlock();
       }
     });
-
-    _uiRefreshTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
-    });
   }
 
   @override
   void dispose() {
     _holdController.dispose();
-    _uiRefreshTimer?.cancel();
     super.dispose();
   }
 
@@ -66,29 +59,6 @@ class _SweatLockOverlayState extends State<SweatLockOverlay>
 
   @override
   Widget build(BuildContext context) {
-    final controller = widget.controller;
-    final speed = controller.currentSpeedKmh;
-    final paceStr = speed > 0.5
-        ? () {
-            final secPerKm = (3600.0 / speed).round();
-            final m = secPerKm ~/ 60;
-            final s = secPerKm % 60;
-            return "$m'${s.toString().padLeft(2, '0')}\"";
-          }()
-        : '--:--';
-
-    final distanceKm = controller.runDistanceKm.toStringAsFixed(2);
-    final elapsedSec = controller.elapsedDurationSeconds;
-    final mins = elapsedSec ~/ 60;
-    final secs = elapsedSec % 60;
-    final timeStr =
-        '${mins.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
-
-    final closureM = controller.distanceToClosureMeters;
-    final closureStr = closureM != null
-        ? '${closureM.round()} m to close loop'
-        : 'Open course';
-
     return Scaffold(
       backgroundColor: AppColors.bgDeep,
       body: SafeArea(
@@ -141,125 +111,158 @@ class _SweatLockOverlayState extends State<SweatLockOverlay>
 
               const Spacer(),
 
-              // Primary Metric 1: Pace
-              Text(
-                'CURRENT PACE',
-                style: AppText.labelLarge.copyWith(
-                  color: AppColors.textMuted,
-                  letterSpacing: 1.2,
-                ),
-              ),
-              const SizedBox(height: 4.0),
-              Text(
-                paceStr,
-                style: AppText.displayLarge.copyWith(
-                  color: AppColors.accent,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                '/km',
-                style: AppText.caption.copyWith(color: AppColors.textSecondary),
-              ),
+              // Reactive Metrics Display (Listens to telemetry directly without full-screen timer invalidation)
+              ValueListenableBuilder<RunTelemetry>(
+                valueListenable: widget.controller.telemetryNotifier,
+                builder: (context, telemetry, _) {
+                  final speed = telemetry.currentSpeedKmh;
+                  final paceStr = speed > 0.5
+                      ? () {
+                          final secPerKm = (3600.0 / speed).round();
+                          final m = secPerKm ~/ 60;
+                          final s = secPerKm % 60;
+                          return "$m'${s.toString().padLeft(2, '0')}\"";
+                        }()
+                      : '--:--';
 
-              const SizedBox(height: AppSpacing.s32),
+                  final distanceKm = telemetry.distanceKm.toStringAsFixed(2);
+                  final elapsedSec = telemetry.elapsedSeconds;
+                  final mins = elapsedSec ~/ 60;
+                  final secs = elapsedSec % 60;
+                  final timeStr =
+                      '${mins.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
 
-              // Secondary Metrics: Distance & Elapsed Time
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Column(
+                  final closureM = telemetry.distanceToClosureMeters;
+                  final closureStr = closureM != null
+                      ? '${closureM.round()} m to close loop'
+                      : 'Open course';
+
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
+                      // Primary Metric 1: Pace
                       Text(
-                        'DISTANCE',
-                        style: AppText.caption.copyWith(
+                        'CURRENT PACE',
+                        style: AppText.labelLarge.copyWith(
                           color: AppColors.textMuted,
-                          letterSpacing: 1.0,
+                          letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(height: 2.0),
+                      const SizedBox(height: 4.0),
                       Text(
-                        distanceKm,
-                        style: AppText.displaySmall.copyWith(
-                          color: AppColors.textPrimary,
+                        paceStr,
+                        style: AppText.displayLarge.copyWith(
+                          color: AppColors.accent,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(
-                        'km',
-                        style: AppText.caption.copyWith(
-                          color: AppColors.textSecondary,
+                        '/km',
+                        style: AppText.caption.copyWith(color: AppColors.textSecondary),
+                      ),
+
+                      const SizedBox(height: AppSpacing.s32),
+
+                      // Secondary Metrics: Distance & Elapsed Time
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Column(
+                            children: [
+                              Text(
+                                'DISTANCE',
+                                style: AppText.caption.copyWith(
+                                  color: AppColors.textMuted,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                              const SizedBox(height: 2.0),
+                              Text(
+                                distanceKm,
+                                style: AppText.displaySmall.copyWith(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'km',
+                                style: AppText.caption.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Container(
+                            width: 1.0,
+                            height: 40.0,
+                            color: AppColors.borderSubtle,
+                          ),
+                          Column(
+                            children: [
+                              Text(
+                                'DURATION',
+                                style: AppText.caption.copyWith(
+                                  color: AppColors.textMuted,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                              const SizedBox(height: 2.0),
+                              Text(
+                                timeStr,
+                                style: AppText.displaySmall.copyWith(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'time',
+                                style: AppText.caption.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: AppSpacing.s24),
+
+                      // Loop Status
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s16,
+                          vertical: AppSpacing.s8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface2,
+                          borderRadius: BorderRadius.circular(12.0),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              closureM != null
+                                  ? Icons.radar_rounded
+                                  : Icons.route_rounded,
+                              color: closureM != null
+                                  ? AppColors.accent
+                                  : AppColors.textSecondary,
+                              size: 16.0,
+                            ),
+                            const SizedBox(width: AppSpacing.s8),
+                            Text(
+                              closureStr,
+                              style: AppText.bodySmall.copyWith(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                  Container(
-                    width: 1.0,
-                    height: 40.0,
-                    color: AppColors.borderSubtle,
-                  ),
-                  Column(
-                    children: [
-                      Text(
-                        'DURATION',
-                        style: AppText.caption.copyWith(
-                          color: AppColors.textMuted,
-                          letterSpacing: 1.0,
-                        ),
-                      ),
-                      const SizedBox(height: 2.0),
-                      Text(
-                        timeStr,
-                        style: AppText.displaySmall.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        'time',
-                        style: AppText.caption.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: AppSpacing.s24),
-
-              // Loop Status
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s16,
-                  vertical: AppSpacing.s8,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.surface2,
-                  borderRadius: BorderRadius.circular(12.0),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      closureM != null
-                          ? Icons.radar_rounded
-                          : Icons.route_rounded,
-                      color: closureM != null
-                          ? AppColors.accent
-                          : AppColors.textSecondary,
-                      size: 16.0,
-                    ),
-                    const SizedBox(width: AppSpacing.s8),
-                    Text(
-                      closureStr,
-                      style: AppText.bodySmall.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
 
               const Spacer(),

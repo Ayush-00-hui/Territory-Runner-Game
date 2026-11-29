@@ -363,6 +363,14 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Pre-cache core image assets to prevent raster decode jank during runs and tab transitions
+    unawaited(precacheImage(const AssetImage('assets/icons/logo.png'), context));
+    unawaited(precacheImage(const AssetImage('assets/icons/logo_foreground.png'), context));
+  }
+
+  @override
   void dispose() {
     _notificationSub?.cancel();
     _homeScrollController.dispose();

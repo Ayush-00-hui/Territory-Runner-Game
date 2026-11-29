@@ -720,13 +720,13 @@ class _MapScreenState extends State<MapScreen>
   @override
   Widget build(BuildContext context) {
     final MapRunController controller;
-    MapRunController? watched;
+    MapRunController? readController;
     try {
-      watched = context.watch<MapRunController>();
+      readController = context.read<MapRunController>();
     } catch (e) {
-      AppLogger.debug('context.watch<MapRunController> note: $e', tag: 'MapScreen');
+      AppLogger.debug('context.read<MapRunController> note: $e', tag: 'MapScreen');
     }
-    controller = watched ?? (_localController ??= MapRunController());
+    controller = readController ?? (_localController ??= MapRunController());
 
     final pad = MediaQuery.paddingOf(context);
     final profile = TerritoryService().getProfile();
@@ -742,14 +742,20 @@ class _MapScreenState extends State<MapScreen>
       onHighlightTerritory: (_) => setState(() {}),
     );
 
-    return PopScope(
-      canPop: !controller.isRunActive,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        final shouldExit = await showExitRunConfirmation(context);
-        if (shouldExit && mounted) {
-          _stopRun(controller);
-        }
+    return Selector<MapRunController, bool>(
+      selector: (_, c) => c.isRunActive,
+      builder: (context, isRunActive, child) {
+        return PopScope(
+          canPop: !isRunActive,
+          onPopInvokedWithResult: (didPop, _) async {
+            if (didPop) return;
+            final shouldExit = await showExitRunConfirmation(context);
+            if (shouldExit && mounted) {
+              _stopRun(controller);
+            }
+          },
+          child: child!,
+        );
       },
       child: KeyboardListener(
         focusNode: _keyboardFocusNode,
@@ -785,10 +791,18 @@ class _MapScreenState extends State<MapScreen>
                 top: pad.top + 10,
                 left: 16,
                 right: 16,
-                child: MapTopBar(
-                  athleteName: athleteName,
-                  satelliteAccuracyMeters: controller.satelliteAccuracyMeters,
-                  isGpsSearching: controller.currentLocation == null,
+                child: Selector<MapRunController, ({double? accuracy, bool searching})>(
+                  selector: (_, c) => (
+                    accuracy: c.satelliteAccuracyMeters,
+                    searching: c.currentLocation == null,
+                  ),
+                  builder: (context, gpsState, _) {
+                    return MapTopBar(
+                      athleteName: athleteName,
+                      satelliteAccuracyMeters: gpsState.accuracy,
+                      isGpsSearching: gpsState.searching,
+                    );
+                  },
                 ),
               ),
 
@@ -816,56 +830,61 @@ class _MapScreenState extends State<MapScreen>
                     valueListenable: _hudHeightNotifier,
                     builder: (context, hudHeight, _) {
                       final bottomOffset = pad.bottom + 12 + hudHeight + 12;
-                      return MapFloatingControls(
-                        isLeftHanded: isLeftHanded,
-                        bottomOffset: bottomOffset,
-                        isCameraLocked: controller.isCameraFollowLocked,
-                        onOpenTools: () =>
-                            _openToolsSheet(controller, demoRunner),
-                        onOpenLayers: () => MapLayersSheet.show(
-                          context: context,
-                          onLocateNearestRival: () {
-                            final rivals = controller.activeRivalRunners.values;
-                            if (rivals.isEmpty) {
-                              AppToast.show(
-                                context,
-                                'No nearby runners active right now.',
-                              );
-                              return;
-                            }
-                            final origin = controller.currentLocation;
-                            var nearest = rivals.first;
-                            if (origin != null) {
-                              double bestDist = double.infinity;
-                              for (final r in rivals) {
-                                final d = const Distance().as(
-                                  LengthUnit.Meter,
-                                  origin,
-                                  r.position,
-                                );
-                                if (d < bestDist) {
-                                  bestDist = d;
-                                  nearest = r;
+                      return Selector<MapRunController, bool>(
+                        selector: (_, c) => c.isCameraFollowLocked,
+                        builder: (context, isCameraLocked, _) {
+                          return MapFloatingControls(
+                            isLeftHanded: isLeftHanded,
+                            bottomOffset: bottomOffset,
+                            isCameraLocked: isCameraLocked,
+                            onOpenTools: () =>
+                                _openToolsSheet(controller, demoRunner),
+                            onOpenLayers: () => MapLayersSheet.show(
+                              context: context,
+                              onLocateNearestRival: () {
+                                final rivals = controller.activeRivalRunners.values;
+                                if (rivals.isEmpty) {
+                                  AppToast.show(
+                                    context,
+                                    'No nearby runners active right now.',
+                                  );
+                                  return;
                                 }
+                                final origin = controller.currentLocation;
+                                var nearest = rivals.first;
+                                if (origin != null) {
+                                  double bestDist = double.infinity;
+                                  for (final r in rivals) {
+                                    final d = const Distance().as(
+                                      LengthUnit.Meter,
+                                      origin,
+                                      r.position,
+                                    );
+                                    if (d < bestDist) {
+                                      bestDist = d;
+                                      nearest = r;
+                                    }
+                                  }
+                                }
+                                controller.setCameraFollow(false);
+                                _animateCameraMove(nearest.position, 16.5);
+                              },
+                            ),
+                            onRecenter: () {
+                              if (controller.currentLocation != null) {
+                                _mapController.move(
+                                  controller.currentLocation!,
+                                  17.0,
+                                );
+                                controller.setCameraFollow(true);
                               }
-                            }
-                            controller.setCameraFollow(false);
-                            _animateCameraMove(nearest.position, 16.5);
-                          },
-                        ),
-                        onRecenter: () {
-                          if (controller.currentLocation != null) {
-                            _mapController.move(
-                              controller.currentLocation!,
-                              17.0,
-                            );
-                            controller.setCameraFollow(true);
-                          }
+                            },
+                            onTriggerSos: () => showSosBeaconSheet(
+                              context,
+                              controller.currentLocation,
+                            ),
+                          );
                         },
-                        onTriggerSos: () => showSosBeaconSheet(
-                          context,
-                          controller.currentLocation,
-                        ),
                       );
                     },
                   );
@@ -902,16 +921,21 @@ class _MapScreenState extends State<MapScreen>
                 ),
 
               // 5b. Run Countdown Overlay
-              if (controller.isCountingDown)
-                Positioned.fill(
-                  child: RunCountdownOverlay(
-                    onComplete: () {
-                      controller.completeCountdown();
-                      setState(() => _showGoCue = true);
-                    },
-                    onCancel: controller.cancelCountdown,
-                  ),
-                ),
+              Selector<MapRunController, bool>(
+                selector: (_, c) => c.isCountingDown,
+                builder: (context, isCountingDown, _) {
+                  if (!isCountingDown) return const SizedBox.shrink();
+                  return Positioned.fill(
+                    child: RunCountdownOverlay(
+                      onComplete: () {
+                        controller.completeCountdown();
+                        setState(() => _showGoCue = true);
+                      },
+                      onCancel: controller.cancelCountdown,
+                    ),
+                  );
+                },
+              ),
 
               // 6. AMOLED Pure Black Low-Power Screen Overlay
               ValueListenableBuilder<bool>(

@@ -39,7 +39,7 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
     (_) => FocusNode(),
   );
 
-  int _countdown = 0;
+  late final ValueNotifier<int> _countdownNotifier = ValueNotifier<int>(widget.resendTimeoutSeconds);
   Timer? _timer;
 
   @override
@@ -49,12 +49,12 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
   }
 
   void _startCountdown() {
-    setState(() => _countdown = widget.resendTimeoutSeconds);
+    _countdownNotifier.value = widget.resendTimeoutSeconds;
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) return;
-      if (_countdown > 0) {
-        setState(() => _countdown--);
+      if (_countdownNotifier.value > 0) {
+        _countdownNotifier.value--;
       } else {
         t.cancel();
       }
@@ -106,6 +106,7 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
   @override
   void dispose() {
     _timer?.cancel();
+    _countdownNotifier.dispose();
     for (final c in _controllers) {
       c.dispose();
     }
@@ -185,30 +186,35 @@ class _OtpPinInputViewState extends State<OtpPinInputView> {
           }),
         ),
         const SizedBox(height: 20.0),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              _countdown > 0
-                  ? 'Resend code in ${_countdown}s'
-                  : "Didn't receive the code? ",
-              style: AppText.bodySmall.copyWith(color: AppColors.textSecondary),
-            ),
-            if (_countdown == 0)
-              GestureDetector(
-                onTap: () {
-                  _startCountdown();
-                  widget.onResend();
-                },
-                child: Text(
-                  'Resend OTP',
-                  style: AppText.labelMedium.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w700,
-                  ),
+        ValueListenableBuilder<int>(
+          valueListenable: _countdownNotifier,
+          builder: (context, countdown, _) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  countdown > 0
+                      ? 'Resend code in ${countdown}s'
+                      : "Didn't receive the code? ",
+                  style: AppText.bodySmall.copyWith(color: AppColors.textSecondary),
                 ),
-              ),
-          ],
+                if (countdown == 0)
+                  GestureDetector(
+                    onTap: () {
+                      _startCountdown();
+                      widget.onResend();
+                    },
+                    child: Text(
+                      'Resend OTP',
+                      style: AppText.labelMedium.copyWith(
+                        color: AppColors.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/path_decimator.dart';
 import '../../../models/run_log_entry.dart';
 import '../../../models/territory.dart';
 import '../../../services/app_preferences.dart';
@@ -260,10 +261,12 @@ class HistoryRunCard extends StatelessWidget {
                       child: ValueListenableBuilder<LatLng?>(
                         valueListenable: scrubNotifier,
                         builder: (context, scrubPt, _) {
-                          return CustomPaint(
-                            painter: _HistoryPolygonPainter(
-                              points: _effectivePoints,
-                              scrubPoint: scrubPt,
+                          return RepaintBoundary(
+                            child: CustomPaint(
+                              painter: _HistoryPolygonPainter(
+                                points: _effectivePoints,
+                                scrubPoint: scrubPt,
+                              ),
                             ),
                           );
                         },
@@ -646,9 +649,11 @@ class HistoryRunCard extends StatelessWidget {
                     ),
                     child: ClipRRect(
                       borderRadius: AppSpacing.br14,
-                      child: CustomPaint(
-                        painter: _HistoryPolygonPainter(
-                          points: _effectivePoints,
+                      child: RepaintBoundary(
+                        child: CustomPaint(
+                          painter: _HistoryPolygonPainter(
+                            points: _effectivePoints,
+                          ),
                         ),
                       ),
                     ),
@@ -834,20 +839,20 @@ class _HistoryPolygonPainter extends CustomPainter {
     final double usableW = size.width - 2 * padding;
     final double usableH = size.height - 2 * padding;
 
-    final path = Path();
+    final screenOffsets = <Offset>[];
     for (int i = 0; i < points.length; i++) {
       final p = points[i];
       final double x = padding + ((p.longitude - minLng) / lngSpan) * usableW;
       final double y =
           padding + (1.0 - ((p.latitude - minLat) / latSpan)) * usableH;
-
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
+      screenOffsets.add(Offset(x, y));
     }
-    path.close();
+
+    final path = PathDecimator.buildDecimatedPath(
+      screenOffsets,
+      minDistanceDp: 2.0,
+      close: true,
+    );
 
     final fillPaint = Paint()
       ..color = AppColors.territoryMineFill

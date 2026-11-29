@@ -72,81 +72,76 @@ class _KineticCometPuckState extends State<KineticCometPuck>
     final heading = widget.headingDegrees ?? 0.0;
     final headingRad = heading * (math.pi / 180.0);
 
-    return AnimatedBuilder(
-      animation: _pulseController,
-      builder: (context, _) {
-        final scale = (widget.isBatterySaverActive || widget.isReducedMotion)
-            ? 1.0
-            : 1.0 + (_pulseController.value * 0.18);
-        final haloAlpha =
-            (widget.isBatterySaverActive || widget.isReducedMotion)
-            ? 0.15
-            : 0.12 + (_pulseController.value * 0.15);
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _pulseController,
+        builder: (context, _) {
+          final scale = (widget.isBatterySaverActive || widget.isReducedMotion)
+              ? 1.0
+              : 1.0 + (_pulseController.value * 0.18);
+          final haloAlpha =
+              (widget.isBatterySaverActive || widget.isReducedMotion)
+              ? 0.15
+              : 0.12 + (_pulseController.value * 0.15);
 
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            // Outer Halo Bloom
-            Container(
-              width: 38.0 * scale,
-              height: 38.0 * scale,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: paceColor.withValues(alpha: haloAlpha),
-              ),
-            ),
-
-            // Middle Translucent Ring
-            Container(
-              width: 24.0,
-              height: 24.0,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.surface,
-                border: Border.all(
-                  color: paceColor.withValues(alpha: 0.8),
-                  width: 2.0,
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              // Outer Halo Bloom
+              Container(
+                width: 38.0 * scale,
+                height: 38.0 * scale,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: paceColor.withValues(alpha: haloAlpha),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: paceColor.withValues(alpha: 0.25),
-                    blurRadius: 8.0,
-                    spreadRadius: 1.0,
+              ),
+
+              // Middle Translucent Ring
+              Container(
+                width: 24.0,
+                height: 24.0,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.surface,
+                  border: Border.all(
+                    color: paceColor.withValues(alpha: 0.8),
+                    width: 2.0,
                   ),
-                ],
+                ),
               ),
-            ),
 
-            // Inner Core Puck
-            Container(
-              width: 10.0,
-              height: 10.0,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: paceColor,
+              // Inner Core Puck
+              Container(
+                width: 10.0,
+                height: 10.0,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: paceColor,
+                ),
               ),
-            ),
 
-            // Directional Heading Indicator Notch
-            if (widget.headingDegrees != null && widget.currentSpeedKmh > 1.5)
-              Transform.rotate(
-                angle: headingRad,
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    width: 3.0,
-                    height: 5.0,
-                    margin: const EdgeInsets.only(top: 2.0),
-                    decoration: BoxDecoration(
-                      color: AppColors.textPrimary,
-                      borderRadius: BorderRadius.circular(1.5),
+              // Directional Heading Indicator Notch
+              if (widget.headingDegrees != null && widget.currentSpeedKmh > 1.5)
+                Transform.rotate(
+                  angle: headingRad,
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: Container(
+                      width: 3.0,
+                      height: 5.0,
+                      margin: const EdgeInsets.only(top: 2.0),
+                      decoration: BoxDecoration(
+                        color: AppColors.textPrimary,
+                        borderRadius: BorderRadius.circular(1.5),
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }

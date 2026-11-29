@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/path_decimator.dart';
 import '../../../services/app_preferences.dart';
 import '../../../ui/ui.dart';
 import '../../profile/widgets/calorie_factors_sheet.dart';
@@ -213,13 +214,18 @@ class VictoryMapPainter extends CustomPainter {
     final double usableW = size.width - 2 * padding;
     final double usableH = size.height - 2 * padding;
 
-    final canvasPoints = <Offset>[];
+    final rawCanvasPoints = <Offset>[];
     for (final p in points) {
       final double x = padding + ((p.longitude - minLng) / lngSpan) * usableW;
       final double y =
           padding + (1.0 - ((p.latitude - minLat) / latSpan)) * usableH;
-      canvasPoints.add(Offset(x, y));
+      rawCanvasPoints.add(Offset(x, y));
     }
+
+    final canvasPoints = PathDecimator.decimateScreenOffsets(
+      rawCanvasPoints,
+      minDistanceDp: 2.0,
+    );
 
     final clampedProgress = routeProgress.clamp(0.0, 1.0);
     final visibleCount = math.max(

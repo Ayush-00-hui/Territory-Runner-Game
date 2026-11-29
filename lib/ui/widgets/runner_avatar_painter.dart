@@ -94,13 +94,15 @@ class _AvatarWidgetState extends State<AvatarWidget>
     final reduceMotion = MediaQuery.of(context).disableAnimations;
 
     Widget avatarCanvas(RunnerAvatar effectiveAvatar) {
-      return CustomPaint(
-        size: Size(widget.size, widget.size),
-        painter: RunnerAvatarPainter(
-          avatar: effectiveAvatar,
-          progress: reduceMotion ? 0.0 : _strideController.value,
-          isReadyPose:
-              effectiveAvatar.isReadyPose || !widget.isRunning || reduceMotion,
+      return RepaintBoundary(
+        child: CustomPaint(
+          size: Size(widget.size, widget.size),
+          painter: RunnerAvatarPainter(
+            avatar: effectiveAvatar,
+            progress: reduceMotion ? 0.0 : _strideController.value,
+            isReadyPose:
+                effectiveAvatar.isReadyPose || !widget.isRunning || reduceMotion,
+          ),
         ),
       );
     }

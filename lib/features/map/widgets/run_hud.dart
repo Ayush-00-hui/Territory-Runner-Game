@@ -489,21 +489,23 @@ class _RunHudState extends State<RunHud> {
                     onOpenGoalSelector: widget.onOpenGoalSelector,
                   ),
 
-                  // Metrics Card
-                  RunHudMetricsCard(
-                    isRunActive: widget.isRunActive,
-                    isAutoPaused: widget.isAutoPaused,
-                    distanceKm: widget.distanceKm,
-                    elapsedSeconds: widget.elapsedSeconds,
-                    movingSeconds: widget.movingSeconds,
-                    splitPace: widget.splitPace,
-                    targetPace: widget.targetPace,
-                    currentSpeedKmh: widget.currentSpeedKmh,
-                    satelliteAccuracyMeters: widget.satelliteAccuracyMeters,
-                    stepCount: widget.stepCount,
-                    isStepCountEstimated: widget.isStepCountEstimated,
-                    territoriesClaimed: widget.territoriesClaimed,
-                    onToggleExpanded: _toggleExpanded,
+                  // Metrics Card (RepaintBoundary isolates 1-second elapsed timer from HUD layout/effects)
+                  RepaintBoundary(
+                    child: RunHudMetricsCard(
+                      isRunActive: widget.isRunActive,
+                      isAutoPaused: widget.isAutoPaused,
+                      distanceKm: widget.distanceKm,
+                      elapsedSeconds: widget.elapsedSeconds,
+                      movingSeconds: widget.movingSeconds,
+                      splitPace: widget.splitPace,
+                      targetPace: widget.targetPace,
+                      currentSpeedKmh: widget.currentSpeedKmh,
+                      satelliteAccuracyMeters: widget.satelliteAccuracyMeters,
+                      stepCount: widget.stepCount,
+                      isStepCountEstimated: widget.isStepCountEstimated,
+                      territoriesClaimed: widget.territoriesClaimed,
+                      onToggleExpanded: _toggleExpanded,
+                    ),
                   ),
 
                   // Extended Drawer

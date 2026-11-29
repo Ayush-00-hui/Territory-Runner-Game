@@ -22,7 +22,7 @@ class SeasonCrewView extends StatefulWidget {
 class _SeasonCrewViewState extends State<SeasonCrewView> {
   late final CrewSeasonService _service;
   Timer? _countdownTicker;
-  int _remainingSeconds = 0;
+  final ValueNotifier<int> _remainingSecondsNotifier = ValueNotifier<int>(0);
 
   @override
   void initState() {
@@ -47,9 +47,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
     if (season != null) {
       final now = DateTime.now().toUtc();
       final diff = season.season.endsAt.difference(now).inSeconds;
-      setState(() {
-        _remainingSeconds = diff > 0 ? diff : 0;
-      });
+      _remainingSecondsNotifier.value = diff > 0 ? diff : 0;
     }
   }
 
@@ -57,8 +55,8 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
     _countdownTicker?.cancel();
     _countdownTicker = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
-      if (_remainingSeconds > 0) {
-        setState(() => _remainingSeconds--);
+      if (_remainingSecondsNotifier.value > 0) {
+        _remainingSecondsNotifier.value--;
       }
     });
   }
@@ -66,6 +64,7 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
   @override
   void dispose() {
     _countdownTicker?.cancel();
+    _remainingSecondsNotifier.dispose();
     super.dispose();
   }
 
@@ -306,13 +305,18 @@ class _SeasonCrewViewState extends State<SeasonCrewView> {
                       color: AppColors.textSecondary,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      _formatCountdown(_remainingSeconds),
-                      style: AppText.caption.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 11,
-                      ),
+                    ValueListenableBuilder<int>(
+                      valueListenable: _remainingSecondsNotifier,
+                      builder: (context, remaining, _) {
+                        return Text(
+                          _formatCountdown(remaining),
+                          style: AppText.caption.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 11,
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),

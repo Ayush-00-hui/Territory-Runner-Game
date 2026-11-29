@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/path_decimator.dart';
 import '../../../ui/ui.dart';
 
 class ShareCardMapPainter extends CustomPainter {
@@ -37,20 +38,20 @@ class ShareCardMapPainter extends CustomPainter {
     final double usableW = size.width - 2 * padding;
     final double usableH = size.height - 2 * padding;
 
-    final path = Path();
+    final screenOffsets = <Offset>[];
     for (int i = 0; i < points.length; i++) {
       final p = points[i];
       final double x = padding + ((p.longitude - minLng) / lngSpan) * usableW;
       final double y =
           padding + (1.0 - ((p.latitude - minLat) / latSpan)) * usableH;
-
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
+      screenOffsets.add(Offset(x, y));
     }
-    path.close();
+
+    final path = PathDecimator.buildDecimatedPath(
+      screenOffsets,
+      minDistanceDp: 2.0,
+      close: true,
+    );
 
     // Fill territory
     final fillPaint = Paint()

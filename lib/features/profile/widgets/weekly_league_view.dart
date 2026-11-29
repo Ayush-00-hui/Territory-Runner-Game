@@ -28,7 +28,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
   bool _isLoading = false;
   String? _errorMessage;
   Timer? _countdownTimer;
-  int _remainingSeconds = 0;
+  final ValueNotifier<int> _remainingSecondsNotifier = ValueNotifier<int>(0);
 
   @override
   void initState() {
@@ -36,7 +36,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
     _apiClient = widget.apiClient ?? ApiClient();
     if (widget.initialStanding != null) {
       _standing = widget.initialStanding;
-      _remainingSeconds = widget.initialStanding!.secondsUntilReset;
+      _remainingSecondsNotifier.value = widget.initialStanding!.secondsUntilReset;
       _startCountdown();
     } else {
       _fetchLeagueStandings();
@@ -46,6 +46,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
   @override
   void dispose() {
     _countdownTimer?.cancel();
+    _remainingSecondsNotifier.dispose();
     super.dispose();
   }
 
@@ -53,8 +54,8 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
     _countdownTimer?.cancel();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
-      if (_remainingSeconds > 0) {
-        setState(() => _remainingSeconds--);
+      if (_remainingSecondsNotifier.value > 0) {
+        _remainingSecondsNotifier.value--;
       } else {
         timer.cancel();
       }
@@ -74,7 +75,7 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
       if (!mounted) return;
       setState(() {
         _standing = standing;
-        _remainingSeconds = standing.secondsUntilReset;
+        _remainingSecondsNotifier.value = standing.secondsUntilReset;
         _isLoading = false;
       });
       _startCountdown();
@@ -265,15 +266,20 @@ class _WeeklyLeagueViewState extends State<WeeklyLeagueView> {
                               size: 14,
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              _formatCountdown(_remainingSeconds),
-                              style: AppText.caption.copyWith(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.bold,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
+                            ValueListenableBuilder<int>(
+                              valueListenable: _remainingSecondsNotifier,
+                              builder: (context, remaining, _) {
+                                return Text(
+                                  _formatCountdown(remaining),
+                                  style: AppText.caption.copyWith(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.bold,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),
