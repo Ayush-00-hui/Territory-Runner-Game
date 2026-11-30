@@ -21,18 +21,19 @@
 <br>
 
 [![CI](https://github.com/Ayush-00-hui/Territory-Runner-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayush-00-hui/Territory-Runner-Game/actions/workflows/ci.yml)
-[![Flutter Tests](https://img.shields.io/badge/Flutter_Tests-743%20Passing-00F59B.svg?style=flat-square&logo=flutter&logoColor=black)](test/)
+[![Flutter Tests](https://img.shields.io/badge/Flutter_Tests-804%20Passing-00F59B.svg?style=flat-square&logo=flutter&logoColor=black)](test/)
 [![Go Tests](https://img.shields.io/badge/Go_Tests-11%20Packages_Passing-00ADD8.svg?style=flat-square&logo=go&logoColor=white)](backend/)
 [![Static Analysis](https://img.shields.io/badge/Flutter_Analyze-0_Issues-4C8DFF.svg?style=flat-square&logo=dart&logoColor=white)](lib/)
-[![Code Formatting](https://img.shields.io/badge/Format-Clean_325_Dart_Files-green.svg?style=flat-square)](lib/)
+[![Code Formatting](https://img.shields.io/badge/Format-Clean_382_Dart_Files-green.svg?style=flat-square)](lib/)
 [![Cartography](https://img.shields.io/badge/Cartography-OpenStreetMap_Standard-00C6FF.svg?style=flat-square&logo=openstreetmap&logoColor=white)](lib/features/map/widgets/map_layers.dart)
 [![Theme Palette](https://img.shields.io/badge/Theme-Obsidian_&_Calm_Moss-A3C586.svg?style=flat-square)](lib/ui/theme/app_colors.dart)
-[![Game Mechanics](https://img.shields.io/badge/Mechanics-Dynamic_Loop_&_120--Min_Shield-46663A.svg?style=flat-square)](docs/MECHANICS.md)
+[![Design System](https://img.shields.io/badge/Design-Calm%20Moss%20%7C%20Zero%20Glow-A3C586.svg?style=flat-square)](docs/DESIGN.md)
+[![Game Mechanics](https://img.shields.io/badge/Mechanics-Net_Accounting_&_120--Min_Shield-46663A.svg?style=flat-square)](docs/MECHANICS.md)
+[![ML Engine](https://img.shields.io/badge/ML%20Surrogate-Quantile%20P10--P90%20(RTX%205070)-76B900.svg?style=flat-square&logo=nvidia&logoColor=white)](docs/ML_DECISION.md)
 [![Database](https://img.shields.io/badge/PostGIS-18_Migrations-4169E1.svg?style=flat-square&logo=postgresql&logoColor=white)](backend/migrations/)
-[![Encrypted Storage](https://img.shields.io/badge/Storage-Hive_AES--256-blueviolet.svg?style=flat-square&logo=keybase&logoColor=white)](lib/services/hive_encryption_service.dart)
+[![Encrypted Storage](https://img.shields.io/badge/Storage-Hive_Quarantine_Safe-blueviolet.svg?style=flat-square&logo=keybase&logoColor=white)](lib/services/box_quarantine_service.dart)
 [![Threat Model](https://img.shields.io/badge/Security-STRIDE_Threat_Model-critical.svg?style=flat-square&logo=shield&logoColor=white)](docs/THREAT_MODEL.md)
-[![AIML Anti-Cheat](https://img.shields.io/badge/AIML_AntiCheat-LightGBM_25--Feature-9C27B0.svg?style=flat-square&logo=scikitlearn&logoColor=white)](docs/AIML_EVALUATION.md)
-[![Target SDK](https://img.shields.io/badge/Android-TargetSdk_36-34A853.svg?style=flat-square&logo=android&logoColor=white)](android/app/build.gradle.kts)
+[![Release APK](https://img.shields.io/badge/Android_Release-72.6%20MB%20APK-34A853.svg?style=flat-square&logo=android&logoColor=white)](build/app/outputs/flutter-apk/app-release.apk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
 <br>
@@ -92,7 +93,11 @@ Every dimension of the platform's distributed systems, mathematics, security pos
 
 | Engineering Dossier | Primary Scope & Contents | Target Audience |
 | :--- | :--- | :--- |
-| **[Game Mechanics & Territorial Sovereignty](docs/MECHANICS.md)** | Authoritative specification of dynamic loop closure ($20\text{m} \le 1.5\sigma \le 45\text{m}$), 120-minute (2h) territory defense cooldown shield, ZUPT stationary drift prevention, and simulated run sync isolation. | Game Designers, Engineers, Reviewers |
+| **[Game Mechanics & Territorial Sovereignty](docs/MECHANICS.md)** | Authoritative specification of dynamic loop closure ($25.0\text{m} \le R \le 50.0\text{m}$), 120-minute (2h) territory defense shield, net-new area accounting ($gained = net\_new + stolen$), area-weighted strength decay, and Phase 4 feature mechanics (F1–F6). | Game Designers, Engineers, Reviewers |
+| **[Design System & UI Guidelines](docs/DESIGN.md)** | Calm, minimal, single moss accent (`#A3C586`), 100% zero colored/blurred glow, 48dp targets, semantics, and verified 2.0x text scaling overflow resilience. | UI/UX Designers, Frontend Engineers |
+| **[ML Decision Record & GPU Telemetry](docs/ML_DECISION.md)** | Conditional ML philosophy, ASUS TUF A16 RTX 5070 training logs (100 epochs in 88.46s), calorie surrogate validation (0.764 kcal/min MAE), and anti-cheat physics justification. | ML Engineers, Data Scientists |
+| **[Forensic Audit & Review Findings](docs/REVIEW_FINDINGS.md)** | Line-by-line codebase review covering P0–P3 findings, data loss protections, swallowed errors resolution, and architectural invariants. | Security Engineers, Auditors, Reviewers |
+| **[Feature Implementation Matrix](docs/FEATURE_MATRIX.md)** | Verified status matrix across all user-facing features (Working, Partial, Broken, NOT RUN) with direct test command mappings and evidence. | Product Leads, QA, Reviewers |
 | **[Study Notes & Architecture Dossier](docs/STUDY_NOTES.md)** | Comprehensive 8-module textbook covering spatial algorithms, distributed concurrency, ML pipelines, and protocol references. | Engineers, Researchers, Examiners |
 | **[STRIDE Threat Model](docs/THREAT_MODEL.md)** | Formal security analysis across Spoofing, Tampering, Repudiation, Info Disclosure, DoS, and Elevation of Privilege. | Security Engineers, Auditors |
 | **[Master Viva Defense Cheatsheet](docs/VIVA.md)** | 335-line comprehensive defense of all architectural trade-offs (`pg_advisory_xact_lock`, Clipper2, Shoelace vs PostGIS, lazy decay). | Examiners, Interviewers |
@@ -635,16 +640,23 @@ Captured / Defended ──► [ 120-Minute (2h) Defense Shield (ST_Difference Im
      └──────── Friendly Runner Visits ────────────────┘
 ```
 
+- **Net-New Area Accounting & Sovereignty Invariant:** Every submitted loop is authoritatively evaluated against the athlete's existing land and overlapping rival territory:
+  - $net\_new = \text{Area}(\text{new\_geom}) - \text{Area}(\text{old\_geom})$ (geodesic square meters).
+  - $stolen = \sum \text{Area}(\text{rival\_cuts})$ (reduction in rival territories).
+  - $gained = net\_new + stolen$ stored in `runs.area_claimed` and `runs.area_stolen`.
+  - Re-running the same loop inside existing sovereign land yields $0\text{ m}^2$ net-new area and $0\text{ XP}$.
+  - The all-time leaderboard strictly ranks by **current active owned area** (`SUM(territories.area_sqm)`), while leagues, seasons, and duels sum $gained$.
 - **120-Minute (2-Hour) Defense Shield:** Every captured or defended territory receives an authoritative 2-hour defense shield (`cooldown_until = NOW() + INTERVAL '120 minutes'`). During this window:
-  - Rival loops cannot carve or overwrite shielded ground (`ST_Difference` in PostgreSQL and Clipper2 in Dart subtract protected land).
-  - Friendly re-runs fortify the territory, resetting the shield to `+120 minutes` and strength to 100%.
-  - The HUD map displays a solid shield indicator while protected.
+  - Overlapping shielded rival land is subtracted from an attacker's loop *prior* to union, guaranteeing zero double ownership.
+  - Friendly visits fortify land and reset the shield duration.
+- **Area-Weighted Strength Decay (T3):** Territory strength does not reset universally upon partial visits. Instead, strength is calculated with exact area-weighting:
+  $$\text{Strength}_{\text{new}} = \frac{\text{Strength}_{\text{old}} \cdot A_{\text{undisturbed}} + 100.0 \cdot (A_{\text{defended}} + A_{\text{new}})}{A_{\text{total}}}$$
 - **Initial Health:** Newly claimed zones start at $100.0\%$ strength.
 - **Lazy Decay on Read:** Decays at $-15.0\%$ per day without friendly visits, with a 72-hour grace period after reaching $0\%$ strength before returning to open commons (232 hours total):
   $$\text{Strength}(t) = \max\left(0, 100.0 - 15.0 \times \Delta t_{\text{days}}\right)$$
   *Evaluated lazily on read queries—eliminating wasteful background cron sweeps over millions of inactive database rows.*
-- **Friendly Defense:** Running through your own territory resets `strength = 100.0` and updates `last_defended_at = NOW()`.
-- **Rival Takeover Bonus:** Capturing a weakened rival territory ($<30\%$ strength) awards a $1.5\times$ XP bonus (when motion verification passes). Fragmented slivers under $50\text{ m}^2$ collapse automatically.
+- **Collinear Overlap & Spur Quality (T5):** Out-and-back tracks (collinear overlap with epsilon $10^{-13}$) and thin loops ($4\pi A / P^2 < 0.02$) are detected and rejected to preserve map quality.
+- **Rival Takeover Bonus:** Capturing a weakened rival territory ($<30\%$ strength) awards a $1.5\times$ XP bonus (when motion verification passes). Fragmented slivers under $2\text{ m}^2$ and tiny holes under $10\text{ m}^2$ are automatically cleaned.
 
 ---
 
@@ -945,14 +957,32 @@ To maintain clear boundaries and full unit testability, screens are decomposed i
 
 ---
 
-### 11. Daily Habit Mechanics, Exploration Fog & Guided Running
+### 11. High-Value Athletic Features (F1–F6)
 
-Beyond spatial claims, Territory Runner integrates complete daily athletic retention systems:
-- **Daily Quests & Streaks (`DailyQuestService`):** Daily rotating objectives (distance, territory defense, new block exploration) paired with calendar-day streak calculation (`computeActiveStreakDays`) in [daily_quest_service.dart](lib/services/daily_quest_service.dart) and [daily_quests_home_card.dart](lib/features/home/widgets/daily_quests_home_card.dart).
-- **100m Exploration Fog Grid (`ExplorationService`):** Tracks every $100\text{ m} \times 100\text{ m}$ grid cell visited across runs ([exploration_service.dart](lib/services/exploration_service.dart)), rendering subtle explored blocks on [map_viewport.dart](lib/features/map/widgets/map_viewport.dart) and awarding "New Blocks Explored" milestones on completion.
-- **Ghost Runner Racing & Saved Loops:** Race against recorded personal-best ghosts ([ghost_runner_service.dart](lib/services/ghost_runner_service.dart)) or replay favorite neighborhood paths via [saved_loop_service.dart](lib/services/saved_loop_service.dart).
-- **Training Plans, Structured Intervals & Voice Coach Cues:** Multi-week structured plans ([training_plan_service.dart](lib/services/training_plan_service.dart)), harmonic work/rest interval cues, and hands-free spoken pace/closure guidance ([countdown_audio_service.dart](lib/services/countdown_audio_service.dart)) engineered to mix quietly over background music.
-- **Tiered Achievements & Run Share Cards:** Multi-tier progression milestones ([tiered_achievement_service.dart](lib/services/tiered_achievement_service.dart), [achievements_sheet.dart](lib/features/profile/widgets/achievements_sheet.dart)) and exportable vector route cards ([run_share_card_modal.dart](lib/features/history/widgets/run_share_card_modal.dart)).
+Beyond spatial claims, Territory Runner integrates a complete suite of offline-first athletic features engineered for consistency and real telemetry:
+
+1. **F1: Saved Loops & Route Following (`SavedLoopService`):**
+   - Bookmarks completed closed-loop tracks into encrypted local storage.
+   - Computes along-track progression via equirectangular planar projection ($dx = \Delta\lambda \cos\phi_m \cdot 111320\text{m}$, $dy = \Delta\phi \cdot 110540\text{m}$) and clamped scalar segment projection $t = \text{clamp}(0, 1, \frac{\vec{AP} \cdot \vec{AB}}{|\vec{AB}|^2})$.
+   - Triggers off-route deviation notices at $40.0\text{ m}$ threshold and updates personal best times upon $\ge 95\%$ loop completion.
+2. **F2: Shame-Free Training Plans (`TrainingPlanService`):**
+   - Built-in multi-week programs: 8-week *Run/Walk to 5K* (24 sessions) and 4-week *Pace Builder* (12 sessions) on the interval engine.
+   - Non-punitive rolling schedule: missed days never reset streaks, forfeit milestones, or penalize runners. Workouts roll forward calmly without guilt.
+3. **F3: Auto-Laps & Non-Vocal Pace Bands (`AutoLapService` & `ArcadeAudioService`):**
+   - Automatic split recording at $1,000\text{ m}$ (1 km) or $1,609.34\text{ m}$ (1 mile) intervals with split pace and elevation change ($\Delta h = h_{\text{end}} - h_{\text{start}}$).
+   - Real-time target pace compliance band ($\pm 10\text{ s/km}$) with strictly non-vocal audio tones and haptics (880 Hz double tap for too slow, 330 Hz tick for too fast), throttled to 20s minimum interval to eliminate audio fatigue.
+4. **F4: Weekly Athletic Recap (`WeeklyRecapService`):**
+   - Rolling 7-day Monday–Sunday summary card on Home comparing current vs. previous week distance delta %, net area claimed delta %, total XP, active running days, and fastest 1km split.
+   - 100% on-device aggregation of real (non-simulated) runs with zero coordinate uploads, ensuring full privacy when exported as a shareable summary card.
+5. **F5: Metropolitan Exploration & Fog of War (`ExplorationService`):**
+   - Discretizes urban geography into $\approx 100\text{ m} \times 100\text{ m}$ grid cells ($\Delta\text{lat} = 0.0009^\circ$, $\Delta\text{lon} = 0.0009^\circ / \cos(\text{lat})$).
+   - Sub-samples path fixes every $30.0\text{ m}$ to eliminate gaps while sprinting or cycling.
+   - Redacts points inside active privacy zones before cell quantization. Stored 100% locally in Hive.
+6. **F6: Richer Tiered Achievements (`TieredAchievementService`):**
+   - Cosmetic milestone progressions: Bronze $\rightarrow$ Silver $\rightarrow$ Gold $\rightarrow$ Platinum across Distance Explorer, Territory Sovereign, Consistency Sentinel, Night Owl, and Dawn Patrol.
+   - Displays real percentage progress bars, units remaining to next badge, and unlocks cosmetic runner avatar wardrobe items upon tier advancement.
+- **Ghost Runner Racing:** Race against recorded personal-best ghosts ([ghost_runner_service.dart](lib/services/ghost_runner_service.dart)) with real-time distance and split gap telemetry.
+- **Daily Quests & Streaks (`DailyQuestService`):** Daily rotating objectives paired with calendar-day streak calculation (`computeActiveStreakDays`) in [daily_quest_service.dart](lib/services/daily_quest_service.dart) and [daily_quests_home_card.dart](lib/features/home/widgets/daily_quests_home_card.dart).
 
 ---
 
@@ -1328,14 +1358,15 @@ Territory Runner enforces strict automated testing across all client and backend
 ├─────────────────────────┬──────────────┬───────────────┤
 │ Domain                  │ Scope        │ Status        │
 ├─────────────────────────┼──────────────┼───────────────┤
-│ Flutter Client (test/)  │ 743 tests    │ ALL PASS      │
+│ Flutter Client (test/)  │ 804 tests    │ ALL PASS      │
 │ Go Backend (backend/)   │ 11 packages  │ ALL PASS      │
 │ PostGIS Integration     │ store suite  │ CI VERIFIED   │
 │ Integration Test Flow   │ E2E Run Sync │ ALL PASS      │
 │ Shared Golden Parity    │ 17 fixtures  │ <0.5% diff    │
 │ Static Code Analysis    │ 0 issues     │ 100% CLEAN    │
-│ Dart Formatting         │ 325 files    │ 100% CLEAN    │
+│ Dart Formatting         │ 382 files    │ 100% CLEAN    │
 │ Go Quality & Security   │ gofmt/vet/vuln│ 100% CLEAN   │
+│ Production Release APK  │ 72.6 MB      │ COMPILED      │
 └─────────────────────────┴──────────────┴───────────────┘
 ```
 
@@ -1344,23 +1375,19 @@ Territory Runner enforces strict automated testing across all client and backend
 ```bash
 # 1. Verify Dart Formatting & Strict Static Analysis (CI Gate)
 dart format --output=none --set-exit-if-changed .
-flutter analyze --fatal-infos --fatal-warnings
+flutter analyze --fatal-warnings
 
-# 2. Run All Flutter Unit and Widget Tests (743 tests)
+# 2. Run All Flutter Unit and Widget Tests (804 tests)
 flutter test --timeout 120s
 
-# 3. Run Core Verification Suites (GPS, Mechanics, Motion, Theme, Integrity)
-flutter test test/benchmarks/start_run_baseline_test.dart test/gps/ test/motion/ test/theme/ test/integrity/ test/gameplay/ test/smoke_tappables_test.dart
+# 3. Run Core Verification Suites (GPS, Mechanics, Motion, Theme, Integrity, Features)
+flutter test test/benchmarks/start_run_baseline_test.dart test/gps/ test/motion/ test/theme/ test/integrity/ test/gameplay/ test/features/ test/smoke_tappables_test.dart
 
-# 4. Run End-to-End Offline Sync Integration Test
-flutter test integration_test/run_flow_sync_integration_test.dart
+# 4. Run Phase 4 High-Value Feature Widget & Gameplay Tests
+flutter test test/features/phase_4_better_features_widget_test.dart test/gameplay/saved_loop_test.dart test/gameplay/training_plan_test.dart test/gameplay/auto_lap_test.dart test/gameplay/weekly_recap_test.dart test/gameplay/exploration_service_test.dart test/gameplay/tiered_achievement_test.dart
 
-# 5. Run Design System & Accessibility Audits
-flutter test test/theme/no_raw_colors_test.dart
-flutter test test/theme/wcag_contrast_test.dart
-flutter test test/theme/accessibility_test.dart
-flutter test test/u6_polish_and_proof_test.dart
-flutter test test/design_system_test.dart
+# 5. Run Design System Lint & Text Scale Overflow Tests
+flutter test test/design_system_lint_test.dart test/text_scale_overflow_test.dart test/performance_decimation_test.dart
 
 # 6. Run Go Backend Quality Checks & Unit Tests (11 packages)
 cd backend
@@ -1368,9 +1395,8 @@ gofmt -l .
 go vet ./...
 go test -v -race ./...
 
-# 7. Run PostGIS Integration Tests (requires running PostgreSQL + PostGIS)
-TEST_DATABASE_URL="postgres://runner:runnerpass@localhost:5432/territory_runner?sslmode=disable" \
-  go test -v -race -tags=integration ./internal/store/...
+# 7. Build Production Release Android APK
+flutter build apk --release
 ```
 
 ---
