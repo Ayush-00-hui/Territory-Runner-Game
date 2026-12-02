@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -480,74 +479,70 @@ class _MainScreenState extends State<MainScreen> {
         AppSpacing.s20,
         bottomPad > 0 ? bottomPad + AppSpacing.s4 : AppSpacing.s12,
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(34.0),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20.0, sigmaY: 20.0),
-          child: Container(
-            height: 64.0,
-            decoration: BoxDecoration(
-              color: palette.surfaceGlass,
-              borderRadius: BorderRadius.circular(34.0),
-              border: Border.all(
-                color: palette.borderSubtle.withValues(alpha: 0.8),
-                width: 1.0,
+      child: RepaintBoundary(
+        child: Container(
+          height: 64.0,
+          decoration: BoxDecoration(
+            color: palette.surface.withValues(
+              alpha: palette.isLight ? 0.96 : 0.94,
+            ),
+            borderRadius: BorderRadius.circular(34.0),
+            border: Border.all(
+              color: palette.borderSubtle.withValues(alpha: 0.85),
+              width: 1.0,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(
+                  alpha: palette.isLight ? 0.08 : 0.35,
+                ),
+                blurRadius: 16.0,
+                offset: const Offset(0, 6),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(
-                    alpha: palette.isLight ? 0.08 : 0.35,
-                  ),
-                  blurRadius: 20.0,
-                  offset: const Offset(0, 8),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s12,
+            vertical: AppSpacing.s6,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Home Tab
+              Expanded(
+                child: _buildNavTab(
+                  index: 0,
+                  icon: Icons.home_rounded,
+                  label: 'Home',
                 ),
-              ],
-            ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s12,
-              vertical: AppSpacing.s6,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Home Tab
-                Expanded(
-                  child: _buildNavTab(
-                    index: 0,
-                    icon: Icons.home_rounded,
-                    label: 'Home',
-                  ),
-                ),
+              ),
 
-                // Prominent Centre Run Action Button
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s10,
-                  ),
-                  child: Semantics(
-                    container: true,
-                    button: true,
-                    label: 'Start run',
-                    excludeSemantics: true,
-                    child: _CenterRunAction(
-                      isSelected: _selectedIndex == 1,
-                      onTap: () {
-                        _onTabSelected(1);
-                      },
-                    ),
+              // Prominent Centre Run Action Button
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10),
+                child: Semantics(
+                  container: true,
+                  button: true,
+                  label: 'Start run',
+                  excludeSemantics: true,
+                  child: _CenterRunAction(
+                    isSelected: _selectedIndex == 1,
+                    onTap: () {
+                      _onTabSelected(1);
+                    },
                   ),
                 ),
+              ),
 
-                // Profile Tab
-                Expanded(
-                  child: _buildNavTab(
-                    index: 2,
-                    icon: Icons.person_rounded,
-                    label: 'Profile',
-                  ),
+              // Profile Tab
+              Expanded(
+                child: _buildNavTab(
+                  index: 2,
+                  icon: Icons.person_rounded,
+                  label: 'Profile',
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

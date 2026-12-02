@@ -231,161 +231,186 @@ class _ProfilePageState extends State<ProfilePage>
 
             const SizedBox(height: AppSpacing.s20),
 
-            if (_activeTab == ProfileTab.athlete) ...[
-              // --- HERO ATHLETE CARD ---
-              ProfileHeroCard(
-                profile: profile,
-                onEditCallsign: () {
-                  showEditCallsignDialog(
-                    context,
-                    profile,
-                    _territoryService,
-                    () => setState(() {}),
-                  );
-                },
-                onSelectFaction: () {
-                  showFactionSelectionDialog(
-                    context,
-                    profile,
-                    _territoryService,
-                    () => setState(() {}),
-                  );
-                },
-              ),
-
-              const SizedBox(height: AppSpacing.s24),
-
-              // --- METRIC OVERVIEW GRID ---
-              Text(
-                'Stats',
-                style: AppText.titleSmall.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s12),
-
-              ProfileStatGrid(
-                profile: profile,
-                territoryService: _territoryService,
-              ),
-
-              const SizedBox(height: AppSpacing.s24),
-
-              // --- CHALLENGES & BADGES SHELF ---
-              ChallengesShelf(
-                profile: profile,
-                territoriesCount: territories.length,
-                totalAreaSqMeters: totalAreaM2,
-              ),
-
-              const SizedBox(height: AppSpacing.s24),
-
-              // --- SETTINGS & CONTROLS ---
-              Text(
-                'Settings',
-                style: AppText.titleSmall.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s12),
-
-              ProfileSettingsList(
-                firebaseService: _firebaseService,
-                territoryService: _territoryService,
-                onOpenAuth: _openAuthDialog,
-              ),
-            ] else if (_activeTab == ProfileTab.turfWar) ...[
-              // --- RUNNER TEAM / CREW (CREATE & JOIN TEAM) ---
-              const RunnerCrewView(),
-              const SizedBox(height: AppSpacing.s24),
-
-              // --- FACTION LEADERBOARD & TURF WAR DOMINANCE ---
-              FactionLeaderboard(profile: profile, territories: territories),
-            ] else if (_activeTab == ProfileTab.league) ...[
-              // --- LEAGUE & SEASONS SUB-TAB SELECTOR ---
-              Container(
-                margin: const EdgeInsets.only(bottom: AppSpacing.s16),
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: AppSpacing.brFull,
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Row(
+            AnimatedSwitcher(
+              duration: AppMotion.duration(context, AppMotion.standard),
+              switchInCurve: AppMotion.easeOut,
+              switchOutCurve: Curves.easeIn,
+              transitionBuilder: (child, animation) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+              child: KeyedSubtree(
+                key: ValueKey(_activeTab),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: 'Show Weekly League',
-                        selected: _leagueSubTab == 0,
-                        child: InkWell(
-                          onTap: () => setState(() => _leagueSubTab = 0),
-                          borderRadius: AppSpacing.brFull,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(
-                              color: _leagueSubTab == 0
-                                  ? AppColors.surface2
-                                  : Colors.transparent,
-                              borderRadius: AppSpacing.brFull,
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              'Weekly League',
-                              style: AppText.caption.copyWith(
-                                color: _leagueSubTab == 0
-                                    ? AppColors.textPrimary
-                                    : AppColors.textMuted,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
+                    if (_activeTab == ProfileTab.athlete) ...[
+                      // --- HERO ATHLETE CARD ---
+                      ProfileHeroCard(
+                        profile: profile,
+                        onEditCallsign: () {
+                          showEditCallsignDialog(
+                            context,
+                            profile,
+                            _territoryService,
+                            () => setState(() {}),
+                          );
+                        },
+                        onSelectFaction: () {
+                          showFactionSelectionDialog(
+                            context,
+                            profile,
+                            _territoryService,
+                            () => setState(() {}),
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: AppSpacing.s24),
+
+                      // --- METRIC OVERVIEW GRID ---
+                      Text(
+                        'Stats',
+                        style: AppText.titleSmall.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: 'Show Season & Crew',
-                        selected: _leagueSubTab == 1,
-                        child: InkWell(
-                          onTap: () => setState(() => _leagueSubTab = 1),
-                          borderRadius: AppSpacing.brFull,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(
-                              color: _leagueSubTab == 1
-                                  ? AppColors.surface2
-                                  : Colors.transparent,
-                              borderRadius: AppSpacing.brFull,
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              'Season & Crew',
-                              style: AppText.caption.copyWith(
-                                color: _leagueSubTab == 1
-                                    ? AppColors.textPrimary
-                                    : AppColors.textMuted,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
+                      const SizedBox(height: AppSpacing.s12),
+
+                      ProfileStatGrid(
+                        profile: profile,
+                        territoryService: _territoryService,
+                      ),
+
+                      const SizedBox(height: AppSpacing.s24),
+
+                      // --- CHALLENGES & BADGES SHELF ---
+                      ChallengesShelf(
+                        profile: profile,
+                        territoriesCount: territories.length,
+                        totalAreaSqMeters: totalAreaM2,
+                      ),
+
+                      const SizedBox(height: AppSpacing.s24),
+
+                      // --- SETTINGS & CONTROLS ---
+                      Text(
+                        'Settings',
+                        style: AppText.titleSmall.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
+                      const SizedBox(height: AppSpacing.s12),
+
+                      ProfileSettingsList(
+                        firebaseService: _firebaseService,
+                        territoryService: _territoryService,
+                        onOpenAuth: _openAuthDialog,
+                      ),
+                    ] else if (_activeTab == ProfileTab.turfWar) ...[
+                      // --- RUNNER TEAM / CREW (CREATE & JOIN TEAM) ---
+                      const RunnerCrewView(),
+                      const SizedBox(height: AppSpacing.s24),
+
+                      // --- FACTION LEADERBOARD & TURF WAR DOMINANCE ---
+                      FactionLeaderboard(
+                        profile: profile,
+                        territories: territories,
+                      ),
+                    ] else if (_activeTab == ProfileTab.league) ...[
+                      // --- LEAGUE & SEASONS SUB-TAB SELECTOR ---
+                      Container(
+                        margin: const EdgeInsets.only(bottom: AppSpacing.s16),
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: AppSpacing.brFull,
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Semantics(
+                                button: true,
+                                label: 'Show Weekly League',
+                                selected: _leagueSubTab == 0,
+                                child: InkWell(
+                                  onTap: () =>
+                                      setState(() => _leagueSubTab = 0),
+                                  borderRadius: AppSpacing.brFull,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _leagueSubTab == 0
+                                          ? AppColors.surface2
+                                          : Colors.transparent,
+                                      borderRadius: AppSpacing.brFull,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      'Weekly League',
+                                      style: AppText.caption.copyWith(
+                                        color: _leagueSubTab == 0
+                                            ? AppColors.textPrimary
+                                            : AppColors.textMuted,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Semantics(
+                                button: true,
+                                label: 'Show Season & Crew',
+                                selected: _leagueSubTab == 1,
+                                child: InkWell(
+                                  onTap: () =>
+                                      setState(() => _leagueSubTab = 1),
+                                  borderRadius: AppSpacing.brFull,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _leagueSubTab == 1
+                                          ? AppColors.surface2
+                                          : Colors.transparent,
+                                      borderRadius: AppSpacing.brFull,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      'Season & Crew',
+                                      style: AppText.caption.copyWith(
+                                        color: _leagueSubTab == 1
+                                            ? AppColors.textPrimary
+                                            : AppColors.textMuted,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (_leagueSubTab == 0)
+                        const WeeklyLeagueView()
+                      else
+                        const SeasonCrewView(),
+                    ] else ...[
+                      // --- SQUAD & DUELS HUB ---
+                      const SocialHubView(isEmbedded: true),
+                    ],
                   ],
                 ),
               ),
-              if (_leagueSubTab == 0)
-                const WeeklyLeagueView()
-              else
-                const SeasonCrewView(),
-            ] else ...[
-              // --- SQUAD & DUELS HUB ---
-              const SocialHubView(isEmbedded: true),
-            ],
+            ),
           ],
         ),
       ),

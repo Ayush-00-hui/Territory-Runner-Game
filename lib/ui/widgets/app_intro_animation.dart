@@ -46,7 +46,7 @@ class _AppIntroGateState extends State<AppIntroGate>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 590),
+      duration: const Duration(milliseconds: 2200),
     );
 
     _controller.addStatusListener((status) {
@@ -149,44 +149,50 @@ class _AppIntroGateState extends State<AppIntroGate>
                   );
                 }
 
-                // 1. Overall scene fade out at end (0.88 -> 1.00)
-                if (t >= 0.88) {
-                  sceneOpacity = (1.0 - (t - 0.88) / 0.12).clamp(0.0, 1.0);
+                // 1. Overall scene fade out at end (0.86 -> 1.00)
+                if (t >= 0.86) {
+                  final fadeT = Curves.easeInOut.transform(
+                    ((t - 0.86) / 0.14).clamp(0.0, 1.0),
+                  );
+                  sceneOpacity = (1.0 - fadeT).clamp(0.0, 1.0);
                 }
 
-                // 2. Timeline staging
-                // Route drawing (0.00 -> 0.42)
+                // 2. Timeline staging (unhurried 2.2s cinematic reveal)
+                // Route drawing (0.00 -> 0.48)
                 final double loopProgress = Curves.easeInOutCubic.transform(
-                  (t / 0.42).clamp(0.0, 1.0),
+                  (t / 0.48).clamp(0.0, 1.0),
                 );
 
-                // Territory fill & pulse (0.38 -> 0.72)
-                final double fillProgress = Curves.easeOut.transform(
-                  ((t - 0.38) / 0.24).clamp(0.0, 1.0),
+                // Territory fill & pulse (0.42 -> 0.72)
+                final double fillProgress = Curves.easeOutCubic.transform(
+                  ((t - 0.42) / 0.24).clamp(0.0, 1.0),
                 );
-                final double pulseProgress = ((t - 0.42) / 0.30).clamp(
+                final double pulseProgress = ((t - 0.45) / 0.28).clamp(
                   0.0,
                   1.0,
                 );
 
-                // Runner visibility: smoothly transitions as brand crest settles (0.46 -> 0.64)
-                final double runnerOpacity = t < 0.46
+                // Runner visibility: smoothly transitions as brand crest settles (0.48 -> 0.64)
+                final double runnerOpacity = t < 0.48
                     ? 1.0
-                    : (1.0 - (t - 0.46) / 0.18).clamp(0.0, 1.0);
+                    : (1.0 -
+                              Curves.easeOut.transform(
+                                ((t - 0.48) / 0.16).clamp(0.0, 1.0),
+                              ))
+                          .clamp(0.0, 1.0);
 
-                // Brand crest reveal (0.44 -> 0.74) with progressive stroke completion
-                final double crestT = ((t - 0.44) / 0.26).clamp(0.0, 1.0);
-                final double crestOpacity = Curves.easeOut.transform(crestT);
-                final double crestScale =
-                    0.82 + (0.18 * Curves.easeOutBack.transform(crestT));
+                // Brand crest reveal (0.48 -> 0.74) with progressive stroke completion
+                final double crestT = ((t - 0.48) / 0.26).clamp(0.0, 1.0);
+                final double crestEase = Curves.easeOutCubic.transform(crestT);
+                final double crestOpacity = crestEase;
+                final double crestScale = 0.88 + (0.12 * crestEase);
 
-                // Title reveal (0.46 -> 0.78) — visible by ~280ms
-                final double textT = ((t - 0.46) / 0.26).clamp(0.0, 1.0);
-                final double letterSpacing =
-                    4.5 - (2.1 * Curves.easeOutCubic.transform(textT));
-                final double textOpacity = Curves.easeOut.transform(textT);
-                final double textOffsetY =
-                    10.0 * (1.0 - Curves.easeOutCubic.transform(textT));
+                // Title reveal (0.52 -> 0.78)
+                final double textT = ((t - 0.52) / 0.26).clamp(0.0, 1.0);
+                final double textEase = Curves.easeOutCubic.transform(textT);
+                final double letterSpacing = 4.2 - (1.8 * textEase);
+                final double textOpacity = textEase;
+                final double textOffsetY = 12.0 * (1.0 - textEase);
 
                 return Opacity(
                   opacity: sceneOpacity,
@@ -209,7 +215,7 @@ class _AppIntroGateState extends State<AppIntroGate>
                         ),
 
                         // Center Brand Column (Revealed seamlessly as loop closes)
-                        if (t >= 0.44)
+                        if (t >= 0.48)
                           Center(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -454,8 +460,8 @@ class _MinimalRunnerIntroPainter extends CustomPainter {
   /// - Center-of-mass vertical stride bounce
   /// - Foreground/background depth shading for natural 3D silhouette
   void _drawRunningPerson(Canvas canvas, Offset center, double opacity) {
-    // Sprint cycle phase (cadence ~ 3.2 strides/second for athletic sprint)
-    final double phase = time * 20.0;
+    // Smooth stride cycle over the 2.2s reveal
+    final double phase = time * 24.0;
 
     // Subtle vertical stride bounce (runners dip on foot-strike, rise at flight)
     final double bobY = -math.sin(phase * 2.0).abs() * 3.5;

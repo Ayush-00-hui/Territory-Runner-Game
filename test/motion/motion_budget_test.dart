@@ -22,35 +22,36 @@ void main() {
       expect(AppMotion.capture.inMilliseconds, lessThanOrEqualTo(600));
     });
 
-    testWidgets('AppIntroGate completes within <= 600ms budget', (
-      tester,
-    ) async {
-      AppIntroGate.resetForTesting();
+    testWidgets(
+      'AppIntroGate plays smooth 2200ms opening reveal and completes cleanly',
+      (tester) async {
+        AppIntroGate.resetForTesting();
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.darkTheme,
-          home: const Scaffold(
-            body: AppIntroGate(
-              key: ValueKey('intro_timing_test'),
-              child: Text('HOME_SCREEN_REVEALED'),
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.darkTheme,
+            home: const Scaffold(
+              body: AppIntroGate(
+                key: ValueKey('intro_timing_test'),
+                child: Text('HOME_SCREEN_REVEALED'),
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Advance 300ms (at ~50% progress, brand name is visible)
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('TERRITORY RUNNER'), findsOneWidget);
+        // Advance 1200ms (at ~55% progress, brand name is visible)
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(find.text('TERRITORY RUNNER'), findsOneWidget);
 
-      // Advance another 300ms (total 600ms, intro complete)
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pumpAndSettle();
+        // Advance remaining 1100ms (total 2300ms, intro complete)
+        await tester.pump(const Duration(milliseconds: 1100));
+        await tester.pumpAndSettle();
 
-      // Intro overlay is dismissed and brand title is gone
-      expect(find.text('TERRITORY RUNNER'), findsNothing);
-      expect(find.text('HOME_SCREEN_REVEALED'), findsOneWidget);
-    });
+        // Intro overlay is dismissed and brand title is gone
+        expect(find.text('TERRITORY RUNNER'), findsNothing);
+        expect(find.text('HOME_SCREEN_REVEALED'), findsOneWidget);
+      },
+    );
 
     testWidgets(
       'AppIntroGate skips immediately when reduced motion is preferred',

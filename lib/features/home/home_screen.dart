@@ -156,48 +156,56 @@ class HomeScreen extends StatelessWidget {
                       const OfflineSyncBanner(),
 
                       // Quick Launch Hero (Real daily goal or quiet goal setup + 56dp CTA)
-                      QuickLaunchHero(
-                        profile: profile,
-                        territories: territories,
-                        onStartRun: onStartRun,
-                        isActive: isActive,
+                      RepaintBoundary(
+                        child: QuickLaunchHero(
+                          profile: profile,
+                          territories: territories,
+                          onStartRun: onStartRun,
+                          isActive: isActive,
+                        ),
                       ),
 
                       const SizedBox(height: AppSpacing.s12),
 
                       // Daily Quests & Streak Pulse (Placed below primary hero CTA)
-                      DailyQuestsHomeCard(
-                        activeStreakDays: activeStreak,
-                        totalAreaSqMeters: totalAreaSqm,
-                        onTapQuest: onStartRun,
+                      RepaintBoundary(
+                        child: DailyQuestsHomeCard(
+                          activeStreakDays: activeStreak,
+                          totalAreaSqMeters: totalAreaSqm,
+                          onTapQuest: onStartRun,
+                        ),
                       ),
 
                       // Needs Defending Row (Appears when claimed land falls <= 50% strength)
                       NeedsDefendingRow(territories: territories),
 
                       // Today's Structured Workout (Zero-shame training plan card)
-                      TodayWorkoutCard(
-                        onStartWorkout: (plan) {
-                          onStartRun?.call();
-                        },
-                        onStartWorkoutDay: (day) {
-                          if (onStartWorkout != null) {
-                            onStartWorkout!(day);
-                          } else {
+                      RepaintBoundary(
+                        child: TodayWorkoutCard(
+                          onStartWorkout: (plan) {
                             onStartRun?.call();
-                          }
-                        },
+                          },
+                          onStartWorkoutDay: (day) {
+                            if (onStartWorkout != null) {
+                              onStartWorkout!(day);
+                            } else {
+                              onStartRun?.call();
+                            }
+                          },
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.s12),
 
                       // Weekly Performance Recap (Sundays or active weeks)
-                      const WeeklyRecapCard(),
+                      const RepaintBoundary(child: WeeklyRecapCard()),
 
                       // Weekly Performance Summary Header & Card
                       const SectionHeader(title: 'Weekly summary'),
-                      WeeklySummaryCard(
-                        profile: profile,
-                        territories: territories,
+                      RepaintBoundary(
+                        child: WeeklySummaryCard(
+                          profile: profile,
+                          territories: territories,
+                        ),
                       ),
 
                       // Recent Activity Header (with baseline-aligned "View all" action)
@@ -215,9 +223,11 @@ class HomeScreen extends StatelessWidget {
                       ),
 
                       // Recent Activity Feed
-                      RecentActivityFeed(
-                        territories: territories,
-                        onStartRun: onStartRun,
+                      RepaintBoundary(
+                        child: RecentActivityFeed(
+                          territories: territories,
+                          onStartRun: onStartRun,
+                        ),
                       ),
 
                       const SizedBox(height: AppSpacing.s16),

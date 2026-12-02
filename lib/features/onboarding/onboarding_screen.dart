@@ -491,7 +491,8 @@ class _RunAndClaimPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _RunAndClaimPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _RunAndClaimPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
 
 class _DefendAndCompeteGraphic extends StatelessWidget {
@@ -602,7 +603,8 @@ class _DefendAndCompetePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _DefendAndCompetePainter oldDelegate) => true;
+  bool shouldRepaint(covariant _DefendAndCompetePainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
 
 class _AthleticPrecisionGraphic extends StatelessWidget {
@@ -696,5 +698,6 @@ class _AthleticPrecisionPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _AthleticPrecisionPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _AthleticPrecisionPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }

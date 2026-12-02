@@ -237,11 +237,11 @@ void main() {
         // Initially overlay is shown
         expect(find.byType(CustomPaint), findsWidgets);
 
-        // Advance through <= 600ms animation scene
-        await tester.pump(const Duration(milliseconds: 300));
+        // Advance through smooth 2200ms animation scene
+        await tester.pump(const Duration(milliseconds: 1200));
         expect(find.text('TERRITORY RUNNER'), findsOneWidget);
 
-        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pump(const Duration(milliseconds: 1100));
         await tester.pumpAndSettle();
 
         // Child is fully revealed

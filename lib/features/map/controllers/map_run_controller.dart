@@ -647,6 +647,12 @@ class MapRunController extends ChangeNotifier with MapRivalSimulationMixin {
           if (eval.status != PaceBandStatus.onPace &&
               (prevEval == null || prevEval.status != eval.status)) {
             _appPrefs.triggerPaceBandAlertHaptic();
+            unawaited(
+              ArcadeAudioService().playPaceBandCue(
+                isTooFast: eval.status == PaceBandStatus.tooFast,
+                isTooSlow: eval.status == PaceBandStatus.tooSlow,
+              ),
+            );
           }
         }
       }
