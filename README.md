@@ -38,9 +38,9 @@
 
 <br>
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.29+-02569B.svg?style=flat-square&logo=Flutter&logoColor=white)](https://flutter.dev/)
-[![Dart](https://img.shields.io/badge/Dart-3.7+-0175C2.svg?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
-[![Go](https://img.shields.io/badge/Go-1.24+-00ADD8.svg?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
+[![Flutter](https://img.shields.io/badge/Flutter-3.47.3-02569B.svg?style=flat-square&logo=Flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.13.3-0175C2.svg?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
+[![Go](https://img.shields.io/badge/Go-1.26+-00ADD8.svg?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16_PostGIS_3.4-4169E1.svg?style=flat-square&logo=postgresql&logoColor=white)](https://postgis.net/)
 [![Docker](https://img.shields.io/badge/Docker-Compose_Ready-2496ED.svg?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
 [![Auth](https://img.shields.io/badge/Auth-Firebase_RS256_JWT-FFA000.svg?style=flat-square&logo=firebase&logoColor=white)](backend/internal/auth/)
@@ -138,7 +138,7 @@ Conversely, first-generation location-based games (Ingress, Pokémon GO, Turf) c
 <a id="gallery"></a><a id="-visual-interface-tour--in-app-showcase"></a>
 ### 📱 Visual Interface Tour & In-App Showcase
 
-The mobile application is crafted in Flutter with an executive, high-contrast athletic design system (OLED Obsidian `#0A0E14` and Calm Moss `#00F59B` accents) adhering to WCAG AAA contrast and athletic gesture budgets:
+The mobile application is crafted in Flutter with an executive, high-contrast athletic design system (Neutral Obsidian `#0D0F11` and Calm Moss `#A3C586` accents) adhering to WCAG AA+ contrast and athletic gesture budgets:
 
 <table>
   <tr>
@@ -174,7 +174,7 @@ The mobile application is crafted in Flutter with an executive, high-contrast at
 | Capability | Standard Trackers (Strava, Nike) | Grid GPS Games (Ingress, Turf) | Territory Runner |
 | :--- | :--- | :--- | :--- |
 | **Spatial Model** | Passive 1D linear breadcrumbs | Rigid discrete cells (S2 / H3 hexes) | **Continuous arbitrary organic 2D polygons** |
-| **Enclosure Mechanism** | None | Fixed geographic portal linking | **Dynamic GPS-scaled loop closure ($20-45\text{m}$) + 120-minute (2h) PostGIS & Clipper2 defense shield** |
+| **Enclosure Mechanism** | None | Fixed geographic portal linking | **Dynamic GPS-scaled loop closure ($25.0-50.0\text{m}$) + 120-minute (2h) PostGIS & Clipper2 defense shield** |
 | **Concurrency Control** | Independent tracks, no conflict | Optimistic locks with retry aborts | **Transaction-scoped PostGIS advisory lock (`pg_advisory_xact_lock`)** |
 | **Offline Capability** | Records track, no gameplay | Fails without active cell signal | **Dual-engine: local Clipper2 optimistic preview + Hive FIFO queue** |
 | **Screen-Lock GPS** | Standard OS background tracking | Often throttled by OS battery management | **Hardened foreground service with sticky notification & CPU wakelock** |
@@ -455,7 +455,7 @@ territory_runner/
 │   ├── icons/                  # Vector-rendered Shield & Stride crest (`logo.png`, `logo_foreground.png`)
 │   ├── models/                 # LightGBM trees, ONNX anti-cheat, Calorie & Pace quantile models
 │   └── loading_quotes.json     # Motivational athletic mindset quotes
-├── backend/                    # High-throughput Go 1.24 Spatial Backend
+├── backend/                    # High-throughput Go 1.26+ Spatial Backend
 │   ├── README.md               # Backend architecture specification & API setup guide
 │   ├── cmd/server/             # HTTP & WebSocket entrypoint (main.go)
 │   ├── internal/               # Server-authoritative domain packages (11 test packages)
