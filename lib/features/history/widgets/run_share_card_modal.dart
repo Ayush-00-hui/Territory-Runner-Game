@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart' hide Path;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/utils/territory_area_label.dart';
 import '../../../models/territory.dart';
 import '../../../services/export_service.dart';
 import '../../../services/gallery_saver_service.dart';
@@ -31,6 +32,7 @@ class RunShareCardModal extends StatefulWidget {
   final String callsign;
   final String faction;
   final DateTime capturedAt;
+  final String? areaName;
 
   const RunShareCardModal({
     super.key,
@@ -41,6 +43,7 @@ class RunShareCardModal extends StatefulWidget {
     required this.callsign,
     required this.faction,
     required this.capturedAt,
+    this.areaName,
   });
 
   static Future<void> show({
@@ -52,6 +55,7 @@ class RunShareCardModal extends StatefulWidget {
     required String callsign,
     required String faction,
     DateTime? capturedAt,
+    String? areaName,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -68,6 +72,7 @@ class RunShareCardModal extends StatefulWidget {
         callsign: callsign,
         faction: faction,
         capturedAt: capturedAt ?? DateTime.now(),
+        areaName: areaName,
       ),
     );
   }
@@ -82,6 +87,24 @@ class _RunShareCardModalState extends State<RunShareCardModal> {
   bool _isExporting = false;
   String? _exportSuccessMessage;
   String? _exportErrorMessage;
+  String? _resolvedAreaName;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolvedAreaName = TerritoryAreaLabel.resolve(
+      explicitName: widget.areaName,
+      points: widget.points,
+    );
+    _resolvePlaceName();
+  }
+
+  Future<void> _resolvePlaceName() async {
+    if (widget.areaName != null && widget.areaName!.trim().isNotEmpty) return;
+    final place = await TerritoryAreaLabel.resolveAsync(points: widget.points);
+    if (!mounted || place == _resolvedAreaName) return;
+    setState(() => _resolvedAreaName = place);
+  }
 
   /// Renders a true 1080x1080 PNG image of the share card
   Future<Uint8List> _renderTrue1080pCard() {
@@ -93,6 +116,7 @@ class _RunShareCardModalState extends State<RunShareCardModal> {
       callsign: widget.callsign,
       capturedAt: widget.capturedAt,
       theme: _selectedTheme,
+      areaName: _resolvedAreaName,
     ).render();
   }
 
@@ -256,6 +280,7 @@ class _RunShareCardModalState extends State<RunShareCardModal> {
                     callsign: widget.callsign,
                     capturedAt: widget.capturedAt,
                     theme: _selectedTheme,
+                    areaName: _resolvedAreaName,
                   ),
                 ),
               ),

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/territory_area_label.dart';
 import '../../../ui/ui.dart';
 import 'run_share_card_painters.dart';
 
@@ -18,6 +19,7 @@ class RunShareCardRenderer {
   final String callsign;
   final DateTime capturedAt;
   final ShareCardTheme theme;
+  final String? areaName;
 
   const RunShareCardRenderer({
     required this.distanceKm,
@@ -27,6 +29,7 @@ class RunShareCardRenderer {
     required this.callsign,
     required this.capturedAt,
     this.theme = ShareCardTheme.athleticDark,
+    this.areaName,
   });
 
   List<LatLng> get _resolvedPoints {
@@ -44,11 +47,17 @@ class RunShareCardRenderer {
     return "$paceMin'${paceSec.toString().padLeft(2, '0')}\"";
   }
 
-  String _formatArea() {
-    if (areaSqMeters >= 10000) {
-      return '${(areaSqMeters / 1000000.0).toStringAsFixed(2)} KM²';
+  String _formatArea() => TerritoryAreaLabel.formatAreaSqMeters(areaSqMeters);
+
+  String _formatDuration() {
+    final mins = durationSeconds ~/ 60;
+    final secs = durationSeconds % 60;
+    if (mins >= 60) {
+      final hrs = mins ~/ 60;
+      final rem = mins % 60;
+      return '${hrs}H ${rem}M';
     }
-    return '${areaSqMeters.toStringAsFixed(0)} M²';
+    return '${mins}M ${secs.toString().padLeft(2, '0')}S';
   }
 
   String _formatDate() {
@@ -93,29 +102,38 @@ class RunShareCardRenderer {
     );
 
     Color cardBg;
+    Color cardBgSecondary;
     Color accentColor;
     bool hasGridOverlay;
 
     switch (theme) {
       case ShareCardTheme.athleticDark:
         cardBg = AppColors.bgDeep;
+        cardBgSecondary = AppColors.surface;
         accentColor = AppColors.accent;
-        hasGridOverlay = false;
+        hasGridOverlay = true;
         break;
       case ShareCardTheme.highContrast:
         cardBg = AppColors.bgElevated;
+        cardBgSecondary = AppColors.surface2;
         accentColor = AppColors.rival;
         hasGridOverlay = true;
         break;
       case ShareCardTheme.stealth:
         cardBg = AppColors.surface;
+        cardBgSecondary = AppColors.bgDeep;
         accentColor = AppColors.textPrimary;
         hasGridOverlay = false;
         break;
     }
 
-    // 1. Background fill
-    final bgPaint = Paint()..color = cardBg;
+    // 1. Gradient background fill
+    final bgPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [cardBgSecondary, cardBg],
+      ).createShader(const Rect.fromLTWH(0, 0, targetSize, targetSize));
     canvas.drawRect(const Rect.fromLTWH(0, 0, targetSize, targetSize), bgPaint);
 
     // 2. Subtle cartographic grid if theme demands it
@@ -172,28 +190,55 @@ class RunShareCardRenderer {
       ),
     );
 
-    // 5. Territory Map / Route Canvas (Center area: 900 x 520)
+    // 5. Territory Map / Route Canvas (Center area: 920 x 470)
     canvas.save();
-    canvas.translate(80, 150);
+    canvas.translate(80, 140);
     final mapPainter = ShareCardMapPainter(
       points: _resolvedPoints,
       accentColor: accentColor,
+      progress: 1.0,
     );
-    mapPainter.paint(canvas, const Size(920, 500));
+    mapPainter.paint(canvas, const Size(920, 470));
     canvas.restore();
 
-    // 6. Callsign & Date Section
+    // 6. Area Name Badge + Callsign & Date Section
+    final resolvedAreaName = TerritoryAreaLabel.resolve(
+      explicitName: areaName,
+      points: _resolvedPoints,
+    );
+    final areaPillRect = const Rect.fromLTWH(64, 628, 520, 40);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(areaPillRect, const Radius.circular(14)),
+      Paint()..color = accentColor.withValues(alpha: 0.14),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(areaPillRect, const Radius.circular(14)),
+      Paint()
+        ..color = accentColor.withValues(alpha: 0.35)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.8,
+    );
+    _drawText(
+      canvas,
+      'ZONE: $resolvedAreaName',
+      const Offset(84, 638),
+      AppText.statSmall.copyWith(
+        color: AppColors.textPrimary,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+
     _drawText(
       canvas,
       callsign.toUpperCase(),
-      const Offset(64, 680),
+      const Offset(64, 682),
       AppText.displayLarge.copyWith(letterSpacing: 1.5),
     );
 
     _drawText(
       canvas,
-      _formatDate(),
-      const Offset(64, 735),
+      '${_formatDuration()} • ${_formatDate()}',
+      const Offset(64, 738),
       AppText.statMedium.copyWith(color: AppColors.textMuted),
     );
 

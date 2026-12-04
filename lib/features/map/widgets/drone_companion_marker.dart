@@ -7,7 +7,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../services/drone_companion_service.dart';
 import '../../../ui/ui.dart';
 
-/// Interactive map layer rendering the animated orbiting AI Tactical Drone ('Aero').
+/// Interactive map layer rendering a hovering tactical scout arrow following the runner.
 class DroneCompanionMarker extends StatefulWidget {
   final LatLng? runnerPosition;
 
@@ -27,8 +27,8 @@ class _DroneCompanionMarkerState extends State<DroneCompanionMarker>
     super.initState();
     _hoverController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    )..repeat(reverse: true);
+      duration: const Duration(milliseconds: 2400),
+    )..repeat();
   }
 
   @override
@@ -41,34 +41,46 @@ class _DroneCompanionMarkerState extends State<DroneCompanionMarker>
   Widget build(BuildContext context) {
     if (widget.runnerPosition == null) return const SizedBox.shrink();
 
+    final palette = context.palette;
     final dronePos = _droneService.computeDronePosition(widget.runnerPosition!);
 
     return MarkerLayer(
       markers: [
         Marker(
           point: dronePos,
-          width: 38.0,
-          height: 38.0,
+          width: 44.0,
+          height: 44.0,
           child: AnimatedBuilder(
             animation: _hoverController,
             builder: (context, child) {
-              final bobbingOffset =
-                  math.sin(_hoverController.value * math.pi) * 3.0;
+              final t = _hoverController.value * 2 * math.pi;
+              // Figure-8 hovering motion following the runner
+              final hoverX = math.sin(t) * 3.5;
+              final hoverY = math.sin(2 * t) * 2.5;
+              final tilt = math.cos(t) * 0.16;
 
               return Transform.translate(
-                offset: Offset(0, bobbingOffset),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.surface,
-                    border: Border.all(color: AppColors.accent, width: 1.2),
-                    boxShadow: AppElevation.floating,
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.flight_takeoff_rounded,
-                      color: AppColors.accent,
-                      size: 18.0,
+                offset: Offset(hoverX, hoverY),
+                child: Transform.rotate(
+                  angle: tilt,
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: palette.surface.withValues(alpha: 0.94),
+                      border: Border.all(
+                        color: palette.accent.withValues(alpha: 0.8),
+                        width: 1.4,
+                      ),
+                      boxShadow: AppElevation.floating,
+                    ),
+                    child: Center(
+                      child: Icon(
+                        Icons.near_me_rounded,
+                        color: palette.accent,
+                        size: 17.0,
+                      ),
                     ),
                   ),
                 ),

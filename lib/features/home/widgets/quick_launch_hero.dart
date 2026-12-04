@@ -8,6 +8,7 @@ import '../../../models/runner_profile.dart';
 import '../../../models/territory.dart';
 import '../../../services/app_preferences.dart';
 import '../../../services/run_log_service.dart';
+import '../../../services/weather_brief_service.dart';
 import '../../../ui/ui.dart';
 import '../../coach/pace_prediction_service.dart';
 
@@ -127,12 +128,40 @@ class QuickLaunchHero extends StatelessWidget {
     );
   }
 
+  bool _hasCapturedToday(List<RunLogEntry> runs) {
+    final now = DateTime.now();
+    for (final r in runs) {
+      if (!r.simulated &&
+          r.claimedAreaSqM > 0 &&
+          r.startedAt.year == now.year &&
+          r.startedAt.month == now.month &&
+          r.startedAt.day == now.day) {
+        return true;
+      }
+    }
+    for (final t in territories) {
+      if (t.areaSqMeters > 0 &&
+          t.capturedAt.year == now.year &&
+          t.capturedAt.month == now.month &&
+          t.capturedAt.day == now.day) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (territories.isNotEmpty && territories.first.polygon.isNotEmpty) {
+      final p = territories.first.polygon.first;
+      WeatherBriefService().loadOrFetch(lat: p.latitude, lng: p.longitude);
+    }
+
     return ListenableBuilder(
       listenable: Listenable.merge([
         AppPreferences().dailyGoalKmNotifier,
         RunLogService().runsNotifier,
+        WeatherBriefService().briefNotifier,
       ]),
       builder: (context, _) {
         final goalTargetKm = AppPreferences().dailyGoalKmNotifier.value;
@@ -153,6 +182,9 @@ class QuickLaunchHero extends StatelessWidget {
           profile ?? RunnerProfile(id: 'local', username: 'Runner'),
           recentRuns: pastRuns,
         );
+
+        final weatherBrief = WeatherBriefService().briefNotifier.value;
+        final bool firstCaptureAvailable = !_hasCapturedToday(runs);
 
         return AppCard(
           padding: const EdgeInsets.all(AppSpacing.s20),
@@ -346,6 +378,87 @@ class QuickLaunchHero extends StatelessWidget {
               ),
 
               const SizedBox(height: AppSpacing.s14),
+
+              if (firstCaptureAvailable || weatherBrief != null) ...[
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  runSpacing: AppSpacing.s6,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    if (firstCaptureAvailable)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s8,
+                          vertical: AppSpacing.s4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.gold.withValues(alpha: 0.14),
+                          borderRadius: AppRadius.brFull,
+                          border: Border.all(
+                            color: AppColors.gold.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.bolt_rounded,
+                              size: 13,
+                              color: AppColors.gold,
+                            ),
+                            const SizedBox(width: 3),
+                            Flexible(
+                              child: Text(
+                                '+25 XP First loop today',
+                                style: AppText.micro.copyWith(
+                                  color: AppColors.gold,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (weatherBrief != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s8,
+                          vertical: AppSpacing.s4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface2,
+                          borderRadius: AppRadius.brFull,
+                          border: Border.all(color: AppColors.borderSubtle),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.wb_sunny_outlined,
+                              size: 13,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                weatherBrief.displayLine,
+                                style: AppText.micro.copyWith(
+                                  color: AppColors.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s10),
+              ],
 
               // Primary CTA Button
               PrimaryButton(

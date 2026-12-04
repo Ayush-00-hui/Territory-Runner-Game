@@ -75,14 +75,20 @@ class MapLayers {
     String? highlightedTerritoryId,
     String? currentUserId,
     AppPalette palette = AppPalette.dark,
+    double weakPulseFactor = 1.0,
   }) {
     final List<Polygon> polygons = [];
 
     for (final territory in territories) {
       final double currentStrength = territory.computeCurrentStrength();
+      final bool isWeak = territory.isWeak();
+      final double pulseScale = isWeak ? (0.60 + 0.40 * weakPulseFactor) : 1.0;
       // Strength shown as outline opacity (from 0.35 at 0% strength to 1.0 at 100%)
-      final double outlineAlpha = (0.35 + 0.65 * (currentStrength / 100.0))
-          .clamp(0.30, 1.0);
+      final double outlineAlpha =
+          ((0.35 + 0.65 * (currentStrength / 100.0)) * pulseScale).clamp(
+            0.25,
+            1.0,
+          );
       final bool isHighlighted = territory.id == highlightedTerritoryId;
       final bool isRival =
           territory.color == AppColors.rival ||
@@ -106,18 +112,24 @@ class MapLayers {
           alpha: outlineAlpha,
         );
         fillColor = palette.territoryRivalFill.withValues(
-          alpha: (0.16 * (currentStrength / 100.0)).clamp(0.10, 0.24),
+          alpha: (0.16 * (currentStrength / 100.0) * pulseScale).clamp(
+            0.08,
+            0.24,
+          ),
         );
-        strokeWidth = 2.0;
+        strokeWidth = isWeak ? 2.4 : 2.0;
         pattern = StrokePattern.dashed(segments: const [7.0, 4.0]);
       } else {
         borderColor = palette.territoryMineBorder.withValues(
           alpha: outlineAlpha,
         );
         fillColor = palette.territoryMineFill.withValues(
-          alpha: (0.18 * (currentStrength / 100.0)).clamp(0.12, 0.28),
+          alpha: (0.18 * (currentStrength / 100.0) * pulseScale).clamp(
+            0.09,
+            0.28,
+          ),
         );
-        strokeWidth = 2.0;
+        strokeWidth = isWeak ? 2.4 : 2.0;
         pattern = const StrokePattern.solid();
       }
 
@@ -338,12 +350,38 @@ class MapLayers {
     required List<LatLng> runCoordinates,
     required List<LatLng> currentEnclosurePath,
     List<LatLng>? suggestedRouteCoordinates,
+    List<LatLng>? targetLoopCoordinates,
     Map<String, List<LatLng>>? rivalBreadcrumbs,
     Map<String, RunnerPresenceEvent>? activeRivalRunners,
     LatLng? closureSnapPoint,
     LatLng? currentLocation,
     AppPalette palette = AppPalette.dark,
   }) {
+    final pacePolylines = <Polyline>[];
+    if (isRunActive && runCoordinates.length >= 6) {
+      const dist = Distance();
+      final segMeters = <double>[];
+      for (int i = 0; i < runCoordinates.length - 1; i++) {
+        segMeters.add(dist(runCoordinates[i], runCoordinates[i + 1]));
+      }
+      final sorted = List<double>.from(segMeters)..sort();
+      final median = sorted[sorted.length ~/ 2].clamp(0.5, double.infinity);
+
+      for (int i = 0; i < runCoordinates.length - 1; i++) {
+        final ratio = segMeters[i] / median;
+        final Color segColor = ratio >= 1.35
+            ? palette.gold
+            : (ratio <= 0.65 ? palette.info : palette.accent);
+        pacePolylines.add(
+          Polyline(
+            points: [runCoordinates[i], runCoordinates[i + 1]],
+            color: segColor,
+            strokeWidth: 2.8,
+          ),
+        );
+      }
+    }
+
     return PolylineLayer(
       polylines: [
         // Live Rival Moving Breadcrumb Trails
@@ -359,12 +397,22 @@ class MapLayers {
                 ),
                 strokeWidth: 2.0,
               ),
-        // Local Runner Trail: Solid 2.5px Pacer Blue (accent), NO glow
-        if (isRunActive && runCoordinates.length >= 2)
+        // Local Runner Trail: Pace-banded when >=6 points, solid accent otherwise
+        if (pacePolylines.isNotEmpty)
+          ...pacePolylines
+        else if (isRunActive && runCoordinates.length >= 2)
           Polyline(
             points: runCoordinates,
             color: palette.accent,
             strokeWidth: 2.5,
+          ),
+        // Target Loop Contest Guide (dashed gold closed loop)
+        if (targetLoopCoordinates != null && targetLoopCoordinates.length >= 3)
+          Polyline(
+            points: [...targetLoopCoordinates, targetLoopCoordinates.first],
+            color: palette.gold.withValues(alpha: 0.85),
+            strokeWidth: 2.4,
+            pattern: StrokePattern.dashed(segments: const [8.0, 5.0]),
           ),
         // Enclosure Proximity Path
         if (currentEnclosurePath.length >= 2)
@@ -454,13 +502,13 @@ class MapLayers {
       );
     }
 
-    // User Position Marker: Kinetic Comet Puck
+    // User Position Marker: Kinetic Comet Puck (54x54 for trailing/leading arrows)
     if (currentLocation != null) {
       markers.add(
         Marker(
           point: currentLocation,
-          width: 38,
-          height: 38,
+          width: 54,
+          height: 54,
           child: KineticCometPuck(
             currentSpeedKmh: currentSpeedKmh,
             headingDegrees: headingDegrees,
@@ -610,6 +658,139 @@ class MapLayers {
 
     return PolygonLayer(polygons: polygons);
   }
+
+  /// Renders a live translucent capture-preview fill inside the runner's active loop.
+  static PolygonLayer buildEnclosurePreviewLayer(
+    List<LatLng> path, {
+    double pulseFactor = 1.0,
+    AppPalette palette = AppPalette.dark,
+  }) {
+    if (path.length < 3) {
+      return const PolygonLayer(polygons: []);
+    }
+    final fillAlpha = (0.05 + 0.08 * pulseFactor).clamp(0.04, 0.16);
+    final borderAlpha = (0.28 + 0.30 * pulseFactor).clamp(0.20, 0.65);
+
+    return PolygonLayer(
+      polygons: [
+        Polygon(
+          points: path,
+          color: palette.accent.withValues(alpha: fillAlpha),
+          borderColor: palette.accent.withValues(alpha: borderAlpha),
+          borderStrokeWidth: 1.4,
+          pattern: StrokePattern.dashed(segments: const [5.0, 5.0]),
+        ),
+      ],
+    );
+  }
+
+  /// Places sleek directional chevron arrows along the active run path pointing toward the runner.
+  static MarkerLayer buildTrailArrowMarkers(
+    List<LatLng> path, {
+    AppPalette palette = AppPalette.dark,
+  }) {
+    if (path.length < 4) {
+      return const MarkerLayer(markers: []);
+    }
+
+    final markers = <Marker>[];
+    final step = math.max(2, (path.length / 8).ceil());
+    for (int i = step; i < path.length - 1; i += step) {
+      final prev = path[i - 1];
+      final curr = path[i];
+      final dLat = curr.latitude - prev.latitude;
+      final dLng =
+          (curr.longitude - prev.longitude) *
+          math.cos(curr.latitude * math.pi / 180.0);
+      if (dLat == 0 && dLng == 0) continue;
+      final angleRad = math.atan2(dLng, dLat);
+
+      markers.add(
+        Marker(
+          point: curr,
+          width: 18,
+          height: 18,
+          child: Transform.rotate(
+            angle: angleRad,
+            child: Icon(
+              Icons.keyboard_arrow_up_rounded,
+              size: 16,
+              color: palette.accent.withValues(alpha: 0.9),
+            ),
+          ),
+        ),
+      );
+    }
+    return MarkerLayer(markers: markers);
+  }
+
+  /// Renders an expanding radial shockwave at [center] when a territory is captured.
+  static MarkerLayer buildClaimShockwaveLayer(
+    LatLng center,
+    double progress, {
+    AppPalette palette = AppPalette.dark,
+  }) {
+    final fade = (1.0 - progress).clamp(0.0, 1.0);
+    return MarkerLayer(
+      markers: [
+        Marker(
+          point: center,
+          width: 120,
+          height: 120,
+          child: IgnorePointer(
+            child: CustomPaint(
+              size: const Size(120, 120),
+              painter: _ClaimShockwavePainter(
+                progress: progress,
+                fade: fade,
+                primary: palette.accent,
+                secondary: palette.gold,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ClaimShockwavePainter extends CustomPainter {
+  final double progress;
+  final double fade;
+  final Color primary;
+  final Color secondary;
+
+  const _ClaimShockwavePainter({
+    required this.progress,
+    required this.fade,
+    required this.primary,
+    required this.secondary,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final maxR = size.width / 2 - 4;
+
+    final outerPaint = Paint()
+      ..color = primary.withValues(alpha: 0.75 * fade)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6;
+    canvas.drawCircle(center, 8 + maxR * progress, outerPaint);
+
+    final innerProgress = ((progress - 0.18) / 0.82).clamp(0.0, 1.0);
+    if (innerProgress > 0) {
+      final innerPaint = Paint()
+        ..color = secondary.withValues(alpha: 0.80 * (1.0 - innerProgress))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0;
+      canvas.drawCircle(center, 6 + maxR * 0.78 * innerProgress, innerPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ClaimShockwavePainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.fade != fade;
 }
 
 class PolygonShell {

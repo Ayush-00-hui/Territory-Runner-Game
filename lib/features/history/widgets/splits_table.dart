@@ -90,15 +90,35 @@ class SplitsTable extends StatelessWidget {
           ),
 
           // Splits Rows
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: splits.length,
-            separatorBuilder: (_, _) =>
-                const Divider(height: 1, color: AppColors.borderSubtle),
-            itemBuilder: (context, index) {
-              final split = splits[index];
-              return _buildSplitRow(split);
+          Builder(
+            builder: (context) {
+              double fastestSec = double.infinity;
+              double slowestSec = 0;
+              for (final s in splits) {
+                if (s.paceSeconds > 0) {
+                  if (s.paceSeconds < fastestSec) {
+                    fastestSec = s.paceSeconds.toDouble();
+                  }
+                  if (s.paceSeconds > slowestSec) {
+                    slowestSec = s.paceSeconds.toDouble();
+                  }
+                }
+              }
+              return ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: splits.length,
+                separatorBuilder: (_, _) =>
+                    const Divider(height: 1, color: AppColors.borderSubtle),
+                itemBuilder: (context, index) {
+                  final split = splits[index];
+                  return _buildSplitRow(
+                    split,
+                    fastestSec: fastestSec,
+                    slowestSec: slowestSec,
+                  );
+                },
+              );
             },
           ),
         ],
@@ -106,10 +126,22 @@ class SplitsTable extends StatelessWidget {
     );
   }
 
-  Widget _buildSplitRow(RunSplit split) {
+  Widget _buildSplitRow(
+    RunSplit split, {
+    required double fastestSec,
+    required double slowestSec,
+  }) {
     final distLabel = split.isPartial
         ? '${split.index} (${split.displayDistance.toStringAsFixed(2)})'
         : '${split.index}';
+    // Faster pace = wider athletic bar (0.35 .. 1.0)
+    double barRatio = 0.7;
+    if (slowestSec > fastestSec && split.paceSeconds > 0) {
+      final norm = (slowestSec - split.paceSeconds) / (slowestSec - fastestSec);
+      barRatio = (0.35 + 0.65 * norm).clamp(0.35, 1.0);
+    } else if (split.isBest) {
+      barRatio = 1.0;
+    }
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -139,51 +171,75 @@ class SplitsTable extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.s4),
 
-          // Pace + Best Pill
+          // Pace + Best Pill + Proportional Split Bar
           Expanded(
             flex: 4,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    split.formattedPace,
-                    style: AppText.bodyMedium.copyWith(
-                      color: split.isBest
-                          ? AppColors.accent
-                          : AppColors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        split.formattedPace,
+                        style: AppText.bodyMedium.copyWith(
+                          color: split.isBest
+                              ? AppColors.accent
+                              : AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      if (split.isBest) ...[
+                        const SizedBox(width: AppSpacing.s4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 1,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.accentContainer,
+                            borderRadius: AppSpacing.br8,
+                            border: Border.all(
+                              color: AppColors.accent.withValues(alpha: 0.5),
+                            ),
+                          ),
+                          child: Text(
+                            'BEST',
+                            style: AppText.labelSmall.copyWith(
+                              color: AppColors.accent,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                ClipRRect(
+                  borderRadius: AppRadius.brFull,
+                  child: Container(
+                    height: 4,
+                    width: double.infinity,
+                    color: AppColors.surface2,
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: barRatio,
+                      child: Container(
+                        color: split.isBest
+                            ? AppColors.accent
+                            : AppColors.textSecondary.withValues(alpha: 0.65),
+                      ),
                     ),
                   ),
-                  if (split.isBest) ...[
-                    const SizedBox(width: AppSpacing.s4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.accentContainer,
-                        borderRadius: AppSpacing.br8,
-                        border: Border.all(
-                          color: AppColors.accent.withValues(alpha: 0.5),
-                        ),
-                      ),
-                      child: Text(
-                        'BEST',
-                        style: AppText.labelSmall.copyWith(
-                          color: AppColors.accent,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           const SizedBox(width: AppSpacing.s4),

@@ -10,6 +10,7 @@ import 'package:territory_runner/features/profile/widgets/profile_hero.dart';
 import 'package:territory_runner/features/profile/widgets/runner_crew_view.dart';
 import 'package:territory_runner/features/profile/widgets/season_crew_view.dart';
 import 'package:territory_runner/features/profile/widgets/settings_list.dart';
+import 'package:territory_runner/features/profile/widgets/shoe_mileage_card.dart';
 import 'package:territory_runner/features/profile/widgets/stat_grid.dart';
 import 'package:territory_runner/features/profile/widgets/weekly_league_view.dart';
 import 'package:territory_runner/features/social/widgets/social_hub_sheet.dart';
@@ -281,6 +282,10 @@ class _ProfilePageState extends State<ProfilePage>
                         profile: profile,
                         territoryService: _territoryService,
                       ),
+
+                      const SizedBox(height: AppSpacing.s16),
+
+                      const ShoeMileageCard(),
 
                       const SizedBox(height: AppSpacing.s24),
 

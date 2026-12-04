@@ -13,6 +13,7 @@ import '../../../services/avatar_service.dart';
 import '../../../services/daily_quest_service.dart';
 import '../../../services/elevation_splits_service.dart';
 import '../../../services/gallery_saver_service.dart';
+import '../../../services/run_log_service.dart';
 import '../../../services/saved_loop_service.dart';
 import '../../../ui/ui.dart';
 import '../../coach/llm_coach_service.dart';
@@ -26,6 +27,7 @@ import 'summary_coach_card.dart';
 import 'summary_route_replay.dart';
 import 'summary_stats_grid.dart';
 import 'summary_victory_header.dart';
+import 'summary_wellness_cards.dart';
 
 /// Modal bottom sheet presented upon completing a run session (Phase D4).
 class SummarySheet extends StatefulWidget {
@@ -50,6 +52,7 @@ class SummarySheet extends StatefulWidget {
   final List<DailyQuestProgress> completedQuests;
   final List<WardrobeItem> unlockedGear;
   final String? completedWorkoutTitle;
+  final String? recordBadge;
 
   const SummarySheet({
     super.key,
@@ -74,6 +77,7 @@ class SummarySheet extends StatefulWidget {
     this.completedQuests = const [],
     this.unlockedGear = const [],
     this.completedWorkoutTitle,
+    this.recordBadge,
   });
 
   static Future<void> show({
@@ -241,6 +245,23 @@ class _SummarySheetState extends State<SummarySheet>
     super.dispose();
   }
 
+  String? _resolveRecordBadge(double effectiveArea) {
+    if (widget.recordBadge != null && widget.recordBadge!.trim().isNotEmpty) {
+      return widget.recordBadge!.trim();
+    }
+    if (widget.isSimulated || !RunLogService().isBoxOpen) return null;
+    final records = RunLogService().computePersonalRecords();
+    if (!records.hasAnyRecord) return null;
+    if (effectiveArea > 0 && effectiveArea >= records.biggestCaptureSqm) {
+      return 'New Personal Best · Biggest Territory';
+    }
+    if (widget.distanceKm > 0 &&
+        (widget.distanceKm * 1000.0) >= records.longestRunDistanceM) {
+      return 'New Personal Best · Longest Run';
+    }
+    return null;
+  }
+
   String _formatArea() {
     final double effectiveArea =
         widget.areaSqMeters ?? (widget.territoriesClaimed * 15000.0);
@@ -312,6 +333,8 @@ class _SummarySheetState extends State<SummarySheet>
       unit: AppPreferences().unit,
     );
 
+    final String? pbBadge = _resolveRecordBadge(effectiveArea);
+
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
       child: SingleChildScrollView(
@@ -332,6 +355,43 @@ class _SummarySheetState extends State<SummarySheet>
               profile: widget.profile,
               onClose: () => Navigator.pop(context),
             ),
+
+            if (pbBadge != null) ...[
+              const SizedBox(height: AppSpacing.s10),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s12,
+                  vertical: AppSpacing.s8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.14),
+                  borderRadius: AppRadius.br12,
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.45),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.emoji_events_rounded,
+                      size: 16,
+                      color: AppColors.gold,
+                    ),
+                    const SizedBox(width: AppSpacing.s8),
+                    Flexible(
+                      child: Text(
+                        pbBadge,
+                        style: AppText.labelMedium.copyWith(
+                          color: AppColors.gold,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
 
             if (widget.isSimulated) ...[
               const SizedBox(height: AppSpacing.s12),
@@ -675,6 +735,17 @@ class _SummarySheetState extends State<SummarySheet>
                 areaSqm: effectiveArea,
               ),
             ],
+
+            const SizedBox(height: AppSpacing.s14),
+
+            SummaryHydrationRecoveryCard(
+              distanceKm: widget.distanceKm,
+              durationSeconds: widget.durationSeconds,
+            ),
+
+            const SizedBox(height: AppSpacing.s10),
+
+            const SummaryEffortMoodCard(),
 
             const SizedBox(height: AppSpacing.s14),
 

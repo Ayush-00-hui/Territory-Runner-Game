@@ -5,6 +5,7 @@ import '../gameplay/territory_service.dart';
 import '../../models/runner_profile.dart';
 import '../../models/territory.dart';
 import '../../models/training_plan.dart';
+import '../../services/glance_widget_service.dart';
 import '../../services/run_log_service.dart';
 import '../../services/sync_queue.dart';
 import '../../ui/ui.dart';
@@ -13,10 +14,12 @@ import '../social/widgets/social_hub_cache.dart';
 import '../social/widgets/social_hub_sheet.dart';
 import 'widgets/daily_quests_home_card.dart';
 import 'widgets/home_header.dart';
+import 'widgets/last_territory_run_card.dart';
 import 'widgets/needs_defending_row.dart';
 import 'widgets/offline_sync_banner.dart';
 import 'widgets/quick_launch_hero.dart';
 import 'widgets/recent_activity_feed.dart';
+import 'widgets/territory_rank_card.dart';
 import 'widgets/today_workout_card.dart';
 import 'widgets/weekly_recap_card.dart';
 import 'widgets/weekly_summary_card.dart';
@@ -120,6 +123,10 @@ class HomeScreen extends StatelessWidget {
                 0.0,
                 (sum, t) => sum + t.areaSqMeters,
               );
+              GlanceWidgetService().syncSummary(
+                areaSqMeters: totalAreaSqm,
+                streakDays: profile.currentStreak,
+              );
               final int activeStreak = RunLogService().isBoxOpen
                   ? RunLogService().computeActiveStreakDays()
                   : profile.currentStreak;
@@ -207,6 +214,23 @@ class HomeScreen extends StatelessWidget {
                           territories: territories,
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.s12),
+                      RepaintBoundary(
+                        child: TerritoryRankCard(totalAreaSqm: totalAreaSqm),
+                      ),
+
+                      // Last Territory Run Card (Animated Loop + Area Name + Visibility)
+                      if (territories.isNotEmpty ||
+                          RunLogService().runsNotifier.value.isNotEmpty) ...[
+                        const SectionHeader(title: 'Last territory run'),
+                        RepaintBoundary(
+                          child: LastTerritoryRunCard(
+                            profile: profile,
+                            territories: territories,
+                            onStartRun: onStartRun,
+                          ),
+                        ),
+                      ],
 
                       // Recent Activity Header (with baseline-aligned "View all" action)
                       SectionHeader(

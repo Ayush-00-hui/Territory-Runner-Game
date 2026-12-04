@@ -1,14 +1,17 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/territory_area_label.dart';
 import '../../../models/feed_item.dart';
+import '../../../models/friend.dart';
 import '../../../services/api_client.dart';
 import '../../../services/app_preferences.dart';
 import '../../../ui/ui.dart';
+import '../../history/widgets/run_share_card_painters.dart';
 import 'report_dialog.dart';
 import 'social_add_friend_dialog.dart';
+import 'social_duel_creator_sheet.dart';
 
 /// Tab displaying the activity feed of completed runs shared by mutual friends.
 class SocialFeedTab extends StatefulWidget {
@@ -477,7 +480,43 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
 
             const SizedBox(height: AppSpacing.s12),
 
-            // Performance metrics row
+            // Area Name Pill & Performance metrics row
+            if (item.routeThumbnail.isNotEmpty) ...[
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withValues(alpha: 0.12),
+                  borderRadius: AppRadius.br8,
+                  border: Border.all(
+                    color: AppColors.accent.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.location_on_outlined,
+                      size: 13,
+                      color: AppColors.accent,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        TerritoryAreaLabel.resolve(points: item.routeThumbnail),
+                        style: AppText.caption.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s10),
+            ],
+
             Row(
               children: [
                 _buildStatPill(
@@ -498,23 +537,44 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
               ],
             ),
 
-            // Route thumbnail preview (privacy-masked coordinates only)
+            // Upgraded Territory Map Preview (privacy-masked coordinates only)
             if (item.routeThumbnail.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.s12),
               Container(
-                height: 80,
+                height: 116,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: AppRadius.br8,
-                  border: Border.all(color: AppColors.border),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.surface, AppColors.bgDeep],
+                  ),
+                  borderRadius: AppRadius.br12,
+                  border: Border.all(
+                    color: AppColors.accent.withValues(alpha: 0.28),
+                  ),
                 ),
                 child: ClipRRect(
-                  borderRadius: AppRadius.br8,
-                  child: CustomPaint(
-                    painter: _FeedRouteThumbnailPainter(
-                      points: item.routeThumbnail,
-                    ),
+                  borderRadius: AppRadius.br12,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: CartographicGridPainter(
+                            gridColor: AppColors.accent.withValues(alpha: 0.05),
+                          ),
+                        ),
+                      ),
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: ShareCardMapPainter(
+                            points: item.routeThumbnail,
+                            accentColor: AppColors.accent,
+                            closeLoop: item.areaClaimed > 0,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -522,7 +582,7 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
 
             const SizedBox(height: AppSpacing.s12),
 
-            // Kudos / Reactions bar
+            // Kudos / Reactions + Compete bar
             Row(
               children: [
                 _buildReactionChip(item, 'kudos', '👍'),
@@ -542,6 +602,46 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
                       style: AppText.caption.copyWith(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ] else
+                  const Spacer(),
+                if (item.userId.isNotEmpty &&
+                    item.userId != widget.currentUserId) ...[
+                  const SizedBox(width: AppSpacing.s8),
+                  InkWell(
+                    onTap: () => _competeForTerritory(item),
+                    borderRadius: AppRadius.br8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withValues(alpha: 0.16),
+                        borderRadius: AppRadius.br8,
+                        border: Border.all(
+                          color: AppColors.accent.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.sports_kabaddi_rounded,
+                            size: 14,
+                            color: AppColors.accent,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Compete',
+                            style: AppText.caption.copyWith(
+                              color: AppColors.accent,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -587,6 +687,33 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
     );
   }
 
+  Future<void> _competeForTerritory(FeedItem item) async {
+    final target = FriendUser(
+      id: item.userId,
+      username: item.username,
+      faction: item.faction ?? '',
+      totalAreaSqm: item.areaClaimed,
+      level: 1,
+      xp: 0,
+      totalRuns: 1,
+    );
+    await showCreateDuelSheet(
+      context,
+      apiClient: _apiClient,
+      friends: [target],
+      targetFriend: target,
+      onCreated: () {
+        if (mounted) {
+          AppToast.show(
+            context,
+            'Duel challenge sent to ${item.username}!',
+            type: AppToastType.success,
+          );
+        }
+      },
+    );
+  }
+
   Widget _buildReactionChip(FeedItem item, String reaction, String emoji) {
     final isSelected = item.myKudos == reaction;
     final count = item.kudosCounts[reaction] ?? 0;
@@ -629,65 +756,5 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
         ),
       ),
     );
-  }
-}
-
-/// Canvas painter rendering a normalized thumbnail of the masked GPS track.
-class _FeedRouteThumbnailPainter extends CustomPainter {
-  final List<LatLng> points;
-
-  _FeedRouteThumbnailPainter({required this.points});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (points.length < 2) return;
-
-    var minLat = points.first.latitude;
-    var maxLat = points.first.latitude;
-    var minLng = points.first.longitude;
-    var maxLng = points.first.longitude;
-
-    for (final pt in points) {
-      if (pt.latitude < minLat) minLat = pt.latitude;
-      if (pt.latitude > maxLat) maxLat = pt.latitude;
-      if (pt.longitude < minLng) minLng = pt.longitude;
-      if (pt.longitude > maxLng) maxLng = pt.longitude;
-    }
-
-    final dLat = maxLat - minLat;
-    final dLng = maxLng - minLng;
-
-    const pad = 12.0;
-    final usableW = size.width - pad * 2;
-    final usableH = size.height - pad * 2;
-
-    final path = Path();
-    for (var i = 0; i < points.length; i++) {
-      final normX = dLng > 0 ? (points[i].longitude - minLng) / dLng : 0.5;
-      final normY = dLat > 0 ? 1.0 - (points[i].latitude - minLat) / dLat : 0.5;
-
-      final px = pad + normX * usableW;
-      final py = pad + normY * usableH;
-
-      if (i == 0) {
-        path.moveTo(px, py);
-      } else {
-        path.lineTo(px, py);
-      }
-    }
-
-    final paint = Paint()
-      ..color = AppColors.accent
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _FeedRouteThumbnailPainter oldDelegate) {
-    return oldDelegate.points != points;
   }
 }

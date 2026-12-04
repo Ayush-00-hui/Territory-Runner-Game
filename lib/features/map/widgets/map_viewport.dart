@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -9,11 +11,13 @@ import '../../../services/exploration_service.dart';
 import '../../../services/firebase_service.dart';
 import '../../../ui/ui.dart';
 import '../controllers/map_run_controller.dart';
+import '../services/target_loop_service.dart';
 import 'citadel_layer.dart';
 import 'drone_companion_marker.dart';
 import 'fog_of_war_layer.dart';
 import 'loot_crate_layer.dart';
 import 'map_layers.dart';
+import 'territory_detail_sheet.dart';
 
 /// Fullscreen FlutterMap viewport rendering tiles, explored grid blocks, territories, paths, and markers.
 class MapViewport extends StatefulWidget {
@@ -32,8 +36,116 @@ class MapViewport extends StatefulWidget {
   State<MapViewport> createState() => _MapViewportState();
 }
 
-class _MapViewportState extends State<MapViewport> {
+class _MapViewportState extends State<MapViewport>
+    with TickerProviderStateMixin {
   LatLngBounds? _visibleBounds;
+  late final AnimationController _weakPulseController;
+  late final Animation<double> _weakPulseAnim;
+  late final AnimationController _claimSweepController;
+  late final Animation<double> _claimSweepAnim;
+  late Set<String> _knownTerritoryIds;
+  LatLng? _claimCenter;
+
+  @override
+  void initState() {
+    super.initState();
+    _weakPulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    );
+    _weakPulseAnim = CurvedAnimation(
+      parent: _weakPulseController,
+      curve: Curves.easeInOut,
+    );
+    _claimSweepController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2200),
+    );
+    _claimSweepAnim = CurvedAnimation(
+      parent: _claimSweepController,
+      curve: Curves.easeOutCubic,
+    );
+    _knownTerritoryIds = widget.territoriesNotifier.value
+        .map((t) => t.id)
+        .toSet();
+    widget.territoriesNotifier.addListener(_onTerritoriesChanged);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncWeakPulse();
+  }
+
+  @override
+  void didUpdateWidget(covariant MapViewport oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.territoriesNotifier != widget.territoriesNotifier) {
+      oldWidget.territoriesNotifier.removeListener(_onTerritoriesChanged);
+      _knownTerritoryIds = widget.territoriesNotifier.value
+          .map((t) => t.id)
+          .toSet();
+      widget.territoriesNotifier.addListener(_onTerritoriesChanged);
+      _syncWeakPulse();
+    }
+  }
+
+  void _onTerritoriesChanged() {
+    _syncWeakPulse();
+    if (!mounted) return;
+    final current = widget.territoriesNotifier.value;
+    Territory? newlyClaimed;
+    for (final t in current) {
+      if (!_knownTerritoryIds.contains(t.id) && t.polygon.isNotEmpty) {
+        newlyClaimed = t;
+      }
+    }
+    _knownTerritoryIds = current.map((t) => t.id).toSet();
+    if (newlyClaimed != null &&
+        !AppMotion.isReducedMotion(context) &&
+        !widget.controller.isBatterySaverActive) {
+      _claimCenter = MapLayers.computeCentroid(newlyClaimed.polygon);
+      _claimSweepController.forward(from: 0.0);
+    }
+  }
+
+  void _syncWeakPulse() {
+    if (!mounted) return;
+    final hasWeak = widget.territoriesNotifier.value.any((t) => t.isWeak());
+    final shouldAnimate =
+        hasWeak &&
+        !AppMotion.isReducedMotion(context) &&
+        !widget.controller.isBatterySaverActive;
+    if (shouldAnimate) {
+      if (!_weakPulseController.isAnimating) {
+        _weakPulseController.repeat(reverse: true);
+      }
+    } else if (_weakPulseController.isAnimating) {
+      _weakPulseController.stop();
+      _weakPulseController.value = 1.0;
+    }
+  }
+
+  double? _computeHeadingDegrees(List<LatLng> coords) {
+    if (coords.length < 2) return null;
+    final prev = coords[coords.length - 2];
+    final curr = coords.last;
+    final dLat = curr.latitude - prev.latitude;
+    final dLng =
+        (curr.longitude - prev.longitude) *
+        math.cos(curr.latitude * math.pi / 180.0);
+    if (dLat.abs() < 1e-9 && dLng.abs() < 1e-9) return null;
+    final deg = math.atan2(dLng, dLat) * (180.0 / math.pi);
+    return (deg + 360.0) % 360.0;
+  }
+
+  @override
+  void dispose() {
+    widget.territoriesNotifier.removeListener(_onTerritoriesChanged);
+    _weakPulseController.dispose();
+    _claimSweepController.dispose();
+    super.dispose();
+  }
 
   List<List<LatLng>> _exploredPolygons(LatLng fallbackCenter) {
     final bounds = _visibleBounds;
@@ -81,6 +193,23 @@ class _MapViewportState extends State<MapViewport> {
               interactionOptions: const InteractionOptions(
                 flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
               ),
+              onTap: (tapPos, latLng) {
+                final uid = FirebaseService().currentUserId;
+                for (final t in widget.territoriesNotifier.value) {
+                  if (t.polygon.length >= 3 &&
+                      MapLayers.isPointInPolygon(latLng, t.polygon)) {
+                    final isMine =
+                        !t.id.contains('rival') &&
+                        (uid.isEmpty || t.ownerId.isEmpty || t.ownerId == uid);
+                    TerritoryDetailSheet.show(
+                      context,
+                      territory: t,
+                      isMine: isMine,
+                    );
+                    break;
+                  }
+                }
+              },
               onPositionChanged: (MapCamera camera, bool hasGesture) {
                 if (hasGesture && widget.controller.isCameraFollowLocked) {
                   widget.controller.setCameraFollow(false);
@@ -117,14 +246,19 @@ class _MapViewportState extends State<MapViewport> {
               if (prefs.showTerritoriesLayer) ...[
                 ValueListenableBuilder<List<Territory>>(
                   valueListenable: widget.territoriesNotifier,
-                  builder: (context, territories, _) =>
-                      MapLayers.buildPolygonLayer(
-                        territories,
-                        highlightedTerritoryId:
-                            widget.controller.highlightedTerritoryId,
-                        currentUserId: FirebaseService().currentUserId,
-                        palette: palette,
-                      ),
+                  builder: (context, territories, _) => AnimatedBuilder(
+                    animation: _weakPulseAnim,
+                    builder: (context, _) => MapLayers.buildPolygonLayer(
+                      territories,
+                      highlightedTerritoryId:
+                          widget.controller.highlightedTerritoryId,
+                      currentUserId: FirebaseService().currentUserId,
+                      palette: palette,
+                      weakPulseFactor: _weakPulseController.isAnimating
+                          ? _weakPulseAnim.value
+                          : 1.0,
+                    ),
+                  ),
                 ),
                 ValueListenableBuilder<List<Territory>>(
                   valueListenable: widget.territoriesNotifier,
@@ -137,22 +271,63 @@ class _MapViewportState extends State<MapViewport> {
               ],
               ValueListenableBuilder<int>(
                 valueListenable: widget.controller.runPathUpdateNotifier,
-                builder: (context, _, child) => MapLayers.buildPolylineLayer(
-                  isRunActive: widget.controller.isRunActive,
-                  runCoordinates: widget.controller.runCoordinates,
-                  currentEnclosurePath: widget.controller.runCoordinates,
-                  suggestedRouteCoordinates:
-                      widget.controller.activeSuggestedRoute?.polyline,
-                  rivalBreadcrumbs: prefs.showRivalsLayer
-                      ? widget.controller.rivalBreadcrumbs
-                      : const {},
-                  activeRivalRunners: prefs.showRivalsLayer
-                      ? widget.controller.activeRivalRunners
-                      : const {},
-                  closureSnapPoint: widget.controller.nearestClosurePoint,
-                  currentLocation: widget.controller.currentLocation,
-                  palette: palette,
+                builder: (context, _, child) =>
+                    ValueListenableBuilder<List<LatLng>?>(
+                      valueListenable: TargetLoopService().targetLoopNotifier,
+                      builder: (context, targetLoop, _) =>
+                          MapLayers.buildPolylineLayer(
+                            isRunActive: widget.controller.isRunActive,
+                            runCoordinates: widget.controller.runCoordinates,
+                            currentEnclosurePath:
+                                widget.controller.runCoordinates,
+                            suggestedRouteCoordinates: widget
+                                .controller
+                                .activeSuggestedRoute
+                                ?.polyline,
+                            targetLoopCoordinates: targetLoop,
+                            rivalBreadcrumbs: prefs.showRivalsLayer
+                                ? widget.controller.rivalBreadcrumbs
+                                : const {},
+                            activeRivalRunners: prefs.showRivalsLayer
+                                ? widget.controller.activeRivalRunners
+                                : const {},
+                            closureSnapPoint:
+                                widget.controller.nearestClosurePoint,
+                            currentLocation: widget.controller.currentLocation,
+                            palette: palette,
+                          ),
+                    ),
+              ),
+              if (widget.controller.isRunActive)
+                ValueListenableBuilder<int>(
+                  valueListenable: widget.controller.runPathUpdateNotifier,
+                  builder: (context, _, _) =>
+                      MapLayers.buildEnclosurePreviewLayer(
+                        widget.controller.runCoordinates,
+                        palette: palette,
+                      ),
                 ),
+              if (widget.controller.isRunActive)
+                ValueListenableBuilder<int>(
+                  valueListenable: widget.controller.runPathUpdateNotifier,
+                  builder: (context, _, _) => MapLayers.buildTrailArrowMarkers(
+                    widget.controller.runCoordinates,
+                    palette: palette,
+                  ),
+                ),
+              AnimatedBuilder(
+                animation: _claimSweepAnim,
+                builder: (context, _) {
+                  if (!_claimSweepController.isAnimating ||
+                      _claimCenter == null) {
+                    return const MarkerLayer(markers: []);
+                  }
+                  return MapLayers.buildClaimShockwaveLayer(
+                    _claimCenter!,
+                    _claimSweepAnim.value,
+                    palette: palette,
+                  );
+                },
               ),
               ValueListenableBuilder<LatLng?>(
                 valueListenable: widget.controller.liveLocationNotifier,
@@ -164,6 +339,9 @@ class _MapViewportState extends State<MapViewport> {
                             currentLocation:
                                 loc ?? widget.controller.currentLocation,
                             currentSpeedKmh: widget.controller.currentSpeedKmh,
+                            headingDegrees: _computeHeadingDegrees(
+                              widget.controller.runCoordinates,
+                            ),
                             activeRivalRunners: prefs.showRivalsLayer
                                 ? widget.controller.activeRivalRunners
                                 : const {},

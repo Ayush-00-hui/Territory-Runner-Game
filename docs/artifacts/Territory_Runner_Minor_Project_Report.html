@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Territory Runner — Minor Project-I Report</title>
+  <style>
+@page {
+  size: A4 portrait;
+  margin: 18mm 18mm 18mm 18mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+  color: #111827;
+  line-height: 1.55;
+  font-size: 10.2pt;
+  margin: 0;
+  padding: 0;
+}
+h1, h2, h3, h4 {
+  color: #0f172a;
+  page-break-after: avoid;
+  margin-top: 16pt;
+  margin-bottom: 6pt;
+}
+h1 { font-size: 17pt; border-bottom: 2px solid #3f6212; padding-bottom: 4pt; }
+h2 { font-size: 13.5pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 3pt; margin-top: 18pt; }
+h3 { font-size: 11.2pt; color: #1e293b; }
+p { margin: 6pt 0; text-align: justify; }
+ul, ol { margin: 6pt 0 8pt 18pt; padding: 0; }
+li { margin-bottom: 3pt; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+th {
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 6pt 8pt;
+  border: 1px solid #1e293b;
+}
+td {
+  border: 1px solid #cbd5e1;
+  padding: 5pt 8pt;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+pre {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #3f6212;
+  padding: 8pt 10pt;
+  font-family: 'Consolas', 'JetBrains Mono', monospace;
+  font-size: 8.5pt;
+  white-space: pre-wrap;
+  border-radius: 4px;
+  page-break-inside: avoid;
+}
+code {
+  font-family: 'Consolas', 'JetBrains Mono', monospace;
+  font-size: 8.8pt;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3px;
+}
+pre code { background: transparent; padding: 0; }
+hr { border: none; border-top: 1px solid #cbd5e1; margin: 16pt 0; page-break-after: always; }
+.center-block { text-align: center; margin: 12pt 0; }
+.center-block p { text-align: center; }
+.figure-row { display: flex; gap: 10pt; justify-content: center; flex-wrap: wrap; margin: 10pt 0; page-break-inside: avoid; }
+img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+.eq { background: #f8fafc; border-left: 3px solid #475569; padding: 6pt 10pt; margin: 8pt 0; font-family: 'Cambria Math', 'Georgia', serif; font-size: 9.8pt; }
+</style>
+</head>
+<body>
+<div class="center-block">
+<p><img src="../assets/logo.png" width="110" alt="Territory Runner Crest" /></p>
+<h1>A Project Report on</h1>
+<h2>(Minor Project-I)</h2>
+<h1>Territory Runner: Server-Authoritative Real-Time GPS Territory Capture &amp; Athletic Fitness Platform</h1>
+<p><em>Submitted in partial fulfillment of the requirements for the award of the degree of</em></p>
+<p><strong>Bachelor of Technology in Computer Science &amp; Engineering (Artificial Intelligence and Machine Learning)</strong></p>
+<h3>Submitted By</h3>
+<p><strong>Ayush</strong> (Roll No: <code>________</code>) — <em>Backend, PostGIS Spatial Engine &amp; Anti-Cheat Lead</em></p>
+<p><strong>Gurudutt</strong> (Roll No: <code>________</code>) — <em>Flutter Mobile Client, Calm Design System &amp; Offline Sync Lead</em></p>
+<p><strong>Avinash</strong> (Roll No: <code>________</code>) — <em>Computational Geometry, WebSockets &amp; AI/ML Lead</em></p>
+<h3>Under the Supervision of</h3>
+<p><strong><code>[Supervisor Name]</code></strong></p>
+<p><em>(Assistant Professor, Department of CSE (AI&amp;ML))</em></p>
+<p><strong>Panipat Institute of Engineering &amp; Technology, Samalkha, Panipat</strong></p>
+<p><strong>Kurukshetra University Kurukshetra, India</strong></p>
+<p><em>(2024–2028)</em></p>
+</div>
+<hr>
+<h2>CANDIDATE DECLARATION</h2>
+<p>We hereby confirm that the Minor Project-I software build and accompanying manuscript titled <strong>“Territory Runner: Server-Authoritative Real-Time GPS Territory Capture &amp; Athletic Fitness Platform”</strong> represent independent engineering work completed by our team at Panipat Institute of Engineering and Technology (PIET), Samalkha. Every Flutter mobile module, Go spatial microservice, PostgreSQL/PostGIS migration, computational geometry engine, and machine learning pipeline recorded across these pages took shape under the mentorship of our project supervisor in the Department of CSE (AI&amp;ML).</p>
+<p>We also verify that this manuscript has never been lodged at Kurukshetra University or any outside academic institution toward an alternate diploma or degree.</p>
+<table><thead><tr><th>Candidate Details</th><th>Signature &amp; Date</th></tr></thead><tbody>
+<tr><td><strong>Ayush</strong> (Roll No: <code>________</code>)<br>B.Tech CSE (AI&amp;ML), PIET, Samalkha, Panipat</td><td>Signature: ___________________<br>Date: 02 December 2026</td></tr>
+<tr><td><strong>Gurudutt</strong> (Roll No: <code>________</code>)<br>B.Tech CSE (AI&amp;ML), PIET, Samalkha, Panipat</td><td>Signature: ___________________<br>Date: 02 December 2026</td></tr>
+<tr><td><strong>Avinash</strong> (Roll No: <code>________</code>)<br>B.Tech CSE (AI&amp;ML), PIET, Samalkha, Panipat</td><td>Signature: ___________________<br>Date: 02 December 2026</td></tr>
+</tbody></table>
+<hr>
+<h2>CERTIFICATE OF APPROVAL</h2>
+<p>Certified that <strong>Ayush</strong>, <strong>Gurudutt</strong>, and <strong>Avinash</strong> completed the Minor Project-I implementation and documentation entitled <strong>“Territory Runner: Server-Authoritative Real-Time GPS Territory Capture &amp; Athletic Fitness Platform”</strong> during the 2026–2027 academic term within the Department of CSE (AI&amp;ML), Panipat Institute of Engineering and Technology, Samalkha, affiliated with Kurukshetra University Kurukshetra.</p>
+<p>During periodic reviews, the group built a full-stack, offline-first spatial fitness platform combining a Flutter mobile client, a server-authoritative Go + PostgreSQL/PostGIS backend, deterministic kinematic anti-cheat gates, dual-layer privacy masking, and on-device quantile machine learning models.</p>
+<table><thead><tr><th>Approving Authority</th><th>Signature &amp; Date</th></tr></thead><tbody>
+<tr><td><strong><code>[Supervisor Name]</code></strong><br>Project Supervisor &amp; Assistant Professor, Department of CSE (AI&amp;ML)<br>PIET, Samalkha, Panipat</td><td>Signature: ___________________<br>Date: ________________________</td></tr>
+<tr><td><strong><code>[HOD Name]</code></strong><br>Head of Department, Department of CSE (AI&amp;ML)<br>PIET, Samalkha, Panipat</td><td>Signature: ___________________<br>Date: ________________________</td></tr>
+<tr><td><strong>External Examiner</strong><br>Appointed by Kurukshetra University<br>Kurukshetra, Haryana, India</td><td>Signature: ___________________<br>Date: ________________________</td></tr>
+</tbody></table>
+<hr>
+<h2>ACKNOWLEDGEMENT</h2>
+<p>We thank our project supervisor in the Department of CSE (AI&amp;ML), PIET Samalkha, for steady technical feedback throughout backend concurrency debugging, PostGIS geometry parity verification, machine learning honesty audits, and iterative interface design reviews.</p>
+<p>We also thank the Head of the Department of CSE (AI&amp;ML) for fostering practical systems engineering inside the department and enabling compute access for GPU neural training, Android emulator testing, and verification experiments.</p>
+<p>Open-source maintainers behind Flutter, Go, Chi, PostgreSQL, PostGIS, Clipper2, LightGBM, PyTorch, and OpenStreetMap deserve credit for publishing reliable libraries and documentation without which full-stack spatial prototyping would remain out of reach for student teams.</p>
+<p>Lastly, we appreciate our families and classmates in CSE (AI&amp;ML) for real-world walk and run feedback across loop-closure flows, outdoor readability checks, and usability testing.</p>
+<hr>
+<h2>EXECUTIVE ABSTRACT</h2>
+<p>Standard fitness trackers record passive one-dimensional breadcrumbs—distance, pace, and elapsed time—without giving runners any lasting stake in the neighborhoods they cover. Conversely, early location-based games force movement onto rigid hexagonal grids or fixed map portals, turning outdoor exercise into stop-and-go screen tapping.</p>
+<p>To bridge athletic endurance with genuine spatial strategy, our CSE (AI&amp;ML) team engineered <strong>Territory Runner</strong>—a full-stack, offline-first platform pairing a Flutter mobile client with a server-authoritative Go and PostgreSQL/PostGIS backend. As an athlete runs, walks, or cycles along city streets or parks, self-intersecting paths and proximity-snapped loops enclose arbitrary organic 2D polygons in real time. On the phone, Clipper2 renders instant optimistic territory previews while encrypted Hive storage (AES-256 with hardware-backed keys and safe quarantine recovery) protects active runs against process death or cellular dropouts.</p>
+<p>When synced, the Go backend acquires a transaction-scoped PostgreSQL advisory lock (<code>pg_advisory_xact_lock</code>), checks physical kinematics (speed ceilings, teleport jumps, acceleration bounds, and motion cadence sanity), clips overlapping shielded rival land (<code>ST_Difference</code>), unions net-new ground (<code>ST_Union</code>), and computes geodesic area (<code>ST_Area(geom::geography)</code>), awarding XP strictly on net-new plus stolen square meters. Dual-layer privacy zones redact sensitive coordinates on-device and suppress live WebSocket radar broadcasts. On-device quantile ML models (<code>LightGBM</code> calorie surrogate and <code>PyTorch</code> Tactical Guardian net trained on an NVIDIA RTX 5070 Laptop GPU) provide honest <code>[P10, P50, P90]</code> calorie ranges and adaptive pacing without ever uploading body metrics. Automated verification confirms <strong>804/804 Flutter tests passing</strong>, <strong>11/11 Go packages passing</strong>, <strong>0 analyzer warnings</strong>, and a <strong>72.6 MB release APK</strong> compiled cleanly.</p>
+<ul>
+<li><strong>Keywords:</strong> Volumetric &amp; 2D Spatial Sovereignty, PostGIS <code>pg_advisory_xact_lock</code>, Clipper2 Parity, Kinematic Anti-Cheat, Offline-First Hive AES-256, LightGBM Quantile Regression, Calm Moss Design System, ISO/OGC Geodesy.</li>
+</ul>
+<hr>
+<h2>TABLE OF CONTENTS</h2>
+<table><thead><tr><th>Section</th><th>Page / Scope</th></tr></thead><tbody>
+<tr><td>Candidate Declaration</td><td>Front Matter</td></tr>
+<tr><td>Certificate of Approval</td><td>Front Matter</td></tr>
+<tr><td>Acknowledgement</td><td>Front Matter</td></tr>
+<tr><td>Executive Abstract</td><td>Front Matter</td></tr>
+<tr><td>List of Tables</td><td>Front Matter</td></tr>
+<tr><td>List of Figures</td><td>Front Matter</td></tr>
+<tr><td>Nomenclature and Abbreviations</td><td>Front Matter</td></tr>
+<tr><td><strong>CHAPTER 1: INTRODUCTION AND PROBLEM DEFINITION</strong></td><td><strong>1</strong></td></tr>
+<tr><td>1.1 Passive 1D Fitness Trackers vs. Spatial Sovereignty</td><td>1</td></tr>
+<tr><td>1.2 Failure Modes of Grid-Locked Games &amp; Client-Trusted Trackers</td><td>1</td></tr>
+<tr><td>1.3 Privacy Leakage, GPS Jitter, and Subsurface/Signal Dropouts</td><td>2</td></tr>
+<tr><td>1.4 Project Motivation: Organic Real-World Running Loops</td><td>2</td></tr>
+<tr><td>1.5 Key Engineering Investigation Questions</td><td>2</td></tr>
+<tr><td>1.6 Structure of the Document</td><td>3</td></tr>
+<tr><td>1.7 Case Illustration: Duplicate Re-Run vs. Net-New Sovereignty</td><td>3</td></tr>
+<tr><td><strong>CHAPTER 2: DOMAIN SURVEY AND GLOBAL BENCHMARKS</strong></td><td><strong>4</strong></td></tr>
+<tr><td>2.1 Evolution of Mobile Activity Tracking &amp; Location Games</td><td>4</td></tr>
+<tr><td>2.2 Comparative Review of Fitness &amp; Geo-Strategy Platforms</td><td>4</td></tr>
+<tr><td>2.3 Server-Authoritative Spatial Concurrency Models</td><td>4</td></tr>
+<tr><td>2.4 On-Device Physiological &amp; Kinematic Modeling Approaches</td><td>5</td></tr>
+<tr><td>2.5 Cross-Platform Capability Matrix (Table 2.1)</td><td>5</td></tr>
+<tr><td>2.6 Unresolved Operational Gaps in Outdoor Running Apps</td><td>5</td></tr>
+<tr><td>2.7 Spatial Geometry &amp; Storage Trade-offs (Table 2.2)</td><td>6</td></tr>
+<tr><td><strong>CHAPTER 3: SYSTEM OBJECTIVES, REQUIREMENTS &amp; FEASIBILITY</strong></td><td><strong>7</strong></td></tr>
+<tr><td>3.1 Primary Architectural Targets</td><td>7</td></tr>
+<tr><td>3.2 Functional Capability Matrix (FR-1 to FR-10)</td><td>7</td></tr>
+<tr><td>3.3 Non-Functional Benchmarks &amp; Fault-Tolerance SLAs</td><td>8</td></tr>
+<tr><td>3.4 Regulatory Context, Privacy &amp; Store Compliance</td><td>8</td></tr>
+<tr><td>3.5 Engineering Feasibility &amp; Risk Mitigation Register</td><td>9</td></tr>
+<tr><td>3.6 Stakeholder Workflows &amp; Role-Based Capabilities (Table 3.4)</td><td>9</td></tr>
+<tr><td><strong>CHAPTER 4: MULTI-TIER ARCHITECTURE &amp; TECHNOLOGY STACK</strong></td><td><strong>10</strong></td></tr>
+<tr><td>4.1 Decoupled Four-Tier Application Topology (Figure 4.1)</td><td>10</td></tr>
+<tr><td>4.2 Verified Production Technology Stack (Table 4.1)</td><td>10</td></tr>
+<tr><td>4.3 End-to-End Run Conquest &amp; Sync Sequence (Figure 4.2)</td><td>11</td></tr>
+<tr><td>4.4 Spatial Database Schema &amp; 18 PostGIS Migrations (Table 4.2)</td><td>12</td></tr>
+<tr><td>4.5 RESTful &amp; WebSocket Endpoint Contracts (Table 4.3)</td><td>12</td></tr>
+<tr><td>4.6 Network Resilience, Exponential Backoff &amp; Offline Failover</td><td>13</td></tr>
+<tr><td>4.7 Encrypted Hive Storage &amp; Safe Box Quarantine (<code>T6</code>)</td><td>13</td></tr>
+<tr><td>4.8 Real-Time WebSocket Hub with Singleflight Coalescing</td><td>14</td></tr>
+<tr><td>4.9 Entity-Relationship Cardinality &amp; Cascade Lifecycle (Figure 4.3)</td><td>14</td></tr>
+<tr><td><strong>CHAPTER 5: COMPUTATIONAL GEOMETRY, BIOMECHANICS &amp; AI/ML</strong></td><td><strong>15</strong></td></tr>
+<tr><td>5.1 Geodesic Shoelace Area vs. PostGIS Geography Parity</td><td>15</td></tr>
+<tr><td>5.2 Dynamic GPS-Scaled Loop Closure &amp; Lasso Snapping</td><td>15</td></tr>
+<tr><td>5.3 Net-New Area Accounting, Shield Clipping &amp; Weighted Decay</td><td>16</td></tr>
+<tr><td>5.4 Signal Hygiene: ZUPT, 2D Kalman Filter &amp; Auto-Pause Hysteresis</td><td>17</td></tr>
+<tr><td>5.5 Phase 4 High-Value Features (F1–F6)</td><td>17</td></tr>
+<tr><td>5.6 Conditional ML Philosophy &amp; GPU Hardware Verification</td><td>18</td></tr>
+<tr><td>5.7 Calorie Surrogate Quantile Regressor &amp; Tactical Guardian Net</td><td>18</td></tr>
+<tr><td>5.8 Why Black-Box Anti-Cheat ML Was Rejected in Production</td><td>19</td></tr>
+<tr><td>5.9 Geometry Hygiene, Collinear Overlap &amp; Thinness Guards</td><td>19</td></tr>
+<tr><td><strong>CHAPTER 6: VISUALIZATION, CASE STUDIES &amp; BENCHMARKS</strong></td><td><strong>20</strong></td></tr>
+<tr><td>6.1 Evaluation Environment &amp; Client Hardware Matrix</td><td>20</td></tr>
+<tr><td>6.2 Calm Moss &amp; Neutral Obsidian Design System (Figures 6.1–6.4)</td><td>20</td></tr>
+<tr><td>6.3 Performance Smoothness Engineering (Phase 2 &amp; UI Polish)</td><td>21</td></tr>
+<tr><td>6.4 Multi-Site &amp; Golden Fixture Parity Case Studies</td><td>21</td></tr>
+<tr><td>6.5 Measured Test Suites, Static Analysis &amp; Release Build (Table 6.1)</td><td>22</td></tr>
+<tr><td>6.6 ML Evaluation &amp; Anti-Cheat GeoLife Benchmarks (Table 6.2)</td><td>22</td></tr>
+<tr><td>6.7 Economy &amp; Balance 4-Week Simulation Results (Table 6.3)</td><td>23</td></tr>
+<tr><td>6.8 End-to-End Athlete Workflow Verification on Android Emulator</td><td>23</td></tr>
+<tr><td>6.9 Accessibility, 2.0x Text Scaling &amp; Reduced Motion</td><td>23</td></tr>
+<tr><td><strong>CHAPTER 7: DEPLOYMENT INFRASTRUCTURE &amp; SPECIFICATIONS</strong></td><td><strong>24</strong></td></tr>
+<tr><td>7.1 Server Compute &amp; Spatial Database Sizing (Table 7.1)</td><td>24</td></tr>
+<tr><td>7.2 Workstation, Mobile &amp; GPU Compatibility Matrix (Table 7.2)</td><td>24</td></tr>
+<tr><td>7.3 Canonical Package Manifest &amp; Runtime Environment (Table 7.3)</td><td>25</td></tr>
+<tr><td>7.4 Container Topology &amp; Local Operational Runbook</td><td>25</td></tr>
+<tr><td>7.5 Health Diagnostics (<code>/healthz</code>, <code>/readyz</code>, <code>/metrics</code>)</td><td>26</td></tr>
+<tr><td>7.6 Three-Tier Offline Circuit Breaker &amp; Sync Queue Flow</td><td>26</td></tr>
+<tr><td><strong>CHAPTER 8: GOVERNANCE, PRIVACY &amp; SOCIO-ECONOMIC IMPACT</strong></td><td><strong>27</strong></td></tr>
+<tr><td>8.1 Zero-Knowledge On-Device Biometrics (India DPDP &amp; GDPR)</td><td>27</td></tr>
+<tr><td>8.2 Dual-Layer Privacy Zones &amp; Social Moderation Safeguards</td><td>27</td></tr>
+<tr><td>8.3 Explicit Simulation Isolation &amp; Fair Play Integrity</td><td>27</td></tr>
+<tr><td>8.4 Community Fitness, Duels, Crews &amp; Weekly Leagues</td><td>28</td></tr>
+<tr><td>8.5 Security, Auditability &amp; Compliance Controls (Table 8.1)</td><td>28</td></tr>
+<tr><td>8.6 Phased Deployment &amp; Future Ecosystem Extensions</td><td>28</td></tr>
+<tr><td><strong>CHAPTER 9: CONCLUSION, REFERENCES &amp; APPENDICES</strong></td><td><strong>29</strong></td></tr>
+<tr><td>9.1 Core Engineering Outcomes &amp; Architectural Trade-offs</td><td>29</td></tr>
+<tr><td>9.2 System Limitations &amp; Future Investigation Pathways</td><td>29</td></tr>
+<tr><td>9.3 Annotated Technical References</td><td>30</td></tr>
+<tr><td><strong>APPENDIX A: MATHEMATICAL SYMBOL LEDGER</strong></td><td><strong>31</strong></td></tr>
+<tr><td><strong>APPENDIX B: REAL-WORLD API &amp; WEBSOCKET PAYLOAD SPEC</strong></td><td><strong>31</strong></td></tr>
+<tr><td><strong>APPENDIX C: REGRESSION, PARITY &amp; SECURITY TEST MATRIX</strong></td><td><strong>32</strong></td></tr>
+<tr><td><strong>APPENDIX D: SOURCE REPOSITORY MODULE DIRECTORY</strong></td><td><strong>32</strong></td></tr>
+<tr><td><strong>APPENDIX E: VIVA-VOCE ARCHITECTURAL DESIGN Q&amp;A</strong></td><td><strong>33</strong></td></tr>
+</tbody></table>
+<hr>
+<h2>LIST OF TABLES</h2>
+<table><thead><tr><th>Table</th><th>Title</th></tr></thead><tbody>
+<tr><td>Table 2.1</td><td>Global Fitness &amp; Location-Game Platforms vs. Territory Runner Comparison</td></tr>
+<tr><td>Table 2.2</td><td>Spatial Geometry &amp; Storage Representation Trade-offs</td></tr>
+<tr><td>Table 3.1</td><td>Functional Requirements Specification (FR-1 through FR-10)</td></tr>
+<tr><td>Table 3.2</td><td>Non-Functional Quality &amp; SLA Benchmarks (NFR-1 through NFR-8)</td></tr>
+<tr><td>Table 3.3</td><td>Technical Risk Register &amp; Architectural Mitigation Matrix</td></tr>
+<tr><td>Table 3.4</td><td>Stakeholder Personas, Interactions &amp; Certified System Outputs</td></tr>
+<tr><td>Table 4.1</td><td>Verified Production Technology Stack Across All 4 Tiers</td></tr>
+<tr><td>Table 4.2</td><td>PostgreSQL + PostGIS Spatial Schema Specification (<code>backend/migrations/</code>)</td></tr>
+<tr><td>Table 4.3</td><td>Authoritative FastAPI/Chi REST &amp; WebSocket Endpoint Contracts</td></tr>
+<tr><td>Table 5.1</td><td>Tri-Modality Athletic Thresholds &amp; Speed Ceilings</td></tr>
+<tr><td>Table 5.2</td><td>Phase 4 High-Value Feature Mechanics (F1–F6)</td></tr>
+<tr><td>Table 5.3</td><td>Conditional ML Decision Matrix (Adopted vs. Rejected Domains)</td></tr>
+<tr><td>Table 6.1</td><td>Observed Build, Automated Test &amp; Static Analysis Verification Summary</td></tr>
+<tr><td>Table 6.2</td><td>GPS-Only Anti-Cheat LOUO-CV Benchmarks (311,383 GeoLife Windows)</td></tr>
+<tr><td>Table 6.3</td><td>4-Week Economy &amp; Balance Simulation Summary Across Athlete Archetypes</td></tr>
+<tr><td>Table 7.1</td><td>Server Compute &amp; Spatial Database Sizing Matrix</td></tr>
+<tr><td>Table 7.2</td><td>Client Mobile, Desktop &amp; GPU Compatibility Matrix</td></tr>
+<tr><td>Table 7.3</td><td>Canonical Runtime Dependencies &amp; Asset Integrity Registry</td></tr>
+<tr><td>Table 8.1</td><td>STRIDE Security, Privacy &amp; Regulatory Compliance Control Matrix</td></tr>
+<tr><td>Table A.1</td><td>Formal Mathematical Notation &amp; Spatial Domain Definitions</td></tr>
+<tr><td>Table C.1</td><td>End-to-End Integration, Parity &amp; Quarantine Test Matrix</td></tr>
+<tr><td>Table D.1</td><td>Core Source Code Modules Across Flutter, Go Backend &amp; Python ML</td></tr>
+<tr><td>Table E.1</td><td>Key Architectural Design Trade-Offs &amp; Viva-Voce Justifications</td></tr>
+</tbody></table>
+<hr>
+<h2>LIST OF FIGURES</h2>
+<table><thead><tr><th>Figure</th><th>Title</th></tr></thead><tbody>
+<tr><td>Figure 4.1</td><td>Decoupled 4-Tier Territory Runner System Architecture &amp; Data Flow</td></tr>
+<tr><td>Figure 4.2</td><td>End-to-End Run Conquest, Advisory Lock &amp; Async Push Lifecycle</td></tr>
+<tr><td>Figure 4.3</td><td>PostgreSQL/PostGIS Entity-Relationship Schema &amp; Cascade Ownership</td></tr>
+<tr><td>Figure 6.1</td><td>Athlete Home Dashboard &amp; Daily Quests (<code>docs/assets/home_screen.png</code>)</td></tr>
+<tr><td>Figure 6.2</td><td>OpenStreetMap Cartography &amp; Territory Defense (<code>docs/assets/map_screen.png</code>)</td></tr>
+<tr><td>Figure 6.3</td><td>Live Athletic Telemetry HUD &amp; Closure Bar (<code>docs/assets/live_run.png</code>)</td></tr>
+<tr><td>Figure 6.4</td><td>Tools Sheet &amp; Training Calibration (<code>docs/assets/tools_sheet.png</code>)</td></tr>
+<tr><td>Figure 6.5</td><td>GPS-Only Anti-Cheat Precision-Recall Curves (<code>ml/reports/figures/pr_curves.png</code>)</td></tr>
+<tr><td>Figure 6.6</td><td>Calibration Reliability Curves (<code>ml/reports/figures/calibration_curves.png</code>)</td></tr>
+</tbody></table>
+<hr>
+<h2>NOMENCLATURE AND ABBREVIATIONS</h2>
+<table><thead><tr><th>Abbreviation</th><th>Full Term</th></tr></thead><tbody>
+<tr><td><strong>ACSM</strong></td><td>American College of Sports Medicine</td></tr>
+<tr><td><strong>AES-GCM</strong></td><td>Advanced Encryption Standard — Galois/Counter Mode</td></tr>
+<tr><td><strong>AMOLED</strong></td><td>Active-Matrix Organic Light-Emitting Diode</td></tr>
+<tr><td><strong>ASGI / HTTP</strong></td><td>Web &amp; RESTful Transport Layers</td></tr>
+<tr><td><strong>DPDP</strong></td><td>Digital Personal Data Protection Act (India)</td></tr>
+<tr><td><strong>ECE</strong></td><td>Expected Calibration Error</td></tr>
+<tr><td><strong>FCM</strong></td><td>Firebase Cloud Messaging (HTTP v1 API)</td></tr>
+<tr><td><strong>FPR</strong></td><td>False Positive Rate</td></tr>
+<tr><td><strong>GDPR</strong></td><td>General Data Protection Regulation</td></tr>
+<tr><td><strong>GiST</strong></td><td>Generalized Search Tree Spatial Index (PostGIS)</td></tr>
+<tr><td><strong>GNSS / GPS</strong></td><td>Global Navigation Satellite System / Global Positioning System</td></tr>
+<tr><td><strong>HUD</strong></td><td>Heads-Up Display</td></tr>
+<tr><td><strong>JWT</strong></td><td>JSON Web Token (RS256 Asymmetric Signature)</td></tr>
+<tr><td><strong>LOUO-CV</strong></td><td>Leave-One-User-Out Cross-Validation</td></tr>
+<tr><td><strong>MAE / MAPE</strong></td><td>Mean Absolute Error / Mean Absolute Percentage Error</td></tr>
+<tr><td><strong>OCC</strong></td><td>Optimistic Concurrency Control</td></tr>
+<tr><td><strong>OSRM</strong></td><td>Open Source Routing Machine</td></tr>
+<tr><td><strong>OSM</strong></td><td>OpenStreetMap</td></tr>
+<tr><td><strong>PostGIS</strong></td><td>Spatial Database Extension for PostgreSQL 16</td></tr>
+<tr><td><strong>RDP</strong></td><td>Ramer-Douglas-Peucker Path Decimation Algorithm</td></tr>
+<tr><td><strong>SPM</strong></td><td>Steps Per Minute (Biomechanical Cadence)</td></tr>
+<tr><td><strong>STRIDE</strong></td><td>Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege</td></tr>
+<tr><td><strong>ZUPT</strong></td><td>Zero-Velocity Update Stationary Drift Filter</td></tr>
+</tbody></table>
+<hr>
+<h2>CHAPTER 1: INTRODUCTION AND PROBLEM DEFINITION</h2>
+<h3>1.1 Passive 1D Fitness Trackers vs. Spatial Sovereignty</h3>
+<p>Popular running applications such as Strava, Nike Run Club, and Apple Fitness record workouts as passive one-dimensional polylines. They compute distance, split pace, and elapsed moving time accurately, yet once an athlete finishes a run, the route sits in a chronological feed with zero spatial persistence or neighborhood interaction. Running the same 3 km park loop fifty times offers no territorial continuity, defense urgency, or geographic stakes.</p>
+<p>On the other hand, first-generation location games such as Ingress, Pokémon GO, and Turf discretize the world into rigid hexagonal cells (Uber H3, Google S2) or pre-placed portals. Athletes end up stopping mid-stride at street corners to tap screens, breaking aerobic rhythm and reducing real-world geography to coarse tile grids.</p>
+<h3>1.2 Failure Modes of Grid-Locked Games &amp; Client-Trusted Trackers</h3>
+<p>While scoping <strong>Territory Runner</strong> inside the Department of CSE (AI&amp;ML) at PIET Samalkha, we audited how existing mobile GPS games break down in practice:</p>
+<ol>
+<li><strong>Double-Credit &amp; Re-Run Inflation:</strong> Naive apps that credit raw <code>loop.AreaSqMeters</code> every time a runner circles their own block allow players to farm infinite XP and leaderboard points without exploring new ground.</li>
+<li><strong>Double Ownership &amp; Unclipped Shields:</strong> If a runner overlaps a shielded rival's polygon and the server only skips mutating the rival without subtracting the shielded geometry from the attacker's loop, two players simultaneously "own" the same ground.</li>
+<li><strong>Silent Local Data Loss:</strong> Deleting corrupted local Hive boxes instead of quarantining them destroys hours of unsynced workout history when an Android KeyStore key mismatches after a restore.</li>
+<li><strong>Screen-Lock GPS Dropouts:</strong> Standard mobile apps get throttled by Android Doze or iOS background suspension within minutes of locking the screen.</li>
+</ol>
+<h3>1.3 Privacy Leakage, GPS Jitter, and Subsurface/Signal Dropouts</h3>
+<p>Outdoor runners start and finish runs at their front door. Publishing raw GPS polylines to friend feeds or live presence maps immediately exposes home and workplace addresses. Similarly, standing still at a traffic signal under tall buildings causes raw GNSS multi-path drift that can add hundreds of phantom meters to a workout unless filtered carefully.</p>
+<h3>1.4 Project Motivation: Organic Real-World Running Loops</h3>
+<p>Territory Runner was built to restore natural athletic flow:</p>
+<ul>
+<li><strong>Continuous Organic 2D Polygons:</strong> Run, walk, or cycle freely. Crossing an earlier breadcrumb or closing within an accuracy-scaled proximity radius automatically snaps a closed polygon without touching the screen.</li>
+<li><strong>Server-Authoritative Truth:</strong> The mobile phone is treated as an untrusted sensor client. Every polygon union, rival carve, shield check, and XP award is resolved atomically by Go and PostgreSQL 16 + PostGIS 3.4 inside transaction-scoped advisory locks.</li>
+<li><strong>Offline-First &amp; Calm Design:</strong> Runs survive dead cellular zones via encrypted Hive queues, while a calm single-accent ("Calm Moss" <code>#A3C586</code> on "Neutral Obsidian" <code>#0D0F11</code>) interface keeps outdoor legibility crisp with zero neon glare.</li>
+</ul>
+<h3>1.5 Key Engineering Investigation Questions</h3>
+<p>Building a production-grade spatial platform required answering four concrete engineering questions:</p>
+<ul>
+<li><strong>Q1 — Concurrent Spatial Safety:</strong> How do we prevent race conditions and geometry corruption when two runners carve overlapping blocks simultaneously?</li>
+<li><strong>Q2 — Client vs. Server Geometry Parity:</strong> How do we give the runner instant 60 FPS optimistic polygon feedback offline using Clipper2 while keeping final area within $&lt; 0.5\%$ of PostGIS <code>ST_Area(geom::geography)</code>?</li>
+<li><strong>Q3 — Honest Anti-Cheat Without False Bans:</strong> How do we block vehicular cheating (cars, trains, spoofing) without falsely flagging legitimate sprinters or cyclists in urban stop-and-go traffic?</li>
+<li><strong>Q4 — On-Device Privacy &amp; Biometrics:</strong> How do we compute accurate calorie burn ranges and urban exploration maps without ever uploading weight, height, age, or home coordinates?</li>
+</ul>
+<h3>1.6 Structure of the Document</h3>
+<ul>
+<li><strong>Chapter 2</strong> reviews existing fitness trackers, geo-games, concurrency models, and geometry representations.</li>
+<li><strong>Chapter 3</strong> defines functional requirements (FR-1 to FR-10), SLAs, regulatory compliance, and risk mitigations.</li>
+<li><strong>Chapter 4</strong> walks through our 4-tier Flutter + Go + PostGIS + Python ML architecture, schemas, and APIs.</li>
+<li><strong>Chapter 5</strong> details our computational geometry, ZUPT filtering, net-new accounting, Phase 4 features, and ML decisions.</li>
+<li><strong>Chapter 6</strong> presents live UI screenshots, emulator validation, 804 Flutter + 11 Go package benchmarks, and GeoLife/economy evaluations.</li>
+<li><strong>Chapter 7</strong> provides hardware sizing, runtime manifests, and Docker/dev operational runbooks.</li>
+<li><strong>Chapter 8</strong> covers DPDP/GDPR privacy guarantees, dual-layer privacy zones, and STRIDE security controls.</li>
+<li><strong>Chapter 9 &amp; Appendices</strong> summarize outcomes, limitations, references, equations, payloads, test matrices, and Viva Q&amp;A.</li>
+</ul>
+<h3>1.7 Case Illustration: Duplicate Re-Run vs. Net-New Sovereignty</h3>
+<p>Suppose an athlete runs a $10,000\text{ m}^2$ loop around a neighborhood park on Monday, claiming $10,000\text{ m}^2$ and earning $500\text{ XP}$. If they run the exact same loop on Tuesday while their land is still intact, a naive raw-area system would award another $+10,000\text{ m}^2$ and $+500\text{ XP}$. Under Territory Runner's server-authoritative net accounting, <code>net_new = Area(new_geom) - Area(old_geom) = 0 m²</code>. The athlete still fortifies their territory's area-weighted strength and defense shield for 120 minutes, while leaderboard and league points reward genuinely new ground or rival territory conquest (<code>gained = net_new + stolen</code>).</p>
+<hr>
+<h2>CHAPTER 2: DOMAIN SURVEY AND GLOBAL BENCHMARKS</h2>
+<h3>2.1 Evolution of Mobile Activity Tracking &amp; Location Games</h3>
+<p>First-generation GPS trackers digitized stopwatches and pedometers onto smartphone maps, focusing purely on personal analytics. Later social platforms added segment leaderboards (e.g., Strava Segments), which still treated space as one-dimensional lines along roads. Meanwhile, augmented-reality games introduced spatial competition over city landmarks, but relied on discrete cell grids (S2/H3) that decoupled territory boundaries from the actual path an athlete ran.</p>
+<h3>2.2 Comparative Review of Fitness &amp; Geo-Strategy Platforms</h3>
+<p>Examining market leaders revealed two clear gaps: fitness apps lack persistent spatial ownership and live defense stakes, while location games lack real athletic kinematics (auto-pause hysteresis, ZUPT drift rejection, physiological calorie quantiles, structured training plans, and background screen-lock durability).</p>
+<h3>2.3 Server-Authoritative Spatial Concurrency Models</h3>
+<p>When multiple players modify overlapping geometries in PostgreSQL/PostGIS:</p>
+<ul>
+<li><strong>Optimistic Concurrency Control (OCC)</strong> aborts and retries transactions on version conflicts, wasting expensive PostGIS <code>ST_Difference</code> CPU cycles during peak evening runs.</li>
+<li><strong>Distributed Locks (Redis Redlock)</strong> introduce an external state system susceptible to split-brain pauses if GC halts occur without monotonic fencing tokens.</li>
+<li><strong>PostgreSQL <code>pg_advisory_xact_lock</code></strong> serializes spatial mutations inside the database kernel itself and releases automatically upon <code>COMMIT</code> or <code>ROLLBACK</code>.</li>
+</ul>
+<h3>2.4 On-Device Physiological &amp; Kinematic Modeling Approaches</h3>
+<p>Flat calorie formulas ($kcal = d \cdot M \cdot 1.036$) ignore hills, walking vs. running mechanics, and smartphone GPS jitter. Combining peer-reviewed physiological equations (ACSM 2021, Minetti 2002 slope polynomial, Mifflin-St Jeor RMR) with a monotone-constrained LightGBM quantile surrogate lets the phone deliver honest <code>[P10, P50, P90]</code> calorie estimates in microseconds with zero network dependency.</p>
+<h3>2.5 Cross-Platform Capability Matrix (Table 2.1)</h3>
+<table><thead><tr><th>Capability</th><th>Standard Trackers (Strava, Nike)</th><th>Grid GPS Games (Ingress, Turf)</th><th>Territory Runner</th></tr></thead><tbody>
+<tr><td><strong>Spatial Model</strong></td><td>Passive 1D polylines</td><td>Rigid S2 / H3 grid cells</td><td><strong>Continuous arbitrary 2D organic polygons</strong></td></tr>
+<tr><td><strong>Concurrency</strong></td><td>Independent logs</td><td>OCC retries / portal locks</td><td><strong>PostGIS <code>pg_advisory_xact_lock</code></strong></td></tr>
+<tr><td><strong>Offline Mode</strong></td><td>Records track only</td><td>Fails without signal</td><td><strong>Clipper2 preview + AES-256 Hive FIFO queue</strong></td></tr>
+<tr><td><strong>Anti-Cheat</strong></td><td>Post-hoc manual flags</td><td>Basic speed caps</td><td><strong>Server velocity recalc + cadence sanity + stillness gate</strong></td></tr>
+<tr><td><strong>Privacy</strong></td><td>Client map blur only</td><td>None</td><td><strong>Dual-layer: client GPX scrub + server WS suppression</strong></td></tr>
+<tr><td><strong>Defense</strong></td><td>None</td><td>Static portal decay</td><td><strong>120-min shield + area-weighted <code>-15%/day</code> lazy decay</strong></td></tr>
+<tr><td><strong>Aesthetic</strong></td><td>Cluttered social feed</td><td>Neon arcade glare</td><td><strong>Calm Moss (<code>#A3C586</code>) + Neutral Obsidian, zero glow</strong></td></tr>
+</tbody></table>
+<h3>2.6 Unresolved Operational Gaps in Outdoor Running Apps</h3>
+<ol>
+<li><strong>Unfair Cross-Sport Competition:</strong> Cycling at $30\text{ km/h}$ covers vastly more territory than running at $10\text{ km/h}$; duels and thresholds must segregate Walking, Running, and Cycling.</li>
+<li><strong>Visual &amp; Audio Fatigue:</strong> Neon glow shadows wash out in sunlight and drain OLED batteries, while constant spoken alerts interrupt music. Calm typography, OLED dark surfaces, and 20s-debounced non-vocal cues solve both.</li>
+<li><strong>Guilt-Driven Training Plans:</strong> Traditional fitness apps penalize missed days by breaking plans. Shame-free rolling schedules keep recreational runners consistent.</li>
+</ol>
+<h3>2.7 Spatial Geometry &amp; Storage Trade-offs (Table 2.2)</h3>
+<table><thead><tr><th>Representation / Engine</th><th>Memory / Speed</th><th>Parity &amp; Validity</th><th>Project Decision</th></tr></thead><tbody>
+<tr><td><strong>Discrete Hex Grid (H3/S2)</strong></td><td>Fast lookup</td><td>Loses organic run shape</td><td>Rejected for territory; used locally (<code>100m</code> grid) only for Exploration Fog.</td></tr>
+<tr><td><strong>Raw Planar Degrees</strong></td><td>Fast</td><td>Up to 34% area distortion</td><td>Rejected; replaced by equidistant azimuthal Shoelace &amp; PostGIS <code>::geography</code>.</td></tr>
+<tr><td><strong>Clipper2 + PostGIS (Used)</strong></td><td>$&lt; 1\text{ ms}$ client / $&lt; 50\text{ ms}$ DB</td><td>$&lt; 0.5\%$ area delta</td><td><strong>Adopted</strong> with <code>1e-13</code> collinear checks and <code>2m²</code>/<code>10m²</code> hygiene.</td></tr>
+</tbody></table>
+<hr>
+<h2>CHAPTER 3: SYSTEM OBJECTIVES, REQUIREMENTS &amp; FEASIBILITY</h2>
+<h3>3.1 Primary Architectural Targets</h3>
+<ol>
+<li><strong>Authoritative Spatial Integrity:</strong> Guarantee net-new area accounting, shield clipping before union, area-weighted strength decay, and idempotent run submission across both Go memory and PostgreSQL/PostGIS stores.</li>
+<li><strong>Offline-First &amp; Crash-Safe Client:</strong> Protect in-progress runs via encrypted Hive crash recovery, safe box quarantine (never deleting unreadable boxes), and exponential-backoff FIFO sync.</li>
+<li><strong>Calm, Accessible UI &amp; Smooth 60 FPS Rendering:</strong> Enforce single-accent design tokens, zero colored glow, 48dp touch targets, reduced-motion support, and 2.0x text-scale overflow safety.</li>
+<li><strong>Complete High-Value Athletic Suite:</strong> Deliver Saved Loops, Shame-Free Training Plans, Auto-Laps &amp; Pace Bands, Weekly Recaps, Urban Exploration Fog, and Tiered Achievements.</li>
+</ol>
+<h3>3.2 Functional Capability Matrix (FR-1 to FR-10)</h3>
+<table><thead><tr><th>Req. ID</th><th>Capability Module</th><th>Implemented Runtime Behavior</th></tr></thead><tbody>
+<tr><td><strong>FR-1</strong></td><td>Dynamic Loop &amp; Lasso</td><td>Detects self-intersections and accuracy-scaled proximity closures ($25\text{–}50\text{ m}$).</td></tr>
+<tr><td><strong>FR-2</strong></td><td>Net-New &amp; Shield Engine</td><td>Clips shielded rival land before union; computes <code>net_new + stolen</code>; updates weighted strength.</td></tr>
+<tr><td><strong>FR-3</strong></td><td>Offline Sync &amp; Recovery</td><td>Flushes fixes to <code>active_run_recovery</code>; enqueues runs to <code>unsynced_runs_v2</code> with UUID keys.</td></tr>
+<tr><td><strong>FR-4</strong></td><td>Box Quarantine Safety</td><td>Quarantines corrupted Hive boxes with in-app notice; disables Android Auto Backup.</td></tr>
+<tr><td><strong>FR-5</strong></td><td>Kinematic Anti-Cheat</td><td>Recomputes speed server-side (<code>25 km/h</code> run, <code>10</code> walk, <code>45/50</code> cycle), checks <code>is_mocked</code> &amp; cadence.</td></tr>
+<tr><td><strong>FR-6</strong></td><td>Social, Duels &amp; Crews</td><td><code>RUN-XXXXXX</code> IDs, friend requests, 24h modality-locked duels, crews (max 10), kudos &amp; moderation.</td></tr>
+<tr><td><strong>FR-7</strong></td><td>Saved Loops &amp; Plans</td><td>Off-route <code>40 m</code> alert, equirectangular progress (<code>F1</code>), zero-shame 5K/Pace Builder plans (<code>F2</code>).</td></tr>
+<tr><td><strong>FR-8</strong></td><td>Auto-Laps &amp; Weekly Recap</td><td><code>1000 m</code> splits + 20s-debounced pace band cues (<code>F3</code>), local 7-day recap card (<code>F4</code>).</td></tr>
+<tr><td><strong>FR-9</strong></td><td>Exploration &amp; Badges</td><td><code>100 m</code> local fog grid with privacy scrubbing (<code>F5</code>), Bronze–Platinum wardrobe badges (<code>F6</code>).</td></tr>
+<tr><td><strong>FR-10</strong></td><td>Dual-Layer Privacy</td><td>Scrubs GPX/feed tracks inside <code>50–2000 m</code> zones; suppresses WebSocket radar inside zones.</td></tr>
+</tbody></table>
+<h3>3.3 Non-Functional Benchmarks &amp; Fault-Tolerance SLAs (Table 3.2)</h3>
+<table><thead><tr><th>SLA ID</th><th>Attribute</th><th>Verification Standard &amp; Engineering Target</th></tr></thead><tbody>
+<tr><td><strong>NFR-1</strong></td><td>Frame Smoothness</td><td>Eliminated per-frame <code>BackdropFilter</code> blurs; RDP path decimation cuts mini-map vertices $&gt; 95\%$.</td></tr>
+<tr><td><strong>NFR-2</strong></td><td>Dart-Go Parity</td><td><code>&lt; 0.5%</code> area divergence across 17 shared golden fixtures in <code>test_fixtures/</code>.</td></tr>
+<tr><td><strong>NFR-3</strong></td><td>Static Cleanliness</td><td><code>flutter analyze --fatal-warnings</code> 0 issues; <code>deprecated_member_use: ignore</code> removed; <code>go vet</code> clean.</td></tr>
+<tr><td><strong>NFR-4</strong></td><td>Accessibility</td><td>Minimum <code>48dp</code> targets, <code>Semantics</code> labels, WCAG AA/AAA contrast, zero overflow at <code>2.0x</code> text scale.</td></tr>
+<tr><td><strong>NFR-5</strong></td><td>Local Privacy</td><td>Height, weight, age, calories, steps, avatar, and exploration grid never leave device storage.</td></tr>
+<tr><td><strong>NFR-6</strong></td><td>Network Backoff</td><td>Exponential retry <code>2s -&gt; 60s</code> with $\pm 25\%$ jitter; immediate halt on HTTP <code>4xx</code> (<code>rejected_runs_v1</code>).</td></tr>
+<tr><td><strong>NFR-7</strong></td><td>Build Readiness</td><td>Android <code>targetSdk 36</code>, <code>FOREGROUND_SERVICE_LOCATION</code>, R8 minification + resource shrinking.</td></tr>
+<tr><td><strong>NFR-8</strong></td><td>Resource Hygiene</td><td>Zero leaked <code>TextEditingController</code>s, cancelled FCM stream listeners, bounded WS hub caches.</td></tr>
+</tbody></table>
+<h3>3.4 Regulatory Context, Privacy &amp; Store Compliance</h3>
+<p>Territory Runner complies with India's Digital Personal Data Protection (DPDP) Act and GDPR principles: optional body profile metrics remain strictly on-device, friend activity feed sharing (<code>share_runs_with_friends</code>) defaults to <code>OFF</code>, <code>DELETE /v1/me</code> cascades account erasure, and Android <code>android:allowBackup=&quot;false&quot;</code> prevents unkeyed Hive box restoration. OpenStreetMap tile usage enforces custom User-Agent headers (<code>com.territoryrunner.app</code>) and 7-day disk TTLs.</p>
+<h3>3.5 Engineering Feasibility &amp; Risk Mitigation Register (Table 3.3)</h3>
+<table><thead><tr><th>Risk</th><th>Observed Failure Mode</th><th>Severity</th><th>Codebase Fix Implemented</th></tr></thead><tbody>
+<tr><td><strong>R-1</strong></td><td>Re-running own loop inflated XP/rank</td><td>Critical</td><td>Server net-new delta (<code>Area(new) - Area(old)</code>) + leaderboard ranks by owned <code>area_sqm</code>.</td></tr>
+<tr><td><strong>R-2</strong></td><td>Unclipped shielded rival caused double ownership</td><td>Critical</td><td><code>ST_Difference</code> subtracts shielded rival polygons before player <code>ST_Union</code>.</td></tr>
+<tr><td><strong>R-3</strong></td><td>Corrupted Hive box deleted user run logs</td><td>Critical</td><td>Replaced <code>deleteBoxFromDisk</code> with <code>BoxQuarantineService</code> backup + UI notice.</td></tr>
+<tr><td><strong>R-4</strong></td><td><code>BackdropFilter</code> blur caused raster jank</td><td>High</td><td>Replaced <code>sigmaX/Y: 20</code> blur in <code>main.dart</code> &amp; <code>run_hud.dart</code> with <code>RepaintBoundary</code> surfaces.</td></tr>
+<tr><td><strong>R-5</strong></td><td>Urban traffic overlap in ML anti-cheat</td><td>High</td><td>Rejected black-box ML on backend; retained deterministic physics (<code>0%</code> false bans on runs).</td></tr>
+</tbody></table>
+<h3>3.6 Stakeholder Workflows &amp; Role-Based Capabilities (Table 3.4)</h3>
+<table><thead><tr><th>Role</th><th>Primary Surface</th><th>Core Action</th><th>Delivered Output</th></tr></thead><tbody>
+<tr><td><strong>Everyday Runner</strong></td><td>Home &amp; Map HUD</td><td>Starts run, follows 5K/Pace plan, closes loop</td><td>Optimistic territory, auto-laps, calorie <code>[P10, P90]</code>.</td></tr>
+<tr><td><strong>Competitive Athlete</strong></td><td>Profile / League / Duels</td><td>Challenges friends (<code>RUN-XXXXXX</code>), defends weak turf</td><td>24h modality-locked duels, Monday UTC league tiers.</td></tr>
+<tr><td><strong>Privacy-Conscious User</strong></td><td>Settings &amp; Privacy Zones</td><td>Sets <code>50–2000 m</code> home/work exclusion circles</td><td>Redacted GPX/feed geometry, suppressed live radar.</td></tr>
+<tr><td><strong>Developer / Reviewer</strong></td><td>CLI &amp; Golden Suite</td><td>Runs <code>flutter test</code>, <code>go test</code>, and Demo Mode pacer</td><td>804 Flutter + 11 Go package passes, <code>0</code> leaks.</td></tr>
+</tbody></table>
+<hr>
+<h2>CHAPTER 4: MULTI-TIER ARCHITECTURE &amp; TECHNOLOGY STACK</h2>
+<h3>4.1 Decoupled Four-Tier Application Topology</h3>
+<p>Territory Runner separates mobile responsiveness from authoritative spatial consensus across four cleanly bounded tiers:</p>
+<ol>
+<li><strong>Tier 1 — Flutter Mobile Client (<code>lib/</code>):</strong> 13 feature modules (<code>auth</code>, <code>coach</code>, <code>gallery</code>, <code>gameplay</code>, <code>history</code>, <code>home</code>, <code>map</code>, <code>onboarding</code>, <code>profile</code>, <code>routing</code>, <code>security</code>, <code>social</code>, <code>training</code>), <code>Provider</code> state controllers, <code>Clipper2</code> local geometry preview, <code>flutter_map</code> OpenStreetMap viewport, and pure-Dart ML tree/weight inference.</li>
+<li><strong>Tier 2 — Go Authoritative API &amp; WebSocket Gateway (<code>backend/</code>):</strong> Chi v5 HTTP router, token-bucket rate limiters, Firebase RS256 JWT verifier, kinematic anti-cheat engine, Gemini 2.5 Flash AI coach proxy, and <code>singleflight</code>-coalesced WebSocket hub.</li>
+<li><strong>Tier 3 — Spatial Persistence (<code>PostgreSQL 16 + PostGIS 3.4</code> &amp; Hermetic Memory Store):</strong> 18 versioned SQL migration pairs (<code>000001</code>–<code>000018</code>), GiST spatial indexes, and <code>pg_advisory_xact_lock</code> transaction serialization, mirrored by an in-memory store for zero-Docker local development.</li>
+<li><strong>Tier 4 — Offline ML Training &amp; Parity Verification (<code>ml/</code>, <code>test_fixtures/</code>):</strong> Python 3.14 LightGBM &amp; PyTorch CUDA pipelines running on RTX 5070 hardware, exporting SHA-256-verified JSON models and 17 golden parity datasets.</li>
+</ol>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│                    TERRITORY RUNNER 4-TIER ARCHITECTURE                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│ [Tier 1: Flutter Client]  MapScreen / RunHud / Home / Profile           │
+│   └─ Clipper2 Preview | ZUPT+Kalman | Hive AES-256 | Pure-Dart ML       │
+│                             ▲  HTTPS REST + WSS  ▼                      │
+│ [Tier 2: Go Backend :8080] Chi Router | RS256 Auth | Anti-Cheat         │
+│   └─ pg_advisory_xact_lock | WS Singleflight Hub | FCM v1 | Gemini      │
+│                             ▲    pgx/v5 TCP     ▼                       │
+│ [Tier 3: Spatial DB]       PostgreSQL 16 + PostGIS 3.4 (GiST Indexes)   │
+│   └─ Fallback: Hermetic In-Memory Store (ENV=development)               │
+│                             ▲  Offline Export   ▼                       │
+│ [Tier 4: Python ML]        LightGBM Calorie Surrogate + PyTorch RTX5070 │
+└─────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p><em>Figure 4.1: Decoupled 4-Tier Territory Runner System Architecture &amp; Data Flow.</em></p>
+<h3>4.2 Verified Production Technology Stack (Table 4.1)</h3>
+<table><thead><tr><th>Layer</th><th>Technology / Library</th><th>Version</th><th>Verified Project Responsibility</th></tr></thead><tbody>
+<tr><td><strong>Mobile UI</strong></td><td>Flutter + Dart</td><td>3.47.3 / 3.13.3</td><td>Cross-platform UI, custom painters, 60 FPS HUD, <code>RepaintBoundary</code>.</td></tr>
+<tr><td><strong>State &amp; Map</strong></td><td>Provider + flutter_map + latlong2</td><td>6.1.5 / 8.3.2 / 0.10.1</td><td>Reactive <code>MapRunController</code>, OSM/CARTO tile rendering.</td></tr>
+<tr><td><strong>Client Geo</strong></td><td>clipper2 + maps_toolkit</td><td>0.0.3 / 3.1.0</td><td>Polygon union/difference preview, geodesic distance &amp; area.</td></tr>
+<tr><td><strong>Local Storage</strong></td><td>Hive + flutter_secure_storage</td><td>2.2.3 / 1.1.0</td><td>AES-256 encrypted crash recovery, FIFO sync queue, quarantine.</td></tr>
+<tr><td><strong>Backend API</strong></td><td>Go + Chi v5 + gorilla/websocket</td><td>1.26.0 / 5.5.0 / 1.5.4</td><td>Authoritative REST handlers, rate limiting, WS presence hub.</td></tr>
+<tr><td><strong>Spatial DB</strong></td><td>PostgreSQL + PostGIS + pgx/v5</td><td>16 / 3.4 / 5.11.0</td><td><code>ST_Union</code>, <code>ST_Difference</code>, <code>ST_MakeValid</code>, <code>pg_advisory_xact_lock</code>.</td></tr>
+<tr><td><strong>Auth &amp; Push</strong></td><td>Firebase Auth RS256 + FCM v1</td><td>Custom Go RSA/SHA256</td><td>Zero-SDK Google cert verification &amp; 5s-timeout async push alerts.</td></tr>
+<tr><td><strong>ML Pipeline</strong></td><td>Python + PyTorch + LightGBM</td><td>3.14.6 / 2.11+cu128</td><td>RTX 5070 GPU training &amp; SHA-256 JSON tree/weight exports.</td></tr>
+</tbody></table>
+<h3>4.3 End-to-End Run Conquest &amp; Sync Sequence</h3>
+<ol>
+<li>Athlete starts a run $\rightarrow$ Android <code>FOREGROUND_SERVICE_LOCATION</code> + <code>wakelock_plus</code> lock GNSS stream; fixes flush to <code>active_run_recovery</code>.</li>
+<li>Crossing an earlier trail triggers lasso snapping or dynamic closure $\rightarrow$ local Clipper2 computes optimistic polygon preview immediately.</li>
+<li>Athlete holds Finish (<code>1400 ms</code> accidental-tap guard) $\rightarrow$ run is persisted into <code>unsynced_runs_v2</code> with an idempotent UUID key.</li>
+<li><code>SyncQueueService</code> sends <code>POST /v1/runs</code> $\rightarrow$ Go verifies Firebase RS256 JWT, runs kinematic anti-cheat, acquires <code>pg_advisory_xact_lock</code>, clips shielded rivals, unions net-new area, updates area-weighted strength, and commits.</li>
+<li>Client dequeues the run, reconciles area if a rival claimed overlapping ground first, and dispatches async FCM push + WebSocket <code>territory_under_attack</code> alerts.</li>
+</ol>
+<pre><code>Athlete -&gt; GPS/Hive Recovery -&gt; Clipper2 Preview -&gt; Hold-to-Finish (1400ms)
+   -&gt; Hive FIFO Queue -&gt; POST /v1/runs -&gt; Go Anti-Cheat -&gt; pg_advisory_xact_lock
+   -&gt; PostGIS Clip Shields &amp; Union -&gt; HTTP 201 -&gt; Async FCM + WS Broadcast</code></pre>
+<p><em>Figure 4.2: End-to-End Run Conquest, Advisory Lock &amp; Async Push Lifecycle.</em></p>
+<h3>4.4 Spatial Database Schema &amp; 18 PostGIS Migrations (Table 4.2)</h3>
+<table><thead><tr><th>Table</th><th>Primary / Foreign Keys</th><th>Spatial &amp; Domain Columns</th><th>Key Constraints / Indexes</th></tr></thead><tbody>
+<tr><td><strong><code>users</code></strong></td><td><code>id</code> (UUID PK)</td><td><code>runner_code</code>, <code>display_name</code>, <code>faction</code>, <code>xp</code>, <code>share_runs_with_friends</code></td><td><code>UNIQUE(runner_code)</code> (<code>RUN-XXXXXX</code>).</td></tr>
+<tr><td><strong><code>territories</code></strong></td><td><code>id</code> (UUID PK), <code>owner_id</code> (FK)</td><td><code>geom</code> (MultiPolygon 4326), <code>area_sqm</code>, <code>strength</code>, <code>cooldown_until</code></td><td><code>GIST(geom)</code>, <code>last_decayed_at</code>.</td></tr>
+<tr><td><strong><code>runs</code></strong></td><td><code>id</code> (UUID PK), <code>user_id</code> (FK)</td><td><code>idempotency_key</code>, <code>area_claimed</code>, <code>area_stolen</code>, <code>distance_m</code>, <code>status</code></td><td><code>UNIQUE(user_id, idempotency_key)</code>.</td></tr>
+<tr><td><strong><code>duels</code></strong></td><td><code>id</code> (UUID PK), <code>challenger_id</code>, <code>opponent_id</code></td><td><code>metric</code>, <code>target_value</code>, <code>xp_stake</code>, <code>activity_type</code>, <code>expires_at</code></td><td><code>uq_duels_active_pair</code>, <code>chk_duels_no_self</code>.</td></tr>
+<tr><td><strong><code>privacy_zones</code></strong></td><td><code>id</code> (UUID PK), <code>user_id</code> (FK)</td><td><code>center_lat</code>, <code>center_lon</code>, <code>radius_m</code> (<code>50–2000m</code>)</td><td>Cascade delete on <code>DELETE /v1/me</code>.</td></tr>
+<tr><td><strong><code>crews</code> / <code>feed_kudos</code></strong></td><td><code>crew_id</code>, <code>run_id</code></td><td><code>target_area_sqm</code>, <code>reaction</code> (<code>kudos/clap/fire/strong</code>)</td><td><code>UNIQUE(run_id, user_id)</code> on kudos.</td></tr>
+</tbody></table>
+<h3>4.5 RESTful &amp; WebSocket Endpoint Contracts (Table 4.3)</h3>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th><th>Security / Guard</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td><code>/healthz</code>, <code>/readyz</code>, <code>/metrics</code></td><td>Liveness, DB readiness &amp; runtime metrics</td><td>Optional <code>METRICS_TOKEN</code>.</td></tr>
+<tr><td><code>GET</code></td><td><code>/v1/ws</code></td><td>Live viewport cells, presence &amp; attack alerts</td><td>Bearer JWT / Dev mode.</td></tr>
+<tr><td><code>POST</code></td><td><code>/v1/runs</code></td><td>Submit run coordinates &amp; motion windows</td><td>Rate-limited, idempotent, anti-cheat.</td></tr>
+<tr><td><code>GET</code></td><td><code>/v1/territories</code></td><td>Bounding-box active territories (<code>strength &gt; 0</code>)</td><td>Lazy decay evaluated on read.</td></tr>
+<tr><td><code>PUT</code></td><td><code>/v1/me/faction</code></td><td>Update team name (Unicode NFKC normalized)</td><td>3 changes / 24h rate limit.</td></tr>
+<tr><td><code>PUT</code></td><td><code>/v1/me/privacy-zones</code></td><td>Configure <code>50–2000 m</code> exclusion circles</td><td>Redacts feed &amp; suppresses WS radar.</td></tr>
+<tr><td><code>POST</code></td><td><code>/v1/runs/{id}/coach</code></td><td>Post-run AI debrief (Gemini 2.5 Flash / fallback)</td><td>Server-isolated API key.</td></tr>
+<tr><td><code>POST/PUT</code></td><td><code>/v1/friends/*</code>, <code>/v1/duels/*</code></td><td>Friend requests, 24h duels, crews &amp; moderation</td><td>Symmetric blocks &amp; anti-abuse bounds.</td></tr>
+</tbody></table>
+<h3>4.6 Network Resilience, Exponential Backoff &amp; Offline Failover</h3>
+<p><code>SyncQueueService</code> flushes pending runs on run completion, app foregrounding, and periodic connectivity checks using exponential backoff starting at <code>2s</code>, doubling up to <code>60s</code> with $\pm 25\%$ jitter. Permanent <code>4xx</code> rejections (<code>422 ANOMALY_REJECTED</code>, <code>400 INVALID_LOOP</code>) halt retries immediately and move the payload to <code>rejected_runs_v1</code> so battery and data are never wasted.</p>
+<h3>4.7 Encrypted Hive Storage &amp; Safe Box Quarantine (<code>T6</code>)</h3>
+<p>All sensitive local boxes (<code>active_run_recovery</code>, <code>unsynced_runs_v2</code>, <code>rejected_runs_v1</code>, <code>run_logs</code>) use <code>HiveAesCipher</code> with a 256-bit key stored in hardware KeyStore/Keychain via <code>flutter_secure_storage</code>. Previously, corrupted box open errors called <code>Hive.deleteBoxFromDisk</code>, risking permanent workout loss. Phase 1 replaced every destructive call with <code>BoxQuarantineService</code>, which moves unreadable <code>.hive</code>/<code>.lock</code> files to a timestamped quarantine directory, logs once via <code>AppLogger</code>, surfaces a calm recovery notice, and keeps the app running. <code>AndroidManifest.xml</code> explicitly sets <code>android:allowBackup=&quot;false&quot;</code> so OS cloud restores cannot desynchronize box files from KeyStore keys.</p>
+<h3>4.8 Real-Time WebSocket Hub with Singleflight Coalescing</h3>
+<p>In <code>backend/internal/ws/hub.go</code>, presence broadcasts take a fast read-lock snapshot of connected clients and release <code>hub.mu.RUnlock()</code> before querying database friendships. Concurrent cache misses for the same sender coalesce via <code>golang.org/x/sync/singleflight</code>, firing one DB lookup instead of $N$ redundant queries, and <code>InvalidateFriends(userA, userB)</code> evicts stale caches immediately on friend accept/remove.</p>
+<h3>4.9 Entity-Relationship Cardinality &amp; Cascade Lifecycle</h3>
+<p><code>users</code> owns 1:N <code>territories</code>, 1:N <code>runs</code>, 1:N <code>privacy_zones</code>, and 1:N <code>device_tokens</code>. Executing <code>DELETE /v1/me</code> cascades cleanly across all spatial rows, ensuring complete user data erasure.</p>
+<hr>
+<h2>CHAPTER 5: COMPUTATIONAL GEOMETRY, BIOMECHANICS &amp; AI/ML</h2>
+<h3>5.1 Geodesic Shoelace Area vs. PostGIS Geography Parity</h3>
+<p>Computing spherical ellipsoidal trigonometry on mobile UI threads at 60 FPS causes frame drops. Instead, Flutter projects polygon vertices onto an equidistant azimuthal tangent plane centered at the loop centroid:</p>
+<div class="eq">x_i = R \cdot (\lambda_i - \lambda_0) \cdot \cos\left(\frac{\phi_i + \phi_0}{2}\right), \quad y_i = R \cdot (\phi_i - \phi_0)</div>
+<div class="eq">A = \frac{1}{2} \left| \sum_{i=0}^{n-1} (x_i y_{i+1} - x_{i+1} y_i) \right|</div>
+<p>Tested across 17 shared golden fixtures (<code>test_fixtures/</code>), client Shoelace/Clipper2 and server PostGIS <code>ST_Area(geom::geography)</code> agree within $&lt; 0.5\%$ error.</p>
+<h3>5.2 Dynamic GPS-Scaled Loop Closure &amp; Lasso Snapping</h3>
+<p>When consecutive segment $\overline{P_{n-1}P_n}$ crosses an earlier segment $\overline{P_j P_{j+1}}$, 2D cross-product intersection extracts exact point $\mathbf{P}_{\text{int}}$ and forms closed loop $[\mathbf{P}_{\text{int}}, P_{j+1}, \dots, P_{n-1}, \mathbf{P}_{\text{int}}]$, keeping earlier points as a trailing path so athletes can chain multiple loops in one run. If no direct crossing occurs, proximity scanning uses accuracy-scaled dynamic closure:</p>
+<div class="eq">R_{\text{eff}} = \text{clamp}\left(25.0\text{ m},\ 50.0\text{ m},\ 35.0 + (\text{Accuracy}_m - 10.0) \times 0.4\right)</div>
+<table><thead><tr><th>Parameter</th><th>Walking</th><th>Running</th><th>Cycling</th></tr></thead><tbody>
+<tr><td><strong>Min Enclosed Area / Perimeter</strong></td><td>$100\text{ m}^2$ / $40\text{ m}$</td><td>$200\text{ m}^2$ / $60\text{ m}$</td><td>$1,000\text{ m}^2$ / $150\text{ m}$</td></tr>
+<tr><td><strong>Max Speed Ceiling</strong></td><td>$10.0\text{ km/h}$</td><td>$25.0\text{ km/h}$</td><td>$45.0\text{–}50.0\text{ km/h}$</td></tr>
+<tr><td><strong>Min XP Capture Floor</strong></td><td>$25.0\text{ m}^2$</td><td>$25.0\text{ m}^2$</td><td>$25.0\text{ m}^2$</td></tr>
+</tbody></table>
+<p><em>Table 5.1: Tri-Modality Athletic Thresholds &amp; Speed Ceilings.</em></p>
+<h3>5.3 Net-New Area Accounting, Shield Clipping &amp; Weighted Decay</h3>
+<p>Phase 1 (<code>T1</code>–<code>T4</code>) established strict spatial fairness across Go memory, Postgres, and Dart preview:</p>
+<ul>
+<li><strong>Shield Clipping Before Union:</strong> Overlapping rival territories with <code>cooldown_until &gt; NOW()</code> (120-minute shield) are subtracted via <code>ST_Difference</code> <em>before</em> unioning into the attacker's polygon—eliminating double ownership.</li>
+<li><strong>Net-New + Stolen Accounting:</strong></li>
+</ul>
+<div class="eq">\text{net\_new} = \text{Area}(\text{new\_geom}) - \text{Area}(\text{old\_geom}), \quad \text{gained} = \text{net\_new} + \text{stolen}</div>
+<p>XP (<code>max(5, round(gained / 20))</code>, capped at <code>10,000 XP/day</code>) is awarded only when <code>gained &gt;= 25 m²</code>. All-time leaderboards rank by current owned <code>territories.area_sqm</code>.</p>
+<ul>
+<li><strong>Area-Weighted Strength:</strong> Running over a corner of your own territory no longer resets the entire territory to 100%:</li>
+</ul>
+<div class="eq">\text{Strength}_{\text{new}} = \frac{\text{Strength}_{\text{old}} \cdot A_{\text{undisturbed}} + 100 \cdot (A_{\text{defended}} + A_{\text{new}})}{A_{\text{total}}}</div>
+<p>Decay stays $-15.0$ points/day lazily on read, with a 72-hour grace period at $0\%$.</p>
+<h3>5.4 Signal Hygiene: ZUPT, 2D Kalman Filter &amp; Auto-Pause Hysteresis</h3>
+<p>Raw coordinates pass through a 2D Cartesian Kalman filter ($R = \max(4.0, \sigma_{\text{acc}}^2)$) and a Zero-Velocity Update (ZUPT) gate (<code>smoothedSpeedKmh &lt; 1.2 km/h</code> freezes distance accumulation, cutting stationary drift from $+728\text{ m}$ to $0.0\text{ m}$). Signal dropouts $&gt; 15\text{ s}$ segment the buffer without hallucinating lines through buildings. <code>AutoPauseEngine</code> uses hysteresis (<code>&lt; 2.5 km/h</code> for 3s pauses; <code>&gt;= 3.0 km/h</code> resumes) plus a 10s startup grace gate so athletes aren't paused at the starting curb.</p>
+<h3>5.5 Phase 4 High-Value Features (F1–F6)</h3>
+<table><thead><tr><th>Feature</th><th>Authority &amp; Storage</th><th>Core Engineering &amp; Algorithm</th></tr></thead><tbody>
+<tr><td><strong>F1: Saved Loops</strong></td><td>Local Hive (<code>saved_loops</code>)</td><td>Equirectangular planar projection, <code>40.0 m</code> off-route alert, $\ge 95\%$ completion best time.</td></tr>
+<tr><td><strong>F2: Training Plans</strong></td><td>Local Hive (<code>user_plan_enrollments</code>)</td><td>8-week <em>Run/Walk to 5K</em> (24 sessions) &amp; 4-week <em>Pace Builder</em> (12 sessions), zero-shame rollover.</td></tr>
+<tr><td><strong>F3: Auto-Laps &amp; Pace</strong></td><td>Local <code>AutoLapService</code></td><td><code>1,000 m</code> / <code>1,609 m</code> splits, $\pm 10\text{ s/km}$ band, 20s-debounced non-vocal tone + haptic cues.</td></tr>
+<tr><td><strong>F4: Weekly Recap</strong></td><td>Local <code>WeeklyRecapService</code></td><td>Rolling Mon–Sun summary of non-simulated runs, week-over-week deltas, 0 coordinate leaks.</td></tr>
+<tr><td><strong>F5: Exploration Fog</strong></td><td>Local Hive (<code>exploration_cells</code>)</td><td>$\approx 100\text{ m} \times 100\text{ m}$ grid (<code>0.0009°</code>), <code>30 m</code> gap interpolation, privacy-zone scrubbed.</td></tr>
+<tr><td><strong>F6: Tiered Badges</strong></td><td>Local <code>TieredAchievementService</code></td><td>Bronze $\rightarrow$ Silver $\rightarrow$ Gold $\rightarrow$ Platinum milestones unlocking cosmetic avatar wardrobe gear.</td></tr>
+</tbody></table>
+<p><em>Table 5.2: Phase 4 High-Value Feature Mechanics (F1–F6).</em></p>
+<h3>5.6 Conditional ML Philosophy &amp; GPU Hardware Verification</h3>
+<p>In Phase 5 (<code>docs/ML_DECISION.md</code>), ML was deployed <strong>only where closed-form rules fail under sensor noise</strong>, verified on an <strong>ASUS TUF Gaming A16 (NVIDIA GeForce RTX 5070 Laptop GPU, 8,151 MiB VRAM, CUDA 13.5, PyTorch 2.11.0+cu128)</strong>.</p>
+<table><thead><tr><th>Domain</th><th>Decision</th><th>Rationale</th></tr></thead><tbody>
+<tr><td><strong>Calorie Burn Estimation</strong></td><td><strong>Adopted (LightGBM Quantiles)</strong></td><td>Absorbs GPS Doppler/altitude jitter; monotone <code>[1,1,1,0,1]</code>; <code>0.764 kcal/min</code> MAE vs <code>3.518</code> flat baseline.</td></tr>
+<tr><td><strong>Tactical Guardian &amp; Pacing</strong></td><td><strong>Adopted (PyTorch Residual Net)</strong></td><td>72,710-param multi-task net trained in <code>88.46s</code> on RTX 5070; adapts sprint targets &amp; crate detours.</td></tr>
+<tr><td><strong>GPS Anti-Cheat</strong></td><td><strong>Rejected ML (Physics Kept)</strong></td><td>GeoLife LOUO-CV showed <code>1.21%</code> FPR on walkers/cyclists in urban traffic—unacceptable false bans.</td></tr>
+<tr><td><strong>Territory Geometry</strong></td><td><strong>Rejected ML (PostGIS/Clipper2)</strong></td><td>Authoritative boolean geometry requires exact topological validity and <code>1e-7</code> degree determinism.</td></tr>
+</tbody></table>
+<p><em>Table 5.3: Conditional ML Decision Matrix.</em></p>
+<h3>5.7 Calorie Surrogate Quantile Regressor &amp; Tactical Guardian Net</h3>
+<ul>
+<li><strong>Calorie Surrogate (<code>ml/calories/train_calorie_surrogate.py</code>):</strong> Trained on 120,000 stratified physiological samples (ACSM + Minetti + Mifflin-St Jeor under realistic sensor noise). Achieves <strong>$0.764\text{ kcal/min}$ MAE</strong> ($78.3\%$ error reduction over flat baseline) and <strong>$83.35\%$ empirical <code>[P10, P90]</code> coverage</strong>, verified on startup with SHA-256 <code>d00dfa74...</code>.</li>
+<li><strong>Tactical Guardian Net (<code>ml/tactical_ai/train_tactical_guardian_net.py</code>):</strong> Trained 100 epochs on 100,000 samples in <strong>88.46 s</strong> on RTX 5070 (<code>val_loss = 0.00001</code>), achieving <code>0.0043 m/s</code> sprint pace MAE and <code>0.0002</code> ghost quantile multiplier MAE (<code>SHA-256: 02a828d0...</code>).</li>
+</ul>
+<h3>5.8 Why Black-Box Anti-Cheat ML Was Rejected in Production</h3>
+<p>Evaluated across <strong>311,383 real-world windows from 61 users</strong> in Microsoft GeoLife (<code>ml/reports/eval.md</code>), LightGBM reached <code>0.9456</code> PR-AUC and caught <code>92.80%</code> of trains, yet stop-and-go urban buses (<code>31.04%</code> recall) overlapped with cycling/running kinematics, while synthetic offset-replay spoofs bypassed ML (<code>0%–48%</code>). Therefore, the Go backend enforces deterministic physical ceilings ($25\text{ km/h}$ run, $50\text{ m/s}$ teleport, <code>is_mocked</code>, motion window sanity) with zero false-positive bans on rule-compliant athletes.</p>
+<h3>5.9 Geometry Hygiene, Collinear Overlap &amp; Thinness Guards</h3>
+<p><code>backend/internal/geo/intersection.go</code> uses <code>1e-13</code> collinear overlap detection (<code>T5</code>) to trim out-and-back spurs, rejects thin slivers with isoperimetric quotient $4\pi A / P^2 &lt; 0.02$ (<code>&quot;Loop too thin&quot;</code>), cleans fragments $&lt; 2\text{ m}^2$, fills tiny holes $&lt; 10\text{ m}^2$, and passes property-style invariants (<code>area(union) &gt;= max(A, B)</code>).</p>
+<hr>
+<h2>CHAPTER 6: VISUALIZATION, CASE STUDIES &amp; BENCHMARKS</h2>
+<h3>6.1 Evaluation Environment &amp; Client Hardware Matrix</h3>
+<p>Verification spanned three real environments:</p>
+<ul>
+<li><strong>Workstation &amp; GPU:</strong> ASUS TUF A16, NVIDIA GeForce RTX 5070 Laptop GPU (8,151 MiB), Python 3.14.6, Flutter 3.47.3 / Dart 3.13.3, Go 1.26.0.</li>
+<li><strong>Physical Android Phone:</strong> Samsung <code>SM G990B2</code> (Android 16, API 36) over wireless ADB (<code>192.168.1.5:33473</code>).</li>
+<li><strong>Android Emulator:</strong> <code>emulator-5554</code> (<code>sdk gphone16k x86 64</code>, Android 17, API 37) connected via <code>adb reverse tcp:8081 tcp:8081</code> to the Go dev server.</li>
+</ul>
+<h3>6.2 Calm Moss &amp; Neutral Obsidian Design System</h3>
+<p>Phase 3 (<code>docs/DESIGN.md</code>) unified the UI around <strong>one accent</strong> (Calm Moss <code>#A3C586</code> dark / <code>#46663A</code> light) on Neutral Obsidian (<code>#0D0F11</code>), stripped all 18 instances of colored/blurred glow shadows, tokenized ~277 inline <code>fontSize</code> values into <code>AppText</code> and <code>AppSpacing</code>, and enforced <code>48dp</code> targets.</p>
+<table><thead><tr><th>Home Dashboard</th><th>Map &amp; Territory Defense</th><th>Live Athletic HUD</th><th>Tools &amp; Calibration</th></tr></thead><tbody>
+<tr><td><img src="../assets/home_screen.png" width="180" /></td><td><img src="../assets/map_screen.png" width="180" /></td><td><img src="../assets/live_run.png" width="180" /></td><td><img src="../assets/tools_sheet.png" width="180" /></td></tr>
+</tbody></table>
+<p><em>Figures 6.1–6.4: Verified Application Screens in Calm Moss &amp; Neutral Obsidian.</em></p>
+<h3>6.3 Performance Smoothness Engineering (Phase 2 &amp; UI Polish)</h3>
+<ol>
+<li><strong>Ramer-Douglas-Peucker Path Decimation (<code>path_decimator.dart</code>):</strong> Reduces mini-map polygon vertex counts by $&gt; 95\%$ before canvas painting.</li>
+<li><strong>Timer &amp; Ticker Isolation:</strong> Replaced 1-second full-screen <code>setState</code> timers with <code>ValueNotifier&lt;int&gt;</code> and paused off-screen tab tickers via <code>TickerMode</code>.</li>
+<li><strong>Eliminated <code>BackdropFilter</code> Blur Jank:</strong> Removed <code>ImageFilter.blur(sigmaX: 20, sigmaY: 20)</code> from the persistent bottom navigation bar (<code>main.dart</code>) and live <code>RunHud</code> (<code>run_hud.dart</code>), eliminating per-frame <code>saveLayer</code> GPU raster stalls over scrolling feeds and OpenStreetMap tiles.</li>
+<li><strong>Slow &amp; Smooth Opening Reveal:</strong> Extended <code>AppIntroGate</code> (<code>app_intro_animation.dart</code>) from <code>590ms</code> to <code>2200ms</code> with smooth <code>Curves.easeInOutCubic</code> loop drawing and <code>Curves.easeOutCubic</code> crest/typography reveal (while preserving instant tap-to-skip and reduced-motion bypass).</li>
+<li><strong>Onboarding Painter &amp; Tab Polish:</strong> Fixed <code>shouldRepaint</code> in <code>onboarding_screen.dart</code> to check <code>oldDelegate.progress != progress</code>, wrapped Home dashboard cards in <code>RepaintBoundary</code>, and added <code>AnimatedSwitcher</code> transitions to <code>ProfilePage</code>.</li>
+</ol>
+<h3>6.4 Multi-Site &amp; Golden Fixture Parity Case Studies</h3>
+<p>17 golden fixtures in <code>test_fixtures/</code> (<code>golden_*.json</code>, <code>anomaly_vectors.json</code>, <code>parity_200_windows.json</code>) verify identical loop closure, lasso snapping, figure-8 rejection, collinear spur pruning, and <code>&lt; 0.5%</code> area agreement across Dart and Go.</p>
+<h3>6.5 Measured Test Suites, Static Analysis &amp; Release Build (Table 6.1)</h3>
+<table><thead><tr><th>Verification Check</th><th>Command Executed</th><th>Observed Result</th></tr></thead><tbody>
+<tr><td><strong>Dart Formatting</strong></td><td><code>dart format --output=none --set-exit-if-changed .</code></td><td><code>Formatted 382 files (0 changed)</code></td></tr>
+<tr><td><strong>Flutter Static Analysis</strong></td><td><code>flutter analyze --fatal-warnings</code></td><td><code>No issues found!</code> (<code>deprecated_member_use</code> ignore removed)</td></tr>
+<tr><td><strong>Full Flutter Test Suite</strong></td><td><code>flutter test</code></td><td><strong>804 / 804 tests passed</strong> (<code>0</code> failed)</td></tr>
+<tr><td><strong>Go Backend Vet &amp; Tests</strong></td><td><code>cd backend; go vet ./...; go test -count=1 ./...</code></td><td><strong>11 / 11 Go packages passed</strong> (<code>0</code> vet issues)</td></tr>
+<tr><td><strong>Android Release Build</strong></td><td><code>flutter build apk --release</code></td><td>Built <code>app-release.apk</code> (<strong>72.6 MB</strong>, R8 minified)</td></tr>
+<tr><td><strong>Design &amp; Text Scale Lint</strong></td><td><code>design_system_lint_test.dart</code>, <code>text_scale_overflow_test.dart</code></td><td><strong>100% passed</strong> (zero glow, zero overflow at <code>2.0x</code>)</td></tr>
+</tbody></table>
+<h3>6.6 ML Evaluation &amp; Anti-Cheat GeoLife Benchmarks (Table 6.2)</h3>
+<table><thead><tr><th>Model (22 GPS-Only Features)</th><th>PR-AUC (95% CI)</th><th>Recall @ 1% FPR</th><th>Recall @ 5% FPR</th><th>ECE</th><th>Latency</th></tr></thead><tbody>
+<tr><td><strong>Rule Baseline</strong></td><td><code>0.9129</code></td><td><code>39.17%</code></td><td><code>53.61%</code></td><td><code>0.1285</code></td><td><code>26.2 µs</code></td></tr>
+<tr><td><strong>Logistic Regression</strong></td><td><code>0.9377</code></td><td><code>47.18%</code></td><td><code>79.37%</code></td><td><code>0.0493</code></td><td><code>24.4 µs</code></td></tr>
+<tr><td><strong>LightGBM</strong></td><td><strong><code>0.9456</code></strong></td><td><strong><code>55.36%</code></strong></td><td><strong><code>81.20%</code></strong></td><td><strong><code>0.0352</code></strong></td><td><code>8.9 µs</code></td></tr>
+<tr><td><strong>1D-CNN + GRU</strong></td><td><code>0.9361</code></td><td><code>52.85%</code></td><td><code>79.14%</code></td><td><code>0.0378</code></td><td><strong><code>4.3 µs</code></strong></td></tr>
+</tbody></table>
+<table><thead><tr><th>PR Curves (LOUO-CV)</th><th>Calibration Reliability</th><th>Confusion Matrices</th></tr></thead><tbody>
+<tr><td><img src="../../ml/reports/figures/pr_curves.png" width="220" /></td><td><img src="../../ml/reports/figures/calibration_curves.png" width="220" /></td><td><img src="../../ml/reports/figures/confusion_matrices.png" width="220" /></td></tr>
+</tbody></table>
+<p><em>Figures 6.5–6.7: GPS-Only Anti-Cheat Diagnostic Curves (<code>ml/reports/figures/</code>).</em></p>
+<h3>6.7 Economy &amp; Balance 4-Week Simulation Results (Table 6.3)</h3>
+<table><thead><tr><th>Athlete Archetype (<code>scripts/balance_simulation.py</code>)</th><th>Week 1 Net + Stolen</th><th>Week 4 Owned Area</th><th>Week 4 Strength</th><th>Daily XP Avg</th></tr></thead><tbody>
+<tr><td><strong>Casual</strong> (2 runs/wk, 3.5 km)</td><td><code>25,750 m²</code></td><td><code>82,507 m²</code> (Lvl 6)</td><td><code>3.2%</code> (Contestable)</td><td><code>~150 XP/day</code></td></tr>
+<tr><td><strong>Daily</strong> (5 runs/wk, 6.0 km)</td><td><code>163,750 m²</code></td><td><code>541,964 m²</code> (Lvl 16)</td><td><code>0.0%</code> on edges</td><td><code>~1,100 XP/day</code></td></tr>
+<tr><td><strong>Power</strong> (7 runs/wk, 12.0 km)</td><td><code>534,000 m²</code></td><td><code>1,648,607 m²</code> (Lvl 30)</td><td><code>8.1%</code></td><td><code>~4,000 XP/day</code> (<code>&lt; 10k</code> cap)</td></tr>
+</tbody></table>
+<h3>6.8 End-to-End Athlete Workflow Verification on Android Emulator</h3>
+<p>Live testing on <code>emulator-5554</code> connected to the Go dev server (<code>:8081</code>) verified the <code>2.2s</code> smooth opening animation, guest onboarding, Home dashboard (<code>Daily quests</code>, <code>Structured Training Plans</code>, <code>Weekly summary</code>), Map &amp; Run HUD (<code>Running/Walking/Cycling</code>, <code>5 KM TARGET</code>, <code>±5m</code> GPS accuracy, <code>Landmark Citadels</code>), Run Tools sheet (<code>Virtual pacer</code>, <code>Run goals</code>, <code>Ghost runner</code>, <code>Workout plan</code>, <code>Route suggestions</code>, <code>Saved loops</code>, <code>Low-power display</code>, <code>Offline maps</code>, <code>Social &amp; duels</code>, <code>Runner loadout</code>, <code>City exploration</code>), and Profile tabs (<code>Profile</code>, <code>Teams</code>, <code>League</code>, <code>Friends</code>).</p>
+<h3>6.9 Accessibility, 2.0x Text Scaling &amp; Reduced Motion</h3>
+<p><code>test/text_scale_overflow_test.dart</code> renders 6 core views (Home, HUD, Summary, History, Splits) at <code>TextScaler.linear(2.0)</code> on a <code>390×844</code> viewport with zero <code>RenderFlex</code> overflows. <code>AppMotion.duration()</code> collapses transition durations to <code>Duration.zero</code> when <code>MediaQuery.disableAnimations</code> is active.</p>
+<hr>
+<h2>CHAPTER 7: DEPLOYMENT INFRASTRUCTURE &amp; SPECIFICATIONS</h2>
+<h3>7.1 Server Compute &amp; Spatial Database Sizing (Table 7.1)</h3>
+<table><thead><tr><th>Component</th><th>Local Dev / Lab Rig</th><th>Recommended Production Server</th></tr></thead><tbody>
+<tr><td><strong>CPU</strong></td><td>4+ Core x86_64</td><td>8–16 Core AMD EPYC / Xeon</td></tr>
+<tr><td><strong>RAM</strong></td><td>8–16 GB</td><td>32–64 GB ECC (PostGIS shared buffers)</td></tr>
+<tr><td><strong>Database</strong></td><td>Hermetic In-Memory or Docker PostGIS 16</td><td>PostgreSQL 16 + PostGIS 3.4 (Session Mode Pooler <code>:5432</code>, <code>MaxConns: 20</code>)</td></tr>
+<tr><td><strong>Backend Binary</strong></td><td><code>go run ./cmd/server</code></td><td>Multi-stage Alpine/Scratch Docker image (<code>backend/Dockerfile</code>)</td></tr>
+</tbody></table>
+<h3>7.2 Workstation, Mobile &amp; GPU Compatibility Matrix (Table 7.2)</h3>
+<table><thead><tr><th>Target</th><th>Minimum Spec</th><th>Verified Testing Environment</th></tr></thead><tbody>
+<tr><td><strong>Android Mobile</strong></td><td>Android 13+ (API 33+)</td><td>Samsung <code>SM G990B2</code> (Android 16) + <code>emulator-5554</code> (Android 17, API 37)</td></tr>
+<tr><td><strong>ML Training Rig</strong></td><td>Python 3.10+, CPU/GPU</td><td>ASUS TUF A16, <strong>NVIDIA RTX 5070 Laptop GPU (8 GB)</strong>, PyTorch 2.11+cu128</td></tr>
+<tr><td><strong>CI Pipeline</strong></td><td>GitHub Actions <code>ubuntu-latest</code></td><td>Flutter <code>3.47.3</code> pinned + Go <code>stable</code> + PostGIS integration container</td></tr>
+</tbody></table>
+<h3>7.3 Canonical Package Manifest &amp; Runtime Environment (Table 7.3)</h3>
+<table><thead><tr><th>Asset / Dependency</th><th>Format / Version</th><th>Integrity / Verification</th></tr></thead><tbody>
+<tr><td><code>calorie_trees.json</code></td><td>LightGBM JSON (<code>605 KB</code>)</td><td>SHA-256: <code>d00dfa749a3b306c6ff22a738573782b012b723f2006e4b0014a90360615da84</code></td></tr>
+<tr><td><code>tactical_guardian_weights.json</code></td><td>PyTorch Multi-Task JSON (<code>1.5 MB</code>)</td><td>SHA-256: <code>02a828d01a5a312c974b93765ce46eb5361df8e7344976796013ed8a334d3ff2</code></td></tr>
+<tr><td><code>pubspec.yaml</code></td><td>Flutter SDK <code>^3.13.2</code></td><td><code>flutter pub get</code> clean (<code>clipper2</code>, <code>flutter_map</code>, <code>hive</code>, <code>provider</code>)</td></tr>
+<tr><td><code>backend/go.mod</code></td><td>Go <code>1.26.0</code></td><td><code>go vet</code> &amp; <code>go test</code> clean (<code>chi/v5</code>, <code>pgx/v5</code>, <code>golang-migrate</code>)</td></tr>
+</tbody></table>
+<h3>7.4 Container Topology &amp; Local Operational Runbook</h3>
+<pre><code># Option A: Full Stack with PostgreSQL 16 + PostGIS 3.4
+docker compose up -d
+curl http://localhost:8080/healthz
+
+# Option B: Hermetic In-Memory Dev Store (Windows PowerShell, zero Docker)
+cd backend; $env:ENV=&quot;development&quot;; $env:AUTH_MODE=&quot;dev&quot;; go run ./cmd/server
+
+# Flutter Client on Emulator
+adb reverse tcp:8081 tcp:8081
+flutter run --dart-define=API_BASE_URL=http://localhost:8081</code></pre>
+<h3>7.5 Health Diagnostics (<code>/healthz</code>, <code>/readyz</code>, <code>/metrics</code>)</h3>
+<p><code>/healthz</code> reports liveness, <code>/readyz</code> probes active PostGIS connectivity, and <code>/metrics</code> (optionally protected by <code>METRICS_TOKEN</code>) exposes Prometheus-compatible runtime counters.</p>
+<h3>7.6 Three-Tier Offline Circuit Breaker &amp; Sync Queue Flow</h3>
+<ol>
+<li><strong>Layer 1 (On-Device Optimistic):</strong> <code>Clipper2</code> + <code>SavedLoopService</code> + <code>ExplorationService</code> + <code>CalorieModelEngine</code> execute immediately with zero network wait.</li>
+<li><strong>Layer 2 (Encrypted Persistent Queue):</strong> <code>unsynced_runs_v2</code> retries with <code>2s -&gt; 60s</code> exponential backoff + jitter.</li>
+<li><strong>Layer 3 (Permanent Rejection &amp; Quarantine):</strong> <code>4xx</code> responses move runs to <code>rejected_runs_v1</code>; unreadable Hive boxes quarantine safely via <code>BoxQuarantineService</code>.</li>
+</ol>
+<hr>
+<h2>CHAPTER 8: GOVERNANCE, PRIVACY &amp; SOCIO-ECONOMIC IMPACT</h2>
+<h3>8.1 Zero-Knowledge On-Device Biometrics (India DPDP &amp; GDPR)</h3>
+<p>Optional body weight, height, age, biological gender, step counts, calorie estimates, and avatar gear remain strictly inside local device storage (<code>SharedPreferences</code> and Hive). None of these fields are serialized in <code>POST /v1/runs</code> or server analytics.</p>
+<h3>8.2 Dual-Layer Privacy Zones &amp; Social Moderation Safeguards</h3>
+<p>Athletes configure <code>50–2000 m</code> exclusion circles around home or work. Coordinates inside active zones are scrubbed before GPX/GeoJSON export or friend feed thumbnails (<code>geo.MaskPath</code>), and the WebSocket hub suppresses live <code>runner_presence</code> packets while the athlete is inside a privacy zone. Friend sharing defaults to <code>OFF</code>, blocking dissolves friendships/duels immediately, and reports log structured moderation categories.</p>
+<h3>8.3 Explicit Simulation Isolation &amp; Fair Play Integrity</h3>
+<p>Demo Mode runs carry <code>isSimulated = true</code>, display an unambiguous HUD chip, are barred from <code>unsynced_runs_v2</code>, never hit <code>POST /v1/runs</code>, and render a <code>&quot;Demo run&quot;</code> badge in local history.</p>
+<h3>8.4 Community Fitness, Duels, Crews &amp; Weekly Leagues</h3>
+<p>Weekly leagues reset globally every Monday <code>00:00 UTC</code> into Diamond (5%), Gold (20%), Silver (35%), and Bronze (40%) tiers. Runners form cooperative Crews (max 10 members), issue 24-hour modality-locked duels (<code>0–1000 XP</code> stake), and exchange kudos (<code>kudos</code>, <code>clap</code>, <code>fire</code>, <code>strong</code>) on opt-in friend runs.</p>
+<h3>8.5 Security, Auditability &amp; Compliance Controls (Table 8.1)</h3>
+<table><thead><tr><th>STRIDE Threat</th><th>System Layer</th><th>Implemented Architectural Control</th></tr></thead><tbody>
+<tr><td><strong>Spoofing</strong></td><td>Auth / Anti-Cheat</td><td>Firebase RS256 JWT verifier + <code>is_mocked</code> flag + server velocity recalculation.</td></tr>
+<tr><td><strong>Tampering</strong></td><td>Persistence</td><td>Server-authoritative PostGIS mutations + Hive AES-256 + SHA-256 ML checksums.</td></tr>
+<tr><td><strong>Repudiation</strong></td><td>API / DB</td><td>Unique <code>(user_id, idempotency_key)</code> run index + <code>BoxQuarantineService</code> audit logs.</td></tr>
+<tr><td><strong>Info Disclosure</strong></td><td>Privacy</td><td>Dual-layer <code>50–2000 m</code> privacy zones + <code>android:allowBackup=&quot;false&quot;</code>.</td></tr>
+<tr><td><strong>Denial of Service</strong></td><td>Gateway / DB</td><td>Per-user token-bucket rate limiters + <code>pg_advisory_xact_lock</code> + 5s FCM timeout.</td></tr>
+<tr><td><strong>Elevation of Priv.</strong></td><td>Social / Faction</td><td>NFKC team-name sanitizer (3/day limit) + <code>chk_duels_no_self</code> + unique duel index.</td></tr>
+</tbody></table>
+<h3>8.6 Phased Deployment &amp; Future Ecosystem Extensions</h3>
+<ul>
+<li><strong>Phase 1:</strong> Community beta using Hermetic/PostGIS single-node deployment with Demo Mode enabled for onboarding.</li>
+<li><strong>Phase 2:</strong> Citywide rollout with hardware-verified accelerometer cadence collection (<code>ml/data/import_app_traces.py</code>) to enable Tier 2 ML anti-cheat safely.</li>
+<li><strong>Phase 3:</strong> Smartwatch wearables sync (Health Connect / HealthKit) and municipal park challenge partnerships.</li>
+</ul>
+<hr>
+<h2>CHAPTER 9: CONCLUSION, REFERENCES &amp; APPENDICES</h2>
+<h3>9.1 Core Engineering Outcomes &amp; Architectural Trade-offs</h3>
+<p>Territory Runner demonstrates that outdoor athletic tracking can combine 60 FPS mobile responsiveness with strict server-authoritative spatial integrity.</p>
+<ul>
+<li><strong>Outcome 1 — Fair Territory Accounting:</strong> Net-new area accounting, shield clipping before union, and area-weighted strength prevent duplicate-run farming and double ownership.</li>
+<li><strong>Outcome 2 — Crash-Safe Offline Resilience:</strong> Encrypted Hive queues, safe box quarantine, and <code>2s -&gt; 60s</code> exponential backoff protect athlete data across dead zones and crashes.</li>
+<li><strong>Outcome 3 — Calm, Verified Delivery:</strong> Single-accent Calm Moss UI with zero glow, <code>2.2s</code> smooth opening reveal, 804 passing Flutter tests, 11 passing Go packages, RTX 5070 GPU-verified ML assets, and a compiled 72.6 MB release APK.</li>
+</ul>
+<h3>9.2 System Limitations &amp; Future Investigation Pathways</h3>
+<ol>
+<li><strong>Synchronized Accelerometer Trace Collection:</strong> Real phone accelerometer+GPS training logs (<code>ml/data/app_traces/</code>) currently stand at 0 traces; Tier 2 ML anti-cheat stays disabled until $\ge 30$ multi-user traces are collected.</li>
+<li><strong>Docker Live PostGIS in Local Windows CI:</strong> Local Docker daemon was inactive during final sweep; live PostGIS container tests execute on GitHub Actions CI.</li>
+<li><strong>Physical Field Timing Telemetry:</strong> Frame raster p95 timings under 120 Hz outdoor runs require physical phone DevTools profiling beyond emulator/unit verification.</li>
+</ol>
+<h3>9.3 Annotated Technical References</h3>
+<p>[1] ACSM, <em>ACSM's Guidelines for Exercise Testing and Prescription</em>, 11th ed., Wolters Kluwer, 2021.</p>
+<p>[2] A. E. Minetti et al., "Energy cost of walking and running at extreme uphill and downhill slopes," <em>J. Appl. Physiol.</em>, vol. 93, pp. 1039–1046, 2002.</p>
+<p>[3] M. D. Mifflin et al., "A new predictive equation for resting energy expenditure in healthy individuals," <em>Am. J. Clin. Nutr.</em>, 1990.</p>
+<p>[4] J. C. Martin et al., "Validation of a mathematical model for road cycling power," <em>J. Appl. Biomech.</em>, 1998.</p>
+<p>[5] D. Douglas and T. Peucker, "Algorithms for the reduction of points required to represent a digitized line," <em>Cartographica</em>, 1973.</p>
+<p>[6] PostGIS Project Steering Committee, <em>PostGIS 3.4 Spatial Database Extension Manual (EPSG:4326 Geography &amp; GiST)</em>, Refractions Research.</p>
+<p>[7] Angus Johnson, <em>Clipper2: Polygon Clipping and Offsetting Library</em>, Open-Source Geometry Engine.</p>
+<p>[8] OpenStreetMap Contributors, <em>OpenStreetMap Tile Usage Policy &amp; Standard Raster Cartography</em>, OSM Foundation.</p>
+<p>[9] Microsoft Research Asia, <em>GeoLife GPS Trajectories Dataset v1.3</em>, 2012.</p>
+<p>[10] Go Team &amp; Chi Contributors, <em>Go 1.26 Standard Library &amp; Chi v5 HTTP Router Documentation</em>.</p>
+<p>[11] Flutter &amp; Dart Teams, <em>Flutter 3.47 UI Framework &amp; Impeller Rendering Engine Documentation</em>, Google LLC.</p>
+<p>[12] LightGBM &amp; PyTorch Contributors, <em>Monotone Quantile Regression &amp; CUDA 12.8 Training Documentation</em>.</p>
+<hr>
+<h2>APPENDIX A: MATHEMATICAL SYMBOL LEDGER</h2>
+<table><thead><tr><th>Symbol</th><th>Domain / Unit</th><th>Definition Inside Territory Runner</th></tr></thead><tbody>
+<tr><td>$(\lambda, \phi)$</td><td>Degrees (EPSG:4326)</td><td>WGS84 longitude and latitude coordinates.</td></tr>
+<tr><td>$R_{\text{eff}}$</td><td>Meters (<code>25.0–50.0 m</code>)</td><td>Accuracy-scaled dynamic loop closure radius.</td></tr>
+<tr><td>$\text{net\_new}, \text{stolen}$</td><td>Square meters ($\text{m}^2$)</td><td>Geodesic new ground gained and rival area carved.</td></tr>
+<tr><td>$\text{Strength}(t)$</td><td>Percentage (<code>0–100%</code>)</td><td>Area-weighted territory health decaying at <code>-15%/day</code>.</td></tr>
+<tr><td>$P_{10}, P_{50}, P_{90}$</td><td><code>kcal/min</code></td><td>Monotone calorie burn quantile predictions.</td></tr>
+<tr><td>$\text{CellLat}, \text{CellLon}$</td><td>Integer Grid Index</td><td>Discretized $\approx 100\text{ m}$ local exploration cell IDs.</td></tr>
+</tbody></table>
+<hr>
+<h2>APPENDIX B: REAL-WORLD API &amp; WEBSOCKET PAYLOAD SPEC</h2>
+<pre><code>// POST /v1/runs (Client -&gt; Go Backend)
+{
+  &quot;idempotency_key&quot;: &quot;550e8400-e29b-41d4-a716-446655440000&quot;,
+  &quot;activity_type&quot;: &quot;running&quot;,
+  &quot;distance_meters&quot;: 3120.4,
+  &quot;duration_seconds&quot;: 1085,
+  &quot;coordinates&quot;: [{&quot;lat&quot;: 29.2104, &quot;lng&quot;: 77.0182, &quot;ts&quot;: &quot;2026-12-02T04:10:00Z&quot;, &quot;acc&quot;: 4.8}]
+}
+
+// Server -&gt; Client WebSocket Alert (/v1/ws)
+{
+  &quot;type&quot;: &quot;territory_under_attack&quot;,
+  &quot;attacker_name&quot;: &quot;ShadowStrider&quot;,
+  &quot;area_claimed_sqm&quot;: 3500.0,
+  &quot;message&quot;: &quot;ShadowStrider carved 3,500 m² of your territory&quot;
+}</code></pre>
+<hr>
+<h2>APPENDIX C: REGRESSION, PARITY &amp; SECURITY TEST MATRIX</h2>
+<table><thead><tr><th>Check ID</th><th>Suite / Command</th><th>Scope Covered</th><th>Observed Result</th></tr></thead><tbody>
+<tr><td><strong>TC-01</strong></td><td><code>flutter analyze --fatal-warnings</code></td><td>Full <code>lib/</code> and <code>test/</code> static check</td><td><code>No issues found!</code></td></tr>
+<tr><td><strong>TC-02</strong></td><td><code>flutter test</code></td><td>All unit, widget, theme, motion, F1–F6 tests</td><td><code>804 / 804 passed</code></td></tr>
+<tr><td><strong>TC-03</strong></td><td><code>go vet ./...; go test -count=1 ./...</code></td><td>All 11 Go backend packages</td><td><code>11 / 11 passed</code></td></tr>
+<tr><td><strong>TC-04</strong></td><td><code>test/services/box_quarantine_service_test.dart</code></td><td>Corrupted Hive box &amp; missing key recovery</td><td><code>Passed</code> (zero data deletion)</td></tr>
+<tr><td><strong>TC-05</strong></td><td><code>test/text_scale_overflow_test.dart</code></td><td><code>2.0x</code> font scaling on 6 core views (<code>390×844</code>)</td><td><code>Passed</code> (zero overflow)</td></tr>
+<tr><td><strong>TC-06</strong></td><td><code>flutter build apk --release</code></td><td>R8 minified Android production binary</td><td><code>app-release.apk</code> (<code>72.6 MB</code>)</td></tr>
+</tbody></table>
+<hr>
+<h2>APPENDIX D: SOURCE REPOSITORY MODULE DIRECTORY</h2>
+<table><thead><tr><th>Module Path</th><th>Layer</th><th>Primary Responsibility</th></tr></thead><tbody>
+<tr><td><code>lib/main.dart</code></td><td>Flutter Bootstrap</td><td>Provider wiring, tab <code>TickerMode</code>, <code>AppIntroGate</code>, bottom nav.</td></tr>
+<tr><td><code>lib/features/map/controllers/map_run_controller.dart</code></td><td>Run State</td><td>GNSS fixes, ZUPT/Kalman, auto-laps, pace cues, saved loops.</td></tr>
+<tr><td><code>lib/features/gameplay/polygon_enclosure_engine.dart</code></td><td>Client Geo</td><td>Lasso intersection, dynamic closure, Clipper2 preview.</td></tr>
+<tr><td><code>lib/services/box_quarantine_service.dart</code></td><td>Storage Safety</td><td>Safe Hive box quarantine without deleting user runs.</td></tr>
+<tr><td><code>lib/services/calorie_model_engine.dart</code></td><td>On-Device ML</td><td>Pure-Dart LightGBM <code>[P10, P50, P90]</code> inference + SHA-256 check.</td></tr>
+<tr><td><code>lib/ui/widgets/app_intro_animation.dart</code></td><td>Opening Motion</td><td>Smooth <code>2200ms</code> runner-loop reveal with reduced-motion bypass.</td></tr>
+<tr><td><code>backend/internal/store/postgres.go</code></td><td>PostGIS Store</td><td><code>pg_advisory_xact_lock</code>, shield clipping, net-new &amp; weighted decay.</td></tr>
+<tr><td><code>backend/internal/geo/intersection.go</code></td><td>Go Geometry</td><td><code>1e-13</code> collinear overlap, thinness guard, Shoelace parity.</td></tr>
+<tr><td><code>backend/internal/anticheat/engine.go</code></td><td>Anti-Cheat</td><td>Speed/accel/teleport gates &amp; motion window sanity checks.</td></tr>
+<tr><td><code>backend/internal/ws/hub.go</code></td><td>WebSocket Hub</td><td><code>singleflight</code> friend filtering &amp; privacy zone suppression.</td></tr>
+<tr><td><code>ml/calories/train_calorie_surrogate.py</code></td><td>ML Training</td><td>Stratified physiological dataset &amp; LightGBM quantile export.</td></tr>
+<tr><td><code>ml/tactical_ai/train_tactical_guardian_net.py</code></td><td>GPU Neural Net</td><td>PyTorch RTX 5070 multi-task pacing &amp; detour trainer.</td></tr>
+</tbody></table>
+<hr>
+<h2>APPENDIX E: VIVA-VOCE ARCHITECTURAL DESIGN Q&amp;A</h2>
+<table><thead><tr><th>Examiner Question</th><th>Concise Technical Answer Grounded in Code</th></tr></thead><tbody>
+<tr><td><strong>Why <code>pg_advisory_xact_lock</code> instead of OCC or Redis Redlock?</strong></td><td>OCC causes cascading PostGIS <code>ST_Difference</code> rollbacks in busy parks; Redis risks split-brain without fencing tokens. <code>pg_advisory_xact_lock</code> serializes inside PostgreSQL and auto-releases on <code>COMMIT</code>/<code>ROLLBACK</code>.</td></tr>
+<tr><td>*<em>Why subtract shielded rival land </em>before<em> player <code>ST_Union</code>?</em>*</td><td>Skipping rival updates without clipping the attacker's loop creates double ownership of the same ground. Clipping first guarantees disjoint sovereignty.</td></tr>
+<tr><td><strong>Why reject black-box ML for GPS anti-cheat?</strong></td><td>GeoLife LOUO-CV (<code>311,383</code> windows) showed <code>1.21%</code> false positives on legitimate walkers/cyclists in traffic. Deterministic physical ceilings give <code>0%</code> false bans on honest athletes.</td></tr>
+<tr><td><strong>Why remove <code>BackdropFilter</code> blur on the HUD and Bottom Nav?</strong></td><td><code>sigma: 20</code> blur triggers a full GPU <code>saveLayer</code> pass every frame over scrolling lists and live map tiles; replacing it with high-opacity <code>RepaintBoundary</code> surfaces eliminates raster jank.</td></tr>
+<tr><td><strong>How is local workout data protected against corruption or backup leaks?</strong></td><td><code>BoxQuarantineService</code> quarantines unreadable AES-256 Hive boxes instead of deleting them, and <code>android:allowBackup=&quot;false&quot;</code> prevents restoring boxes without KeyStore keys.</td></tr>
+</tbody></table>
+</body>
+</html>

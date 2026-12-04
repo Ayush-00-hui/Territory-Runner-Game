@@ -21,6 +21,7 @@ import '../../../services/motion_sensor_service.dart';
 import '../../../services/notification_service.dart';
 import '../../../services/run_log_service.dart';
 import '../../../services/saved_loop_service.dart';
+import '../../../services/shoe_tracker_service.dart';
 import '../../../services/sync_queue.dart';
 import '../../../services/tiered_achievement_service.dart';
 import '../../../services/training_plan_service.dart';
@@ -73,6 +74,7 @@ Future<void> handleFinishRun({
       unawaited(DailyQuestService().recordDefenseToday());
     }
     await TerritoryService().addRunDistance(finalDistance);
+    await ShoeTrackerService().logRunDistance(finalDistance);
     AppPreferences().recordCompletedRunForBodyProfile();
     newExploredBlocks = await ExplorationService().recordVisitedPoints(points);
     if (newExploredBlocks > 0) {
