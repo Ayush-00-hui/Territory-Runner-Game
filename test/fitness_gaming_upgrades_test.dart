@@ -297,10 +297,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         _wrapTestWidget(
-          const KineticCometPuck(
-            currentSpeedKmh: 10.5,
-            headingDegrees: 45.0,
-          ),
+          const KineticCometPuck(currentSpeedKmh: 10.5, headingDegrees: 45.0),
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
@@ -311,22 +308,19 @@ void main() {
     },
   );
 
-  test(
-    'MapLayers enclosure preview, trail arrows, and claim shockwave build cleanly',
-    () {
-      const path = [
-        LatLng(51.5074, -0.1278),
-        LatLng(51.5078, -0.1278),
-        LatLng(51.5082, -0.1272),
-        LatLng(51.5085, -0.1268),
-      ];
-      final preview = MapLayers.buildEnclosurePreviewLayer(path);
-      final arrows = MapLayers.buildTrailArrowMarkers(path);
-      final shockwave = MapLayers.buildClaimShockwaveLayer(path.first, 0.5);
+  test('MapLayers enclosure preview, trail arrows, and claim shockwave build cleanly', () {
+    const path = [
+      LatLng(51.5074, -0.1278),
+      LatLng(51.5078, -0.1278),
+      LatLng(51.5082, -0.1272),
+      LatLng(51.5085, -0.1268),
+    ];
+    final preview = MapLayers.buildEnclosurePreviewLayer(path);
+    final arrows = MapLayers.buildTrailArrowMarkers(path);
+    final shockwave = MapLayers.buildClaimShockwaveLayer(path.first, 0.5);
 
-      expect(preview.polygons.length, 1);
-      expect(arrows.markers, isNotEmpty);
-      expect(shockwave.markers.length, 1);
-    },
-  );
+    expect(preview.polygons.length, 1);
+    expect(arrows.markers, isNotEmpty);
+    expect(shockwave.markers.length, 1);
+  });
 }
