@@ -18,6 +18,7 @@ import 'app_preferences.dart';
 import 'daily_checkin_service.dart';
 import 'daily_quest_service.dart';
 import 'run_log_service.dart';
+import 'streak_reminder_service.dart';
 import 'training_plan_service.dart';
 
 @pragma('vm:entry-point')
@@ -41,10 +42,15 @@ class NotificationService {
   static const String dailyChannelName = 'Daily Goal & Health Check';
   static const String dailyChannelDescription =
       '2-3 daily check-ins featuring today\'s goal progress, health tips, and wellness checks.';
+  static const String streakChannelId = 'streak_end_guard_v1';
+  static const String streakChannelName = 'Streak End Alerts';
+  static const String streakChannelDescription =
+      'Twice-daily reminders during peak morning and evening running hours to protect your streak.';
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
   final DailyCheckInService _dailyCheckInService = DailyCheckInService();
+  final StreakReminderService _streakReminderService = StreakReminderService();
 
   ApiClient? _apiClient;
   bool _isInitialized = false;
@@ -337,6 +343,74 @@ class NotificationService {
     } catch (e) {
       AppLogger.warning(
         'Failed scheduling daily reminders: $e',
+        tag: 'NotificationService',
+      );
+    }
+    unawaited(syncStreakEndReminders(now: now, overrideWindow: overrideWindow));
+    return planned;
+  }
+
+  /// Refreshes the twice-daily streak-end notifications aligned with peak running hours.
+  Future<List<PlannedStreakNotification>> syncStreakEndReminders({
+    DateTime? now,
+    String? overrideWindow,
+  }) async {
+    final planned = await _streakReminderService.buildScheduleFromAppState(
+      now: now,
+      overrideWindow: overrideWindow,
+    );
+
+    if (_isTestEnv || kIsWeb) {
+      return planned;
+    }
+
+    await _initLocalNotifications();
+    if (!_localInitialized) return planned;
+
+    try {
+      for (int i = 1; i <= StreakReminderService.maxSlotSpan; i++) {
+        await _localNotifications.cancel(
+          id: StreakReminderService.baseNotificationId + i,
+        );
+      }
+
+      final details = NotificationDetails(
+        android: const AndroidNotificationDetails(
+          streakChannelId,
+          streakChannelName,
+          channelDescription: streakChannelDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentBanner: true,
+          presentSound: true,
+        ),
+      );
+
+      for (final item in planned) {
+        final tzWhen = tz.TZDateTime.from(
+          item.scheduledLocalTime.toUtc(),
+          tz.UTC,
+        );
+        await _localNotifications.zonedSchedule(
+          id: item.id,
+          title: item.title,
+          body: item.body,
+          scheduledDate: tzWhen,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: item.payload,
+        );
+      }
+      AppLogger.info(
+        'Scheduled ${planned.length} twice-daily streak-end alerts',
+        tag: 'NotificationService',
+      );
+    } catch (e) {
+      AppLogger.warning(
+        'Failed scheduling streak-end reminders: $e',
         tag: 'NotificationService',
       );
     }

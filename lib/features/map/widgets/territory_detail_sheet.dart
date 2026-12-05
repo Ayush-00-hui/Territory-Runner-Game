@@ -161,11 +161,46 @@ class _TerritoryDetailSheetState extends State<TerritoryDetailSheet> {
               ],
             ),
           ),
+          const SizedBox(height: AppSpacing.s12),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s12,
+              vertical: AppSpacing.s10,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.gold.withValues(alpha: 0.12),
+              borderRadius: AppRadius.br12,
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.workspace_premium_rounded,
+                  size: 18,
+                  color: AppColors.gold,
+                ),
+                const SizedBox(width: AppSpacing.s8),
+                Expanded(
+                  child: Text(
+                    widget.isMine
+                        ? 'Neighborhood Crown · You hold $areaDisplay'
+                        : 'Neighborhood Crown · Local holder ($areaDisplay)',
+                    style: AppText.caption.copyWith(
+                      color: AppColors.gold,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: AppSpacing.s16),
           PrimaryButton(
             label: widget.isMine
                 ? 'Trace loop to defend'
-                : 'Contest this loop on map',
+                : 'Challenge Crown on map',
             icon: Icons.route_rounded,
             onPressed: () {
               TargetLoopService().setTargetLoop(t.polygon, areaName: _areaName);

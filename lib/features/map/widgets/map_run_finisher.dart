@@ -75,6 +75,7 @@ Future<void> handleFinishRun({
     }
     await TerritoryService().addRunDistance(finalDistance);
     await ShoeTrackerService().logRunDistance(finalDistance);
+    unawaited(NotificationService().syncStreakEndReminders());
     AppPreferences().recordCompletedRunForBodyProfile();
     newExploredBlocks = await ExplorationService().recordVisitedPoints(points);
     if (newExploredBlocks > 0) {

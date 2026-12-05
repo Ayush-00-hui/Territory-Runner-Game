@@ -7,21 +7,26 @@ import '../../../models/interval_workout.dart';
 import '../../../models/lap_split.dart';
 import '../../../models/run_log_entry.dart';
 import '../../../models/runner_profile.dart';
+import '../../../models/territory.dart';
 import '../../../models/wardrobe_catalog.dart';
 import '../../../services/app_preferences.dart';
 import '../../../services/avatar_service.dart';
 import '../../../services/daily_quest_service.dart';
+import '../../../services/district_combo_service.dart';
 import '../../../services/elevation_splits_service.dart';
 import '../../../services/gallery_saver_service.dart';
 import '../../../services/run_log_service.dart';
 import '../../../services/saved_loop_service.dart';
+import '../../../services/turf_surge_service.dart';
 import '../../../ui/ui.dart';
 import '../../coach/llm_coach_service.dart';
+import '../../gameplay/territory_service.dart';
 import '../../history/widgets/elevation_profile_chart.dart';
 import '../../history/widgets/run_share_card_modal.dart';
 import '../../history/widgets/splits_table.dart';
 import '../../profile/widgets/body_details_sheet.dart';
 import '../../profile/widgets/calorie_factors_sheet.dart';
+import '../services/detour_drop_service.dart';
 import 'lap_splits_table.dart';
 import 'summary_coach_card.dart';
 import 'summary_route_replay.dart';
@@ -738,6 +743,16 @@ class _SummarySheetState extends State<SummarySheet>
 
             const SizedBox(height: AppSpacing.s14),
 
+            SummaryBonusPills(
+              isTurfSurge: TurfSurgeService().isSurgeActive(),
+              districtChainCount:
+                  DistrictComboService.computeConnectedChainCount(
+                    effectivePoints,
+                    _safeCapturedTerritories(),
+                  ),
+              detourBonusXp: DetourDropService().collectedXpNotifier.value,
+            ),
+
             SummaryHydrationRecoveryCard(
               distanceKm: widget.distanceKm,
               durationSeconds: widget.durationSeconds,
@@ -764,6 +779,14 @@ class _SummarySheetState extends State<SummarySheet>
         ),
       ),
     );
+  }
+
+  List<Territory> _safeCapturedTerritories() {
+    try {
+      return TerritoryService().getCapturedTerritoryObjects();
+    } catch (_) {
+      return const [];
+    }
   }
 }
 

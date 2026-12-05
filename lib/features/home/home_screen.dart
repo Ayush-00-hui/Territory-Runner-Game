@@ -12,15 +12,19 @@ import '../../ui/ui.dart';
 import '../history/run_history_screen.dart';
 import '../social/widgets/social_hub_cache.dart';
 import '../social/widgets/social_hub_sheet.dart';
+import 'widgets/aero_companion_card.dart';
 import 'widgets/daily_quests_home_card.dart';
+import 'widgets/daily_vibe_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/last_territory_run_card.dart';
 import 'widgets/needs_defending_row.dart';
 import 'widgets/offline_sync_banner.dart';
 import 'widgets/quick_launch_hero.dart';
 import 'widgets/recent_activity_feed.dart';
+import 'widgets/run_bingo_card.dart';
 import 'widgets/territory_rank_card.dart';
 import 'widgets/today_workout_card.dart';
+import 'widgets/turf_surge_banner.dart';
 import 'widgets/weekly_recap_card.dart';
 import 'widgets/weekly_summary_card.dart';
 
@@ -182,6 +186,24 @@ class HomeScreen extends StatelessWidget {
                           onTapQuest: onStartRun,
                         ),
                       ),
+
+                      const SizedBox(height: AppSpacing.s12),
+
+                      // 2x Turf Surge + Aero Companion + Daily Vibe + Weekly Run Bingo
+                      RepaintBoundary(
+                        child: TurfSurgeBanner(onStartRun: onStartRun),
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                      RepaintBoundary(
+                        child: AeroCompanionCard(
+                          activeStreakDays: activeStreak,
+                          territoryCount: territories.length,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                      const RepaintBoundary(child: DailyVibeCard()),
+                      const SizedBox(height: AppSpacing.s12),
+                      const RepaintBoundary(child: RunBingoCard()),
 
                       // Needs Defending Row (Appears when claimed land falls <= 50% strength)
                       NeedsDefendingRow(territories: territories),

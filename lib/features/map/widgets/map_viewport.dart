@@ -11,6 +11,7 @@ import '../../../services/exploration_service.dart';
 import '../../../services/firebase_service.dart';
 import '../../../ui/ui.dart';
 import '../controllers/map_run_controller.dart';
+import '../services/detour_drop_service.dart';
 import '../services/target_loop_service.dart';
 import 'citadel_layer.dart';
 import 'drone_companion_marker.dart';
@@ -357,6 +358,90 @@ class _MapViewportState extends State<MapViewport>
                                 false,
                             palette: palette,
                           ),
+                    ),
+              ),
+              ValueListenableBuilder<LatLng?>(
+                valueListenable: widget.controller.liveLocationNotifier,
+                builder: (context, loc, _) =>
+                    ValueListenableBuilder<DetourDrop?>(
+                      valueListenable: DetourDropService().activeDropNotifier,
+                      builder: (context, drop, _) {
+                        if (widget.controller.isRunActive && loc != null) {
+                          if (drop == null &&
+                              widget.controller.runCoordinates.length >= 2) {
+                            final heading =
+                                _computeHeadingDegrees(
+                                  widget.controller.runCoordinates,
+                                ) ??
+                                0.0;
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted &&
+                                  DetourDropService().activeDrop == null) {
+                                DetourDropService().spawnAhead(
+                                  loc,
+                                  headingDegrees: heading,
+                                );
+                              }
+                            });
+                          } else if (drop != null) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted) {
+                                DetourDropService().checkProximityAndCollect(
+                                  loc,
+                                );
+                              }
+                            });
+                          }
+                        }
+                        return widget.controller.isRunActive
+                            ? MapLayers.buildDetourDropLayer(
+                                drop,
+                                palette: palette,
+                              )
+                            : const MarkerLayer(markers: []);
+                      },
+                    ),
+              ),
+              ValueListenableBuilder<LatLng?>(
+                valueListenable: widget.controller.liveLocationNotifier,
+                builder: (context, loc, _) =>
+                    ValueListenableBuilder<DetourDrop?>(
+                      valueListenable: DetourDropService().activeDropNotifier,
+                      builder: (context, drop, _) {
+                        if (widget.controller.isRunActive && loc != null) {
+                          if (drop == null &&
+                              widget.controller.runCoordinates.length >= 2) {
+                            final heading =
+                                _computeHeadingDegrees(
+                                  widget.controller.runCoordinates,
+                                ) ??
+                                0.0;
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted &&
+                                  DetourDropService().activeDrop == null) {
+                                DetourDropService().spawnAhead(
+                                  loc,
+                                  headingDegrees: heading,
+                                );
+                              }
+                            });
+                          } else if (drop != null) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted) {
+                                DetourDropService().checkProximityAndCollect(
+                                  loc,
+                                );
+                              }
+                            });
+                          }
+                        }
+                        return widget.controller.isRunActive
+                            ? MapLayers.buildDetourDropLayer(
+                                drop,
+                                palette: palette,
+                              )
+                            : const MarkerLayer(markers: []);
+                      },
                     ),
               ),
               ValueListenableBuilder<LatLng?>(

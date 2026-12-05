@@ -115,6 +115,97 @@ class _SummaryHydrationRecoveryCardState
   }
 }
 
+/// Displays active Turf Surge (2x) and District Combo (2x+) bonus badges on SummarySheet.
+class SummaryBonusPills extends StatelessWidget {
+  final bool isTurfSurge;
+  final int districtChainCount;
+  final int detourBonusXp;
+
+  const SummaryBonusPills({
+    super.key,
+    required this.isTurfSurge,
+    required this.districtChainCount,
+    this.detourBonusXp = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    if (!isTurfSurge && districtChainCount < 2 && detourBonusXp <= 0) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s10),
+      child: Wrap(
+        spacing: AppSpacing.s8,
+        runSpacing: AppSpacing.s8,
+        children: [
+          if (isTurfSurge)
+            _BonusChip(
+              icon: Icons.flash_on_rounded,
+              label: '2x Turf Surge Bonus',
+              color: palette.gold,
+            ),
+          if (districtChainCount >= 2)
+            _BonusChip(
+              icon: Icons.hub_rounded,
+              label: '${districtChainCount}x District Combo',
+              color: palette.accent,
+            ),
+          if (detourBonusXp > 0)
+            _BonusChip(
+              icon: Icons.bolt_rounded,
+              label: '+$detourBonusXp XP Detour',
+              color: palette.info,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BonusChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  const _BonusChip({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s10,
+        vertical: AppSpacing.s6,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: AppRadius.brFull,
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: AppSpacing.s4),
+          Text(
+            label,
+            style: AppText.micro.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Interactive post-run effort mood quick-check card (Easy / Strong / Tough).
 class SummaryEffortMoodCard extends StatefulWidget {
   final ValueChanged<String>? onMoodSelected;

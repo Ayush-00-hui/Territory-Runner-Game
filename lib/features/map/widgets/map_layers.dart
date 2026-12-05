@@ -12,6 +12,7 @@ import '../../../ui/theme/app_palette.dart';
 import '../../../ui/theme/app_text.dart';
 import '../../../services/tile_cache_service.dart';
 import '../../gameplay/polygon_enclosure_engine.dart';
+import '../services/detour_drop_service.dart';
 import 'ghost_runner_marker.dart';
 import 'kinetic_comet_puck.dart';
 
@@ -747,6 +748,51 @@ class MapLayers {
                 secondary: palette.gold,
               ),
             ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Renders a time-limited +50 XP detour bonus pin on the map during an active run.
+  static MarkerLayer buildDetourDropLayer(
+    DetourDrop? drop, {
+    AppPalette palette = AppPalette.dark,
+  }) {
+    if (drop == null || drop.isExpired()) {
+      return const MarkerLayer(markers: []);
+    }
+    final mins = drop.remaining().inMinutes.clamp(1, 8);
+    return MarkerLayer(
+      markers: [
+        Marker(
+          point: drop.position,
+          width: 96,
+          height: 52,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: palette.surface.withValues(alpha: 0.94),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: palette.gold.withValues(alpha: 0.75),
+                    width: 1.2,
+                  ),
+                ),
+                child: Text(
+                  '+${drop.bonusXp} XP · ${mins}m',
+                  style: AppText.micro.copyWith(
+                    color: palette.gold,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 2),
+              Icon(Icons.bolt_rounded, color: palette.gold, size: 22),
+            ],
           ),
         ),
       ],

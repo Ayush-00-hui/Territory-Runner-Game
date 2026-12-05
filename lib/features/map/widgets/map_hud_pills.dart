@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../services/app_preferences.dart';
+import '../../../services/turf_surge_service.dart';
 import '../../../ui/ui.dart';
 import '../services/target_loop_service.dart';
 
@@ -206,6 +207,50 @@ class _LayerChip extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Floating pill shown on the Map when a 2x Turf Surge bonus window is active.
+class TurfSurgePill extends StatelessWidget {
+  const TurfSurgePill({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final service = TurfSurgeService();
+    if (!service.isSurgeActive()) return const SizedBox.shrink();
+
+    final palette = context.palette;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.s6),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s10,
+            vertical: AppSpacing.s4,
+          ),
+          decoration: BoxDecoration(
+            color: palette.gold.withValues(alpha: 0.16),
+            borderRadius: AppRadius.brFull,
+            border: Border.all(color: palette.gold.withValues(alpha: 0.55)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.flash_on_rounded, size: 14, color: palette.gold),
+              const SizedBox(width: AppSpacing.s4),
+              Text(
+                service.statusLabel(),
+                style: AppText.micro.copyWith(
+                  color: palette.gold,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

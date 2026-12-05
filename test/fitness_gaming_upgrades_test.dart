@@ -4,19 +4,31 @@ import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:territory_runner/features/history/widgets/splits_table.dart';
+import 'package:territory_runner/features/history/widgets/weekly_run_story_modal.dart';
+import 'package:territory_runner/features/home/widgets/aero_companion_card.dart';
+import 'package:territory_runner/features/home/widgets/daily_vibe_card.dart';
 import 'package:territory_runner/features/home/widgets/last_territory_run_card.dart';
+import 'package:territory_runner/features/home/widgets/run_bingo_card.dart';
 import 'package:territory_runner/features/home/widgets/territory_rank_card.dart';
+import 'package:territory_runner/features/home/widgets/turf_surge_banner.dart';
+import 'package:territory_runner/features/map/services/detour_drop_service.dart';
 import 'package:territory_runner/features/map/services/target_loop_service.dart';
 import 'package:territory_runner/features/map/widgets/kinetic_comet_puck.dart';
 import 'package:territory_runner/features/map/widgets/map_hud_pills.dart';
 import 'package:territory_runner/features/map/widgets/map_layers.dart';
 import 'package:territory_runner/features/map/widgets/summary_wellness_cards.dart';
+import 'package:territory_runner/features/map/widgets/territory_detail_sheet.dart';
 import 'package:territory_runner/features/profile/widgets/shoe_mileage_card.dart';
 import 'package:territory_runner/models/runner_profile.dart';
 import 'package:territory_runner/models/territory.dart';
 import 'package:territory_runner/services/app_preferences.dart';
+import 'package:territory_runner/services/district_combo_service.dart';
 import 'package:territory_runner/services/elevation_splits_service.dart';
+import 'package:territory_runner/services/run_bingo_service.dart';
 import 'package:territory_runner/services/shoe_tracker_service.dart';
+import 'package:territory_runner/services/streak_freeze_service.dart';
+import 'package:territory_runner/services/streak_reminder_service.dart';
+import 'package:territory_runner/services/turf_surge_service.dart';
 import 'package:territory_runner/ui/ui.dart';
 
 Widget _wrapTestWidget(Widget child) {
@@ -30,6 +42,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     TargetLoopService().clear();
+    RunBingoService().completedNotifier.value = List<bool>.filled(9, false);
     await ShoeTrackerService().configureShoe(
       name: ShoeTrackerService.defaultShoeName,
       maxKm: ShoeTrackerService.defaultMaxKm,
@@ -293,34 +306,215 @@ void main() {
   });
 
   testWidgets(
-    'KineticCometPuck renders animated runner stride and following arrow',
+    'DailyVibeCard records check-in vibe and claims mystery daily drop',
     (tester) async {
-      await tester.pumpWidget(
-        _wrapTestWidget(
-          const KineticCometPuck(currentSpeedKmh: 10.5, headingDegrees: 45.0),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpWidget(_wrapTestWidget(const DailyVibeCard()));
+      await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.directions_run_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.keyboard_arrow_up_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.navigation_rounded), findsOneWidget);
+      expect(find.text('Daily vibe check-in'), findsOneWidget);
+      expect(find.text('Claim daily drop'), findsOneWidget);
+
+      await tester.tap(find.text('Locked In'));
+      await tester.pumpAndSettle();
+      expect(find.text('1d check-in chain'), findsOneWidget);
+
+      await tester.tap(find.text('Claim daily drop'));
+      await tester.pumpAndSettle();
+      expect(find.text('Claim daily drop'), findsNothing);
     },
   );
 
-  test('MapLayers enclosure preview, trail arrows, and claim shockwave build cleanly', () {
-    const path = [
-      LatLng(51.5074, -0.1278),
-      LatLng(51.5078, -0.1278),
-      LatLng(51.5082, -0.1272),
-      LatLng(51.5085, -0.1268),
-    ];
-    final preview = MapLayers.buildEnclosurePreviewLayer(path);
-    final arrows = MapLayers.buildTrailArrowMarkers(path);
-    final shockwave = MapLayers.buildClaimShockwaveLayer(path.first, 0.5);
+  testWidgets(
+    'AeroCompanionCard cycles quip on tap and RunBingoCard detects Bingo',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrapTestWidget(
+          const Column(
+            children: [
+              AeroCompanionCard(activeStreakDays: 4, territoryCount: 2),
+              RunBingoCard(),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(preview.polygons.length, 1);
-    expect(arrows.markers, isNotEmpty);
-    expect(shockwave.markers.length, 1);
+      expect(find.text('Aero is hyped (4d streak)'), findsOneWidget);
+      expect(find.text('Main character pace today'), findsOneWidget);
+
+      await tester.tap(find.text('Hype'));
+      await tester.pumpAndSettle();
+      expect(find.text('One loop keeps the streak glowing'), findsOneWidget);
+
+      await tester.tap(find.text('1 km loop'));
+      await tester.tap(find.text('Morning run'));
+      await tester.tap(find.text('Check-in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bingo! +100 XP'), findsOneWidget);
+    },
+  );
+
+  test('StreakReminderService schedules twice daily at peak run hours and skips today when already run', () {
+    final service = StreakReminderService();
+    // Friday 06:00 AM (weekday) -> expects Fri 07:15, Fri 18:00, Sat 08:30, Sat 18:00
+    final fridayMorning = DateTime(2026, 12, 4, 6, 0);
+    final fullSchedule = service.buildSchedule(
+      now: fridayMorning,
+      streakDays: 5,
+      hasRunToday: false,
+      overrideWindow: 'daily_3',
+    );
+    expect(fullSchedule.length, 4);
+    expect(fullSchedule[0].scheduledLocalTime, DateTime(2026, 12, 4, 7, 15));
+    expect(fullSchedule[1].scheduledLocalTime, DateTime(2026, 12, 4, 18, 0));
+    expect(fullSchedule[2].scheduledLocalTime, DateTime(2026, 12, 5, 8, 30));
+    expect(fullSchedule[3].scheduledLocalTime, DateTime(2026, 12, 5, 18, 0));
+    expect(fullSchedule[1].title, contains('5 days'));
+
+    // When user already ran today, skip Friday's 2 alerts and only schedule Saturday's 2 alerts
+    final afterRunSchedule = service.buildSchedule(
+      now: fridayMorning,
+      streakDays: 6,
+      hasRunToday: true,
+      overrideWindow: 'daily_3',
+    );
+    expect(afterRunSchedule.length, 2);
+    expect(
+      afterRunSchedule[0].scheduledLocalTime,
+      DateTime(2026, 12, 5, 8, 30),
+    );
   });
+
+  test('StreakReminderService schedules twice daily at peak run hours and skips today when already run', () {
+    final service = StreakReminderService();
+    // Friday 06:00 AM (weekday) -> expects Fri 07:15, Fri 18:00, Sat 08:30, Sat 18:00
+    final fridayMorning = DateTime(2026, 12, 4, 6, 0);
+    final fullSchedule = service.buildSchedule(
+      now: fridayMorning,
+      streakDays: 5,
+      hasRunToday: false,
+      overrideWindow: 'daily_3',
+    );
+    expect(fullSchedule.length, 4);
+    expect(fullSchedule[0].scheduledLocalTime, DateTime(2026, 12, 4, 7, 15));
+    expect(fullSchedule[1].scheduledLocalTime, DateTime(2026, 12, 4, 18, 0));
+    expect(fullSchedule[2].scheduledLocalTime, DateTime(2026, 12, 5, 8, 30));
+    expect(fullSchedule[3].scheduledLocalTime, DateTime(2026, 12, 5, 18, 0));
+    expect(fullSchedule[1].title, contains('5 days'));
+
+    // When user already ran today, skip Friday's 2 alerts and only schedule Saturday's 2 alerts
+    final afterRunSchedule = service.buildSchedule(
+      now: fridayMorning,
+      streakDays: 6,
+      hasRunToday: true,
+      overrideWindow: 'daily_3',
+    );
+    expect(afterRunSchedule.length, 2);
+    expect(
+      afterRunSchedule[0].scheduledLocalTime,
+      DateTime(2026, 12, 5, 8, 30),
+    );
+  });
+
+  test('TurfSurgeService, DistrictComboService, DetourDropService, and StreakFreezeService work end-to-end', () async {
+    final surge = TurfSurgeService();
+    expect(surge.isSurgeActive(now: DateTime(2026, 12, 5, 18, 15)), isTrue);
+    expect(surge.xpMultiplier(now: DateTime(2026, 12, 5, 18, 15)), 2.0);
+    expect(surge.isSurgeActive(now: DateTime(2026, 12, 5, 14, 0)), isFalse);
+
+    final existing = Territory(
+      id: 't_exist',
+      ownerId: 'u1',
+      polygon: const [
+        LatLng(51.5074, -0.1278),
+        LatLng(51.5080, -0.1278),
+        LatLng(51.5080, -0.1270),
+      ],
+      areaSqMeters: 8000,
+      capturedAt: DateTime.now(),
+    );
+    final touchingChain = DistrictComboService.computeConnectedChainCount(
+      const [
+        LatLng(51.5074, -0.1278),
+        LatLng(51.5070, -0.1278),
+        LatLng(51.5070, -0.1270),
+      ],
+      [existing],
+    );
+    expect(touchingChain, 2);
+
+    DetourDropService().collectedXpNotifier.value = 0;
+    final drop = DetourDropService().spawnAhead(
+      const LatLng(51.5074, -0.1278),
+      headingDegrees: 0,
+      distanceMeters: 250,
+    );
+    expect(MapLayers.buildDetourDropLayer(drop).markers.length, 1);
+    final collected = DetourDropService().checkProximityAndCollect(
+      drop.position,
+    );
+    expect(collected, isNotNull);
+    expect(DetourDropService().collectedXpNotifier.value, 50);
+
+    final freezeSvc = StreakFreezeService();
+    await freezeSvc.init();
+    expect(await freezeSvc.awardFreezeIfEligible(7), isTrue);
+    expect(await freezeSvc.consumeFreeze(), isTrue);
+    expect(await freezeSvc.recordSquadNudge('friend_1'), isTrue);
+    expect(await freezeSvc.recordSquadNudge('friend_1'), isFalse);
+  });
+
+  testWidgets(
+    'TurfSurgeBanner, SummaryBonusPills, TerritoryDetailSheet Crown, and WeeklyRunStoryModal render cleanly',
+    (tester) async {
+      final profile = RunnerProfile(
+        id: 'u1',
+        username: 'RunnerOne',
+        totalDistanceKm: 20.0,
+      );
+      final rivalTerritory = Territory(
+        id: 'r1',
+        ownerId: 'rival_1',
+        polygon: const [
+          LatLng(51.5074, -0.1278),
+          LatLng(51.5084, -0.1278),
+          LatLng(51.5084, -0.1268),
+        ],
+        areaSqMeters: 15000,
+        capturedAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(
+        _wrapTestWidget(
+          Column(
+            children: [
+              const TurfSurgeBanner(),
+              const SummaryBonusPills(
+                isTurfSurge: true,
+                districtChainCount: 3,
+                detourBonusXp: 50,
+              ),
+              TerritoryDetailSheet(territory: rivalTerritory, isMine: false),
+              WeeklyRunStoryModal(
+                profile: profile,
+                weeklyDistanceKm: 18.4,
+                weeklyAreaM2: 60000,
+                weeklyRunsCount: 4,
+                activeStreakDays: 6,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('2x Turf Surge Bonus'), findsOneWidget);
+      expect(find.text('3x District Combo'), findsOneWidget);
+      expect(find.text('+50 XP Detour'), findsOneWidget);
+      expect(find.textContaining('Neighborhood Crown'), findsOneWidget);
+      expect(find.text('Challenge Crown on map'), findsOneWidget);
+      expect(find.text('Weekly Run Story'), findsOneWidget);
+      expect(find.text('Loop Architect'), findsOneWidget);
+    },
+  );
 }

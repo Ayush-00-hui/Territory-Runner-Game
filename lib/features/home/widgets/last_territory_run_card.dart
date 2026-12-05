@@ -35,6 +35,9 @@ class _LastTerritoryRunCardState extends State<LastTerritoryRunCard>
   String? _resolvedAreaName;
   String? _lastCellKey;
   double _speedMultiplier = 1.0;
+  String? _selectedReaction;
+
+  static const List<String> _reactions = ['🔥', '⚡', '👑', '🏃'];
 
   @override
   void initState() {
@@ -507,6 +510,66 @@ class _LastTerritoryRunCardState extends State<LastTerritoryRunCard>
                       ),
                     ),
                   ],
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s10),
+              // Quick Gen-Z hype reaction bar
+              Row(
+                children: [
+                  Text(
+                    'Hype loop',
+                    style: AppText.micro.copyWith(
+                      color: AppColors.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.s8),
+                  Expanded(
+                    child: Wrap(
+                      spacing: AppSpacing.s6,
+                      runSpacing: AppSpacing.s4,
+                      children: _reactions.map((emoji) {
+                        final active = _selectedReaction == emoji;
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _selectedReaction = active ? null : emoji;
+                            });
+                          },
+                          child: AnimatedContainer(
+                            duration: AppMotion.duration(
+                              context,
+                              AppMotion.fast,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: active
+                                  ? AppColors.accent.withValues(alpha: 0.16)
+                                  : AppColors.surface,
+                              borderRadius: AppRadius.brFull,
+                              border: Border.all(
+                                color: active
+                                    ? AppColors.accent.withValues(alpha: 0.55)
+                                    : AppColors.borderSubtle,
+                              ),
+                            ),
+                            child: Text(
+                              active ? '$emoji 1' : emoji,
+                              style: AppText.micro.copyWith(
+                                color: active
+                                    ? AppColors.accent
+                                    : AppColors.textSecondary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 ],
               ),
             ],

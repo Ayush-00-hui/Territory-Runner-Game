@@ -7,6 +7,7 @@ import '../../../models/runner_profile.dart';
 import '../../../models/territory.dart';
 import '../../../services/run_log_service.dart';
 import '../../../ui/ui.dart';
+import '../../history/widgets/weekly_run_story_modal.dart';
 
 /// Athlete Weekly Performance Summary Card
 /// Displays real distance, territory area, and run count from the past 7 days.
@@ -172,6 +173,52 @@ class WeeklySummaryCard extends StatelessWidget {
                   ),
                 ),
               ],
+
+              const SizedBox(height: AppSpacing.s12),
+              Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: () => WeeklyRunStoryModal.show(
+                    context,
+                    profile: profile,
+                    weeklyDistanceKm: weeklyDistanceKm,
+                    weeklyAreaM2: weeklyAreaM2,
+                    weeklyRunsCount: weeklyRunsCount,
+                    activeStreakDays: profile.currentStreak,
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s12,
+                      vertical: AppSpacing.s6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.accent.withValues(alpha: 0.14),
+                      borderRadius: AppRadius.brFull,
+                      border: Border.all(
+                        color: AppColors.accent.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.auto_stories_rounded,
+                          size: 14,
+                          color: AppColors.accent,
+                        ),
+                        const SizedBox(width: AppSpacing.s6),
+                        Text(
+                          'Weekly Run Story',
+                          style: AppText.micro.copyWith(
+                            color: AppColors.accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         );

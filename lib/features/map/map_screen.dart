@@ -838,6 +838,7 @@ class _MapScreenState extends State<MapScreen>
                     const SprintIncursionBanner(),
                     const SizedBox(height: 4),
                     const SectorGuardianChip(),
+                    const TurfSurgePill(),
                     const TargetLoopPill(),
                     if (!controller.isRunActive) const QuickLayerToggleStrip(),
                     const TargetLoopPill(),

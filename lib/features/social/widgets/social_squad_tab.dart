@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../models/friend.dart';
+import '../../../services/streak_freeze_service.dart';
 import '../../../ui/ui.dart';
 
 export 'social_add_friend_dialog.dart';
@@ -447,6 +448,29 @@ class SocialSquadTab extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          Builder(
+            builder: (ctx) => IconButton(
+              tooltip: 'Squad rescue nudge (+15 XP)',
+              icon: const Icon(
+                Icons.notifications_active_outlined,
+                color: AppColors.gold,
+                size: 20,
+              ),
+              onPressed: () async {
+                final awarded = await StreakFreezeService().recordSquadNudge(
+                  friend.id,
+                );
+                if (!ctx.mounted) return;
+                AppToast.show(
+                  ctx,
+                  awarded
+                      ? 'Sent streak nudge to ${friend.username}! +15 XP'
+                      : 'Already nudged ${friend.username} today.',
+                  type: awarded ? AppToastType.success : AppToastType.info,
+                );
+              },
             ),
           ),
           SecondaryButton(
