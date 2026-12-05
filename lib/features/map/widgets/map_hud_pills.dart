@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/utils/territory_area_label.dart';
 import '../../../services/app_preferences.dart';
 import '../../../services/turf_surge_service.dart';
 import '../../../ui/ui.dart';
+import '../controllers/map_run_controller.dart';
+import '../services/loop_forecast_service.dart';
 import '../services/target_loop_service.dart';
 
 /// Floating pill showing the active target loop outline with a quick dismiss button.
@@ -253,6 +256,74 @@ class TurfSurgePill extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Live forecast pill during an active run showing projected loop area if closed now.
+class LoopForecastPill extends StatelessWidget {
+  final MapRunController controller;
+
+  const LoopForecastPill({super.key, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!controller.isRunActive) return const SizedBox.shrink();
+    final palette = context.palette;
+
+    return ValueListenableBuilder<int>(
+      valueListenable: controller.runPathUpdateNotifier,
+      builder: (context, _, _) {
+        final forecast = LoopForecastService.computeForecast(
+          runCoordinates: controller.runCoordinates,
+          closureTarget: controller.nearestClosurePoint,
+          currentSpeedKmh: controller.currentSpeedKmh,
+        );
+        if (forecast == null || !forecast.isMeaningful) {
+          return const SizedBox.shrink();
+        }
+        final area = TerritoryAreaLabel.formatAreaSqMeters(
+          forecast.projectedAreaSqMeters,
+        );
+        final distM = forecast.returnDistanceMeters.round();
+        return Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.s6),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s10,
+                vertical: AppSpacing.s4,
+              ),
+              decoration: BoxDecoration(
+                color: palette.surface2.withValues(alpha: 0.92),
+                borderRadius: AppRadius.brFull,
+                border: Border.all(
+                  color: palette.accent.withValues(alpha: 0.55),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.radar_rounded, size: 14, color: palette.accent),
+                  const SizedBox(width: AppSpacing.s6),
+                  Flexible(
+                    child: Text(
+                      'Close now: +$area · ${distM}m back',
+                      style: AppText.micro.copyWith(
+                        color: palette.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

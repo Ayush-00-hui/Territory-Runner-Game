@@ -15,6 +15,7 @@ import '../../../services/daily_quest_service.dart';
 import '../../../services/district_combo_service.dart';
 import '../../../services/elevation_splits_service.dart';
 import '../../../services/gallery_saver_service.dart';
+import '../../../services/kinematic_integrity_service.dart';
 import '../../../services/run_log_service.dart';
 import '../../../services/saved_loop_service.dart';
 import '../../../services/turf_surge_service.dart';
@@ -751,6 +752,10 @@ class _SummarySheetState extends State<SummarySheet>
                     _safeCapturedTerritories(),
                   ),
               detourBonusXp: DetourDropService().collectedXpNotifier.value,
+              humanConfidencePct: KinematicIntegrityService.analyzeAndDenoise(
+                effectivePoints,
+                durationSeconds: widget.durationSeconds,
+              ).report.humanConfidencePct,
             ),
 
             SummaryHydrationRecoveryCard(

@@ -9,6 +9,7 @@ import '../../../services/app_preferences.dart';
 import '../../../services/run_log_service.dart';
 import '../../../ui/ui.dart';
 import '../../history/widgets/run_share_card_modal.dart';
+import '../../map/widgets/territory_diorama_modal.dart';
 
 /// Animated hero card on Home showing the athlete's last territory loop,
 /// area name, area covered, and social visibility so others can see & compete.
@@ -510,6 +511,22 @@ class _LastTerritoryRunCardState extends State<LastTerritoryRunCard>
                       ),
                     ),
                   ],
+                  const SizedBox(width: AppSpacing.s8),
+                  IconButton(
+                    tooltip: '3D Territory Diorama',
+                    icon: const Icon(
+                      Icons.view_in_ar_rounded,
+                      color: AppColors.gold,
+                    ),
+                    onPressed: () {
+                      TerritoryDioramaModal.show(
+                        context,
+                        polygon: snap.points,
+                        areaSqMeters: snap.areaSqMeters,
+                        title: areaName,
+                      );
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.s10),

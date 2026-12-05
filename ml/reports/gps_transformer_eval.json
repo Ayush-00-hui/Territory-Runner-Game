@@ -1,0 +1,14 @@
+{
+  "val_windows": 12937,
+  "roc_auc": 0.8445,
+  "pr_auc": 0.7883,
+  "f1_score": 0.7204,
+  "anomaly_accuracy": 0.8624,
+  "false_positive_rate": 0.0481,
+  "mode_accuracy": 0.7708,
+  "mode_categories": [
+    "legit_cycle",
+    "legit_walk_run",
+    "vehicle"
+  ]
+}

@@ -115,23 +115,28 @@ class _SummaryHydrationRecoveryCardState
   }
 }
 
-/// Displays active Turf Surge (2x) and District Combo (2x+) bonus badges on SummarySheet.
+/// Displays active Turf Surge (2x), District Combo (2x+), Detour XP, and Kinematic Integrity badges.
 class SummaryBonusPills extends StatelessWidget {
   final bool isTurfSurge;
   final int districtChainCount;
   final int detourBonusXp;
+  final double? humanConfidencePct;
 
   const SummaryBonusPills({
     super.key,
     required this.isTurfSurge,
     required this.districtChainCount,
     this.detourBonusXp = 0,
+    this.humanConfidencePct,
   });
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    if (!isTurfSurge && districtChainCount < 2 && detourBonusXp <= 0) {
+    if (!isTurfSurge &&
+        districtChainCount < 2 &&
+        detourBonusXp <= 0 &&
+        humanConfidencePct == null) {
       return const SizedBox.shrink();
     }
 
@@ -158,6 +163,13 @@ class SummaryBonusPills extends StatelessWidget {
               icon: Icons.bolt_rounded,
               label: '+$detourBonusXp XP Detour',
               color: palette.info,
+            ),
+          if (humanConfidencePct != null)
+            _BonusChip(
+              icon: Icons.verified_user_rounded,
+              label:
+                  'Verified Stride ${humanConfidencePct!.toStringAsFixed(0)}%',
+              color: palette.success,
             ),
         ],
       ),

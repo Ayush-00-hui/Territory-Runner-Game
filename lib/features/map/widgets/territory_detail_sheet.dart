@@ -4,6 +4,7 @@ import '../../../core/utils/territory_area_label.dart';
 import '../../../models/territory.dart';
 import '../../../ui/ui.dart';
 import '../services/target_loop_service.dart';
+import 'territory_diorama_modal.dart';
 
 /// Bottom sheet opened when tapping any territory polygon on the map,
 /// showing area name, area covered, shield timer / weak bonus tag, and
@@ -209,6 +210,19 @@ class _TerritoryDetailSheetState extends State<TerritoryDetailSheet> {
                 context,
                 'Target loop outline pinned to your map.',
                 type: AppToastType.success,
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.s8),
+          SecondaryButton(
+            label: 'View 3D diorama',
+            icon: Icons.view_in_ar_rounded,
+            onPressed: () {
+              TerritoryDioramaModal.show(
+                context,
+                polygon: t.polygon,
+                areaSqMeters: t.areaSqMeters,
+                title: _areaName ?? 'Territory Diorama',
               );
             },
           ),

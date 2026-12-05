@@ -12,18 +12,21 @@ import 'package:territory_runner/features/home/widgets/run_bingo_card.dart';
 import 'package:territory_runner/features/home/widgets/territory_rank_card.dart';
 import 'package:territory_runner/features/home/widgets/turf_surge_banner.dart';
 import 'package:territory_runner/features/map/services/detour_drop_service.dart';
+import 'package:territory_runner/features/map/services/loop_forecast_service.dart';
 import 'package:territory_runner/features/map/services/target_loop_service.dart';
 import 'package:territory_runner/features/map/widgets/kinetic_comet_puck.dart';
 import 'package:territory_runner/features/map/widgets/map_hud_pills.dart';
 import 'package:territory_runner/features/map/widgets/map_layers.dart';
 import 'package:territory_runner/features/map/widgets/summary_wellness_cards.dart';
 import 'package:territory_runner/features/map/widgets/territory_detail_sheet.dart';
+import 'package:territory_runner/features/map/widgets/territory_diorama_modal.dart';
 import 'package:territory_runner/features/profile/widgets/shoe_mileage_card.dart';
 import 'package:territory_runner/models/runner_profile.dart';
 import 'package:territory_runner/models/territory.dart';
 import 'package:territory_runner/services/app_preferences.dart';
 import 'package:territory_runner/services/district_combo_service.dart';
 import 'package:territory_runner/services/elevation_splits_service.dart';
+import 'package:territory_runner/services/kinematic_integrity_service.dart';
 import 'package:territory_runner/services/run_bingo_service.dart';
 import 'package:territory_runner/services/shoe_tracker_service.dart';
 import 'package:territory_runner/services/streak_freeze_service.dart';
@@ -517,4 +520,54 @@ void main() {
       expect(find.text('Loop Architect'), findsOneWidget);
     },
   );
+
+  test('LoopForecastService and KinematicIntegrityService compute forecast and denoise spikes', () {
+    final forecast = LoopForecastService.computeForecast(
+      runCoordinates: const [
+        LatLng(51.5074, -0.1278),
+        LatLng(51.5084, -0.1278),
+        LatLng(51.5084, -0.1268),
+      ],
+      currentSpeedKmh: 9.0,
+    );
+    expect(forecast, isNotNull);
+    expect(forecast!.projectedAreaSqMeters, greaterThan(1000));
+    expect(forecast.returnDistanceMeters, greaterThan(50));
+
+    final analyzed = KinematicIntegrityService.analyzeAndDenoise(const [
+      LatLng(51.5074, -0.1278),
+      LatLng(51.5076, -0.1278),
+      LatLng(51.5200, -0.1278), // Multipath spike
+      LatLng(51.5078, -0.1276),
+      LatLng(51.5080, -0.1274),
+    ], durationSeconds: 180);
+    expect(analyzed.report.removedSpikeCount, 1);
+    expect(analyzed.report.isVerifiedHuman, isTrue);
+    expect(analyzed.smoothed.length, greaterThanOrEqualTo(4));
+  });
+
+  testWidgets('TerritoryDioramaModal renders 3D diorama and responds to drag', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapTestWidget(
+        const TerritoryDioramaModal(
+          polygon: [
+            LatLng(51.5074, -0.1278),
+            LatLng(51.5084, -0.1278),
+            LatLng(51.5084, -0.1268),
+          ],
+          areaSqMeters: 12500,
+          title: 'Hyde 3D',
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Hyde 3D'), findsOneWidget);
+    expect(find.textContaining('Drag to rotate 3D diorama'), findsOneWidget);
+    await tester.drag(find.byType(CustomPaint).first, const Offset(40, 20));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Close diorama'), findsOneWidget);
+  });
 }
