@@ -663,6 +663,12 @@ func (a *API) HandleSubmitRun(w http.ResponseWriter, r *http.Request) {
 
 	// 6. Anti-cheat / GPS Anomaly Detection & Spoofing Mitigation (activity-aware & motion-aware)
 	anomalyRes := a.detector.EvaluateTrackWithMotion(req.Points, activityType, req.DurationSeconds, req.DistanceMeters, req.MotionWindows)
+	if mlRes, mlErr := anticheat.EvaluateWithMLSidecar(r.Context(), "", req.Points); mlErr == nil && mlRes != nil {
+		if mlRes.IsAnomaly {
+			anomalyRes.IsAnomaly = true
+			anomalyRes.Reasons = append(anomalyRes.Reasons, "ml_transformer_flagged")
+		}
+	}
 	if anomalyRes.IsAnomaly && anomalyRes.Score >= 50.0 {
 		a.logger.Warn("run rejected due to critical anomaly", "score", anomalyRes.Score, "reasons", anomalyRes.Reasons, "activity_type", activityType)
 		writeError(w, http.StatusUnprocessableEntity, "ANOMALY_REJECTED", strings.Join(anomalyRes.Reasons, "; "))

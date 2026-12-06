@@ -6,14 +6,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:territory_runner/features/history/widgets/splits_table.dart';
 import 'package:territory_runner/features/history/widgets/weekly_run_story_modal.dart';
 import 'package:territory_runner/features/home/widgets/aero_companion_card.dart';
+import 'package:territory_runner/features/home/widgets/daily_pulse_carousel.dart';
 import 'package:territory_runner/features/home/widgets/daily_vibe_card.dart';
 import 'package:territory_runner/features/home/widgets/last_territory_run_card.dart';
 import 'package:territory_runner/features/home/widgets/run_bingo_card.dart';
 import 'package:territory_runner/features/home/widgets/territory_rank_card.dart';
 import 'package:territory_runner/features/home/widgets/turf_surge_banner.dart';
+import 'package:territory_runner/features/map/services/border_breach_service.dart';
 import 'package:territory_runner/features/map/services/detour_drop_service.dart';
 import 'package:territory_runner/features/map/services/loop_forecast_service.dart';
 import 'package:territory_runner/features/map/services/target_loop_service.dart';
+import 'package:territory_runner/features/map/services/turn_guidance_service.dart';
 import 'package:territory_runner/features/map/widgets/kinetic_comet_puck.dart';
 import 'package:territory_runner/features/map/widgets/map_hud_pills.dart';
 import 'package:territory_runner/features/map/widgets/map_layers.dart';
@@ -31,6 +34,7 @@ import 'package:territory_runner/services/run_bingo_service.dart';
 import 'package:territory_runner/services/shoe_tracker_service.dart';
 import 'package:territory_runner/services/streak_freeze_service.dart';
 import 'package:territory_runner/services/streak_reminder_service.dart';
+import 'package:territory_runner/services/turf_season_service.dart';
 import 'package:territory_runner/services/turf_surge_service.dart';
 import 'package:territory_runner/ui/ui.dart';
 
@@ -569,5 +573,133 @@ void main() {
     await tester.drag(find.byType(CustomPaint).first, const Offset(40, 20));
     await tester.pump(const Duration(milliseconds: 50));
     expect(find.text('Close diorama'), findsOneWidget);
+  });
+
+  test('BorderBreachService, TurnGuidanceService, and TurfSeasonService work accurately', () {
+    final rival = Territory(
+      id: 'rival_zone_1',
+      ownerId: 'rival_99',
+      polygon: const [
+        LatLng(51.5070, -0.1280),
+        LatLng(51.5090, -0.1280),
+        LatLng(51.5090, -0.1260),
+        LatLng(51.5070, -0.1260),
+      ],
+      areaSqMeters: 25000,
+      capturedAt: DateTime.now(),
+    );
+
+    final breach = BorderBreachService.detectBreach(
+      currentLocation: const LatLng(51.5080, -0.1270),
+      territories: [rival],
+      currentUserId: 'u1',
+    );
+    expect(breach, isNotNull);
+    expect(breach!.stealableAreaSqMeters, 25000);
+
+    final turn = TurnGuidanceService.computeNextTurn(
+      currentLocation: const LatLng(51.5070, -0.1270),
+      route: const [
+        LatLng(51.5070, -0.1270),
+        LatLng(51.5080, -0.1270),
+        LatLng(51.5080, -0.1260), // 90-degree right turn
+      ],
+    );
+    expect(turn, isNotNull);
+    expect(turn!.isRight, isTrue);
+    expect(turn.instruction, contains('right'));
+
+    final season = TurfSeasonService.currentSeason(now: DateTime(2026, 1, 15));
+    expect(season.seasonNumber, 2);
+    final podium = TurfSeasonService.buildNeighborhoodPodium(
+      territories: [rival],
+      currentUserId: 'u1',
+    );
+    expect(podium.length, 1);
+    expect(podium.first.rank, 1);
+  });
+
+  testWidgets('DailyPulseCarousel renders tabs and switches pages smoothly', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapTestWidget(
+        const DailyPulseCarousel(activeStreakDays: 3, territoryCount: 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daily pulse'), findsOneWidget);
+    expect(find.text('Live Pulse'), findsOneWidget);
+    expect(find.text('Daily Vibe'), findsOneWidget);
+    expect(find.text('Run Bingo'), findsOneWidget);
+
+    await tester.tap(find.text('Run Bingo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Weekly run bingo'), findsOneWidget);
+  });
+
+  test('BorderBreachService, TurnGuidanceService, and TurfSeasonService work accurately', () {
+    final rival = Territory(
+      id: 'rival_zone_1',
+      ownerId: 'rival_99',
+      polygon: const [
+        LatLng(51.5070, -0.1280),
+        LatLng(51.5090, -0.1280),
+        LatLng(51.5090, -0.1260),
+        LatLng(51.5070, -0.1260),
+      ],
+      areaSqMeters: 25000,
+      capturedAt: DateTime.now(),
+    );
+
+    final breach = BorderBreachService.detectBreach(
+      currentLocation: const LatLng(51.5080, -0.1270),
+      territories: [rival],
+      currentUserId: 'u1',
+    );
+    expect(breach, isNotNull);
+    expect(breach!.stealableAreaSqMeters, 25000);
+
+    final turn = TurnGuidanceService.computeNextTurn(
+      currentLocation: const LatLng(51.5070, -0.1270),
+      route: const [
+        LatLng(51.5070, -0.1270),
+        LatLng(51.5080, -0.1270),
+        LatLng(51.5080, -0.1260), // 90-degree right turn
+      ],
+    );
+    expect(turn, isNotNull);
+    expect(turn!.isRight, isTrue);
+    expect(turn.instruction, contains('right'));
+
+    final season = TurfSeasonService.currentSeason(now: DateTime(2026, 1, 15));
+    expect(season.seasonNumber, 2);
+    final podium = TurfSeasonService.buildNeighborhoodPodium(
+      territories: [rival],
+      currentUserId: 'u1',
+    );
+    expect(podium.length, 1);
+    expect(podium.first.rank, 1);
+  });
+
+  testWidgets('DailyPulseCarousel renders tabs and switches pages smoothly', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapTestWidget(
+        const DailyPulseCarousel(activeStreakDays: 3, territoryCount: 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daily pulse'), findsOneWidget);
+    expect(find.text('Live Pulse'), findsOneWidget);
+    expect(find.text('Daily Vibe'), findsOneWidget);
+    expect(find.text('Run Bingo'), findsOneWidget);
+
+    await tester.tap(find.text('Run Bingo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Weekly run bingo'), findsOneWidget);
   });
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/utils/territory_area_label.dart';
 import '../../../models/territory.dart';
+import '../../../services/turf_season_service.dart';
 import '../../../ui/ui.dart';
 import '../services/target_loop_service.dart';
 import 'territory_diorama_modal.dart';
@@ -192,6 +193,14 @@ class _TerritoryDetailSheetState extends State<TerritoryDetailSheet> {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s6),
+                Text(
+                  'S${TurfSeasonService.currentSeason().seasonNumber} · ${TurfSeasonService.currentSeason().daysRemaining}d',
+                  style: AppText.micro.copyWith(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],

@@ -34,10 +34,10 @@ import 'widgets/ghost_runner_picker_sheet.dart';
 import 'widgets/interval_workout_picker_sheet.dart';
 import 'widgets/loop_celebration_overlay.dart';
 import 'widgets/map_demo_runner.dart';
+import 'widgets/dynamic_map_hud_pill.dart';
 import 'widgets/map_exit_dialog.dart';
 import 'widgets/map_floating_controls.dart';
 import 'widgets/map_hud_panel.dart';
-import 'widgets/map_hud_pills.dart';
 import 'widgets/map_layers_sheet.dart';
 import 'widgets/map_run_finisher.dart';
 import 'widgets/map_tools_sheet.dart';
@@ -838,12 +838,10 @@ class _MapScreenState extends State<MapScreen>
                     const SprintIncursionBanner(),
                     const SizedBox(height: 4),
                     const SectorGuardianChip(),
-                    const TurfSurgePill(),
-                    LoopForecastPill(controller: controller),
-                    const TargetLoopPill(),
-                    if (!controller.isRunActive) const QuickLayerToggleStrip(),
-                    const TargetLoopPill(),
-                    if (!controller.isRunActive) const QuickLayerToggleStrip(),
+                    DynamicMapHudPill(
+                      controller: controller,
+                      territoriesNotifier: _territoriesNotifier,
+                    ),
                   ],
                 ),
               ),

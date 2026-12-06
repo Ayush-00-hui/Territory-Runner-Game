@@ -44,8 +44,34 @@ class _MapViewportState extends State<MapViewport>
   late final Animation<double> _weakPulseAnim;
   late final AnimationController _claimSweepController;
   late final Animation<double> _claimSweepAnim;
+  late final AnimationController _locTweenController;
+  LatLng? _fromLoc;
+  LatLng? _toLoc;
   late Set<String> _knownTerritoryIds;
   LatLng? _claimCenter;
+
+  static const ColorFilter _obsidianTileFilter = ColorFilter.matrix(<double>[
+    -0.88,
+    0.0,
+    0.0,
+    0.0,
+    232.0,
+    0.0,
+    -0.86,
+    0.0,
+    0.0,
+    235.0,
+    0.0,
+    0.0,
+    -0.80,
+    0.0,
+    240.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+  ]);
 
   @override
   void initState() {
@@ -66,6 +92,15 @@ class _MapViewportState extends State<MapViewport>
       parent: _claimSweepController,
       curve: Curves.easeOutCubic,
     );
+    _locTweenController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 450),
+    );
+    _toLoc =
+        widget.controller.liveLocationNotifier.value ??
+        widget.controller.currentLocation;
+    _fromLoc = _toLoc;
+    widget.controller.liveLocationNotifier.addListener(_onLiveLocationChanged);
     _knownTerritoryIds = widget.territoriesNotifier.value
         .map((t) => t.id)
         .toSet();
@@ -140,11 +175,41 @@ class _MapViewportState extends State<MapViewport>
     return (deg + 360.0) % 360.0;
   }
 
+  void _onLiveLocationChanged() {
+    if (!mounted) return;
+    final next = widget.controller.liveLocationNotifier.value;
+    if (next == null) return;
+    _fromLoc = _interpolatedLocation ?? next;
+    _toLoc = next;
+    if (AppMotion.isReducedMotion(context) ||
+        widget.controller.isBatterySaverActive) {
+      _locTweenController.value = 1.0;
+    } else {
+      _locTweenController.forward(from: 0.0);
+    }
+  }
+
+  LatLng? get _interpolatedLocation {
+    final a = _fromLoc;
+    final b = _toLoc;
+    if (b == null) return a;
+    if (a == null) return b;
+    final t = Curves.easeOutCubic.transform(_locTweenController.value);
+    return LatLng(
+      a.latitude + (b.latitude - a.latitude) * t,
+      a.longitude + (b.longitude - a.longitude) * t,
+    );
+  }
+
   @override
   void dispose() {
+    widget.controller.liveLocationNotifier.removeListener(
+      _onLiveLocationChanged,
+    );
     widget.territoriesNotifier.removeListener(_onTerritoriesChanged);
     _weakPulseController.dispose();
     _claimSweepController.dispose();
+    _locTweenController.dispose();
     super.dispose();
   }
 
@@ -234,7 +299,12 @@ class _MapViewportState extends State<MapViewport>
               },
             ),
             children: [
-              MapLayers.buildTileLayer(isLight: useLightTiles),
+              useLightTiles
+                  ? MapLayers.buildTileLayer(isLight: true)
+                  : ColorFiltered(
+                      colorFilter: _obsidianTileFilter,
+                      child: MapLayers.buildTileLayer(isLight: false),
+                    ),
               const FogOfWarLayer(),
               const CitadelLayer(),
               const LootCrateLayer(),
@@ -330,35 +400,42 @@ class _MapViewportState extends State<MapViewport>
                   );
                 },
               ),
-              ValueListenableBuilder<LatLng?>(
-                valueListenable: widget.controller.liveLocationNotifier,
-                builder: (context, loc, child) =>
-                    ValueListenableBuilder<LatLng?>(
-                      valueListenable: widget.controller.ghostLocationNotifier,
-                      builder: (context, ghostLoc, _) =>
-                          MapLayers.buildMarkerLayer(
-                            currentLocation:
-                                loc ?? widget.controller.currentLocation,
-                            currentSpeedKmh: widget.controller.currentSpeedKmh,
-                            headingDegrees: _computeHeadingDegrees(
-                              widget.controller.runCoordinates,
+              AnimatedBuilder(
+                animation: _locTweenController,
+                builder: (context, _) => ValueListenableBuilder<LatLng?>(
+                  valueListenable: widget.controller.liveLocationNotifier,
+                  builder: (context, loc, child) =>
+                      ValueListenableBuilder<LatLng?>(
+                        valueListenable:
+                            widget.controller.ghostLocationNotifier,
+                        builder: (context, ghostLoc, _) =>
+                            MapLayers.buildMarkerLayer(
+                              currentLocation:
+                                  _interpolatedLocation ??
+                                  loc ??
+                                  widget.controller.currentLocation,
+                              currentSpeedKmh:
+                                  widget.controller.currentSpeedKmh,
+                              headingDegrees: _computeHeadingDegrees(
+                                widget.controller.runCoordinates,
+                              ),
+                              activeRivalRunners: prefs.showRivalsLayer
+                                  ? widget.controller.activeRivalRunners
+                                  : const {},
+                              ghostLocation: ghostLoc,
+                              closureSnapPoint: widget.controller.isRunActive
+                                  ? widget.controller.nearestClosurePoint
+                                  : null,
+                              isBatterySaverActive:
+                                  widget.controller.isBatterySaverActive,
+                              isReducedMotion:
+                                  MediaQuery.maybeOf(context)
+                                      ?.disableAnimations ??
+                                  false,
+                              palette: palette,
                             ),
-                            activeRivalRunners: prefs.showRivalsLayer
-                                ? widget.controller.activeRivalRunners
-                                : const {},
-                            ghostLocation: ghostLoc,
-                            closureSnapPoint: widget.controller.isRunActive
-                                ? widget.controller.nearestClosurePoint
-                                : null,
-                            isBatterySaverActive:
-                                widget.controller.isBatterySaverActive,
-                            isReducedMotion:
-                                MediaQuery.maybeOf(context)
-                                    ?.disableAnimations ??
-                                false,
-                            palette: palette,
-                          ),
-                    ),
+                      ),
+                ),
               ),
               ValueListenableBuilder<LatLng?>(
                 valueListenable: widget.controller.liveLocationNotifier,

@@ -6,6 +6,7 @@ import '../../../models/duel.dart';
 import '../../../models/friend.dart';
 import '../../../services/api_client.dart';
 import '../../../services/firebase_service.dart';
+import '../../../services/turf_season_service.dart';
 import '../../../ui/ui.dart';
 import '../../gameplay/territory_service.dart';
 import 'friend_requests_inbox_sheet.dart';
@@ -411,6 +412,53 @@ class _SocialHubViewState extends State<SocialHubView> {
           onRefresh: _refreshData,
           onOpenInbox: _openInboxSheet,
           onAddFriend: _openAddFriendSheet,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.s16,
+            0,
+            AppSpacing.s16,
+            AppSpacing.s8,
+          ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s12,
+              vertical: AppSpacing.s8,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.surface2,
+              borderRadius: AppRadius.br12,
+              border: Border.all(color: AppColors.borderSubtle),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.emoji_events_rounded,
+                  size: 15,
+                  color: AppColors.gold,
+                ),
+                const SizedBox(width: AppSpacing.s8),
+                Expanded(
+                  child: Text(
+                    'Turf Season ${TurfSeasonService.currentSeason().seasonNumber} · ${TurfSeasonService.currentSeason().daysRemaining}d left',
+                    style: AppText.micro.copyWith(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  'Top-3 Podium',
+                  style: AppText.micro.copyWith(
+                    color: AppColors.gold,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
         if (_isLoading)
           Padding(
