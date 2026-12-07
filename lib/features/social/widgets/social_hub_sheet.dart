@@ -461,15 +461,12 @@ class _SocialHubViewState extends State<SocialHubView> {
           ),
         ),
         if (_isLoading)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-            child: ClipRRect(
-              borderRadius: AppRadius.brFull,
-              child: const LinearProgressIndicator(
-                minHeight: 2,
-                color: AppColors.accent,
-                backgroundColor: AppColors.surface2,
-              ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+            child: RunningShoeProgressBar(
+              height: 4,
+              color: AppColors.accent,
+              backgroundColor: AppColors.surface2,
             ),
           ),
         if (_errorMessage != null)

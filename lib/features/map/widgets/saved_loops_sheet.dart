@@ -81,7 +81,7 @@ class _SavedLoopsSheetState extends State<SavedLoopsSheet> {
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(AppSpacing.s32),
-                child: CircularProgressIndicator(color: AppColors.accent),
+                child: BasketballSpinner(size: 34),
               ),
             )
           : (_loops == null || _loops!.isEmpty)

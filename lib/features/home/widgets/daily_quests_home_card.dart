@@ -148,18 +148,13 @@ class DailyQuestsHomeCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: AppSpacing.s8),
-                  ClipRRect(
-                    borderRadius: AppRadius.brFull,
-                    child: LinearProgressIndicator(
-                      value: focusQuest.progress,
-                      backgroundColor: AppColors.surface2,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        focusQuest.isCompleted
-                            ? AppColors.accent
-                            : AppColors.accent.withValues(alpha: 0.7),
-                      ),
-                      minHeight: 5,
-                    ),
+                  RunningShoeProgressBar(
+                    value: focusQuest.progress,
+                    height: 5,
+                    backgroundColor: AppColors.surface2,
+                    color: focusQuest.isCompleted
+                        ? AppColors.accent
+                        : AppColors.accent.withValues(alpha: 0.78),
                   ),
                 ],
               ),

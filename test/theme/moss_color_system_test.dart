@@ -39,56 +39,35 @@ double _calculateContrast(Color foreground, Color background) {
 
 void main() {
   group('Phase C2: Minimal Calm Moss Color System Tests', () {
-    test(
-      'Dark theme tokens match minimal Moss and neutral Obsidian specification',
-      () {
-        expect(AppColors.primary, const Color(0xFFA3C586)); // Moss Green
-        expect(
-          AppColors.accent,
-          const Color(0xFFA3C586),
-        ); // Single Accent: Moss Green
-        expect(AppColors.gold, const Color(0xFFD4A373)); // Demoted Ochre / Gold
-        expect(AppColors.bgDeep, const Color(0xFF0D0F11)); // Deep Canvas
-        expect(
-          AppColors.surface,
-          const Color(0xFF16191D),
-        ); // Obsidian Surface 1
-        expect(
-          AppColors.surface2,
-          const Color(0xFF1F2328),
-        ); // Obsidian Surface 2
-        expect(
-          AppColors.bgElevated,
-          const Color(0xFF262B32),
-        ); // Elevated Surface
-        expect(AppColors.border, const Color(0xFF30363D)); // Subtle Border
-        expect(AppColors.borderSubtle, const Color(0xFF252A31));
-        expect(AppColors.rival, const Color(0xFFC25946)); // Muted Terracotta
-        expect(AppColors.onPrimary, const Color(0xFF0D0F11));
-        expect(AppColors.onAccent, const Color(0xFF0D0F11));
-      },
-    );
+    test('Dark theme tokens match Swiss Monochrome specification', () {
+      expect(AppColors.primary, const Color(0xFFFAFAFA));
+      expect(AppColors.accent, const Color(0xFFFAFAFA));
+      expect(AppColors.gold, const Color(0xFFFBBF24));
+      expect(AppColors.bgDeep, const Color(0xFF0A0A0C));
+      expect(AppColors.surface, const Color(0xFF141417));
+      expect(AppColors.surface2, const Color(0xFF1C1C21));
+      expect(AppColors.bgElevated, const Color(0xFF232329));
+      expect(AppColors.border, const Color(0xFF27272E));
+      expect(AppColors.borderSubtle, const Color(0xFF1F1F25));
+      expect(AppColors.rival, const Color(0xFFEF4444));
+      expect(AppColors.onPrimary, const Color(0xFF0A0A0C));
+      expect(AppColors.onAccent, const Color(0xFF0A0A0C));
+    });
 
-    test('Light theme palette matches calm daylight specification with Moss #46663A', () {
+    test('Light theme palette matches Swiss Paper specification', () {
       const palette = AppPalette.light;
-      expect(palette.primary, const Color(0xFF46663A)); // Moss Light
-      expect(
-        palette.accent,
-        const Color(0xFF46663A),
-      ); // Single Accent: Moss Light
-      expect(
-        palette.gold,
-        const Color(0xFF9E6C3B),
-      ); // Demoted Ochre / Gold Light
-      expect(palette.bgDeep, const Color(0xFFF7F8F6)); // Calm daylight base
-      expect(palette.surface, const Color(0xFFFFFFFF)); // Pure white
-      expect(palette.surface2, const Color(0xFFF0F2EE)); // Soft container
-      expect(palette.bgElevated, const Color(0xFFE5E7EB));
-      expect(palette.border, const Color(0xFFD1D5DB));
-      expect(palette.borderSubtle, const Color(0xFFE5E7EB));
-      expect(palette.rival, const Color(0xFFA3412E)); // Terracotta Light
-      expect(palette.onPrimary, const Color(0xFFFFFFFF));
-      expect(palette.onAccent, const Color(0xFFFFFFFF));
+      expect(palette.primary, const Color(0xFF18181B));
+      expect(palette.accent, const Color(0xFF18181B));
+      expect(palette.gold, const Color(0xFFB45309));
+      expect(palette.bgDeep, const Color(0xFFF4F4F5));
+      expect(palette.surface, const Color(0xFFFFFFFF));
+      expect(palette.surface2, const Color(0xFFECECEE));
+      expect(palette.bgElevated, const Color(0xFFE4E4E7));
+      expect(palette.border, const Color(0xFFD4D4D8));
+      expect(palette.borderSubtle, const Color(0xFFE4E4E7));
+      expect(palette.rival, const Color(0xFFDC2626));
+      expect(palette.onPrimary, const Color(0xFFFAFAFA));
+      expect(palette.onAccent, const Color(0xFFFAFAFA));
     });
 
     test('Map territory fill is 18% opacity and outline stroke is 2.0 dp', () {
@@ -122,7 +101,7 @@ void main() {
       expect(layer.polygons, isNotEmpty);
       final poly = layer.polygons.first;
       expect(poly.borderStrokeWidth, equals(2.0));
-      expect(poly.borderColor.toARGB32(), equals(AppColors.primary.toARGB32()));
+      expect(poly.borderColor.toARGB32(), equals(AppColors.mine.toARGB32()));
     });
 
     test('WCAG AAA contrast verified for Dark Mode (> 7.0:1 text, > 3.0:1 graphical)', () {

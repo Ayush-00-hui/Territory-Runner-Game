@@ -41,23 +41,20 @@ void main() {
       );
     });
 
-    test(
-      'Single accent is unified across AppColors and AppPalette (Moss Green)',
-      () {
-        // Dark mode single accent
-        expect(AppColors.accent, const Color(0xFFA3C586));
-        expect(AppColors.mine, AppColors.accent);
-        expect(AppColors.info, AppColors.accent);
-        expect(AppColors.success, AppColors.accent);
+    test('Single accent is unified across AppColors and AppPalette (Swiss Monochrome)', () {
+      // Dark mode single accent
+      expect(AppColors.accent, const Color(0xFFFAFAFA));
+      expect(AppColors.mine, const Color(0xFFFAFAFA));
+      expect(AppColors.info, const Color(0xFF93C5FD));
+      expect(AppColors.success, const Color(0xFF34D399));
 
-        // Light mode single accent
-        expect(AppPalette.light.accent, const Color(0xFF46663A));
-        expect(AppPalette.light.primary, const Color(0xFF46663A));
+      // Light mode single accent
+      expect(AppPalette.light.accent, const Color(0xFF18181B));
+      expect(AppPalette.light.primary, const Color(0xFF18181B));
 
-        // Ochre demoted to gold highlight
-        expect(AppColors.gold, const Color(0xFFD4A373));
-      },
-    );
+      // Trophy gold highlight
+      expect(AppColors.gold, const Color(0xFFFBBF24));
+    });
 
     test('Typography tokens cover Heading 1-4, Body, Label, Stat, Micro', () {
       // Heading 1-4

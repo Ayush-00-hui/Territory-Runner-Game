@@ -215,9 +215,7 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.accent),
-      );
+      return const Center(child: BasketballSpinner(size: 34));
     }
 
     if (_errorMessage != null) {
@@ -532,7 +530,9 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
                 const SizedBox(width: AppSpacing.s8),
                 _buildStatPill(
                   label: 'Territory',
-                  value: '${item.areaClaimed.toStringAsFixed(0)} m²',
+                  value: TerritoryAreaLabel.formatAreaSqMeters(
+                    item.areaClaimed,
+                  ),
                 ),
               ],
             ),
@@ -547,7 +547,7 @@ class _SocialFeedTabState extends State<SocialFeedTab> {
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [AppColors.surface, AppColors.bgDeep],
+                    colors: [AppColors.surface2, AppColors.bgDeep],
                   ),
                   borderRadius: AppRadius.br12,
                   border: Border.all(

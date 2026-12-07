@@ -15,6 +15,7 @@ export 'widgets/app_chip.dart';
 export 'widgets/section_header.dart';
 export 'widgets/app_card.dart';
 export 'widgets/skeleton_box.dart';
+export 'widgets/sport_loaders.dart';
 export 'widgets/empty_state.dart';
 export 'widgets/error_state.dart';
 export 'widgets/sync_chip.dart';

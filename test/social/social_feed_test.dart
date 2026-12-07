@@ -152,7 +152,7 @@ void main() {
       expect(find.text('SwiftRunner'), findsOneWidget);
       expect(find.text('6.50 km'), findsOneWidget);
       expect(find.text('30:00'), findsOneWidget);
-      expect(find.text('8200 m²'), findsOneWidget);
+      expect(find.text('8,200 M²'), findsOneWidget);
       expect(find.text('3 kudos'), findsOneWidget);
 
       // Tap 'clap' reaction chip

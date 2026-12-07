@@ -20,22 +20,19 @@ void main() {
     test(
       'AppColors token palette definitions (Athletic High-Contrast Palette)',
       () {
-        expect(AppColors.bgDeep, const Color(0xFF0D0F11));
-        expect(AppColors.surface, const Color(0xFF16191D));
-        expect(AppColors.primary, const Color(0xFFA3C586));
-        expect(
-          AppColors.accent,
-          const Color(0xFFA3C586),
-        ); // Single Accent: Moss Green
-        expect(AppColors.mine, const Color(0xFFA3C586));
-        expect(AppColors.rival, const Color(0xFFC25946));
+        expect(AppColors.bgDeep, const Color(0xFF0A0A0C));
+        expect(AppColors.surface, const Color(0xFF141417));
+        expect(AppColors.primary, const Color(0xFFFAFAFA));
+        expect(AppColors.accent, const Color(0xFFFAFAFA));
+        expect(AppColors.mine, const Color(0xFFFAFAFA));
+        expect(AppColors.rival, const Color(0xFFEF4444));
         expect(AppColors.warning, const Color(0xFFF59E0B));
-        expect(AppColors.info, const Color(0xFFA3C586));
+        expect(AppColors.info, const Color(0xFF93C5FD));
         expect(AppColors.error, const Color(0xFFDC2626));
-        expect(AppColors.success, const Color(0xFFA3C586));
-        expect(AppColors.gold, const Color(0xFFD4A373)); // Demoted Ochre / Gold
-        expect(AppColors.silver, const Color(0xFFE2E8F0));
-        expect(AppColors.bronze, const Color(0xFFCD7F32));
+        expect(AppColors.success, const Color(0xFF34D399));
+        expect(AppColors.gold, const Color(0xFFFBBF24));
+        expect(AppColors.silver, const Color(0xFFE4E4E7));
+        expect(AppColors.bronze, const Color(0xFFD97706));
       },
     );
 

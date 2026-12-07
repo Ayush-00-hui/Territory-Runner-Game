@@ -702,4 +702,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Weekly run bingo'), findsOneWidget);
   });
+
+  testWidgets(
+    'BasketballSpinner and RunningShoeProgressBar render determinate and indeterminate states cleanly',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrapTestWidget(
+          const Column(
+            children: [
+              BasketballSpinner(size: 30),
+              SizedBox(height: 12),
+              RunningShoeProgressBar(value: 0.65, height: 6),
+              SizedBox(height: 12),
+              RunningShoeProgressBar(value: null, height: 5),
+            ],
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+
+      expect(find.byType(BasketballSpinner), findsOneWidget);
+      expect(find.byType(RunningShoeProgressBar), findsNWidgets(2));
+    },
+  );
 }

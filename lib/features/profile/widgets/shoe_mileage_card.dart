@@ -223,16 +223,11 @@ class _ShoeMileageCardState extends State<ShoeMileageCard> {
                 ],
               ),
               const SizedBox(height: AppSpacing.s10),
-              ClipRRect(
-                borderRadius: AppRadius.brFull,
-                child: SizedBox(
-                  height: 6,
-                  child: LinearProgressIndicator(
-                    value: gear.progress,
-                    backgroundColor: palette.bgDeep,
-                    valueColor: AlwaysStoppedAnimation<Color>(barColor),
-                  ),
-                ),
+              RunningShoeProgressBar(
+                value: gear.progress,
+                height: 6,
+                backgroundColor: palette.bgDeep,
+                color: barColor,
               ),
             ],
           ),

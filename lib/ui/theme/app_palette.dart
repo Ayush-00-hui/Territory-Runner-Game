@@ -127,41 +127,40 @@ class AppPalette extends ThemeExtension<AppPalette> {
     bronze: AppColors.bronze,
   );
 
-  /// Light Palette (Calm Outdoor Daylight Base with Single Accent Moss #46663A)
-  /// Calibrated to meet WCAG AAA (>= 7.0:1 text) and AA (>= 4.5:1 / 3.0:1 graphical).
+  /// Light Palette (Swiss Paper Base with Pure Ink Black #18181B)
   static const AppPalette light = AppPalette(
     brightness: Brightness.light,
-    primary: Color(0xFF46663A), // Moss Light (6.3:1 AAA/AA on white)
-    onPrimary: Color(0xFFFFFFFF),
-    accent: Color(0xFF46663A), // Single Accent Moss Light
-    onAccent: Color(0xFFFFFFFF),
-    primaryContainer: Color(0x2E46663A), // 18% Moss fill
-    accentContainer: Color(0x2E46663A), // 18% Moss fill
-    bgDeep: Color(0xFFF7F8F6), // Calm daylight off-white base
-    bgElevated: Color(0xFFE5E7EB),
-    surface: Color(0xFFFFFFFF), // Pure white surface card
-    surface2: Color(0xFFF0F2EE), // Soft tinted container
-    surfaceGlass: Color(0xF5FFFFFF), // High-opacity daylight HUD
-    border: Color(0xFFD1D5DB),
-    borderSubtle: Color(0xFFE5E7EB),
-    divider: Color(0x140F172A),
+    primary: Color(0xFF18181B),
+    onPrimary: Color(0xFFFAFAFA),
+    accent: Color(0xFF18181B),
+    onAccent: Color(0xFFFAFAFA),
+    primaryContainer: Color(0x1F18181B),
+    accentContainer: Color(0x1F18181B),
+    bgDeep: Color(0xFFF4F4F5),
+    bgElevated: Color(0xFFE4E4E7),
+    surface: Color(0xFFFFFFFF),
+    surface2: Color(0xFFECECEE),
+    surfaceGlass: Color(0xF5FFFFFF),
+    border: Color(0xFFD4D4D8),
+    borderSubtle: Color(0xFFE4E4E7),
+    divider: Color(0x1418181B),
     scrim: Color(0x99000000),
-    disabled: Color(0xFF9CA3AF),
-    textPrimary: Color(0xFF111827), // 16.5:1 AAA on surface
-    textSecondary: Color(0xFF4B5563), // 7.0:1 AAA on surface
-    textMuted: Color(0xFF6B7280), // 4.8:1 AA on surface
-    mine: Color(0xFF46663A),
-    rival: Color(0xFFA3412E), // Terracotta Light (5.2:1 AA)
-    territoryMineFill: Color(0x2E46663A), // 18% Moss fill
-    territoryMineBorder: Color(0xFF46663A),
-    territoryRivalFill: Color(0x2EA3412E), // 18% Terracotta fill
-    territoryRivalBorder: Color(0xFFA3412E),
+    disabled: Color(0xFFA1A1AA),
+    textPrimary: Color(0xFF09090B),
+    textSecondary: Color(0xFF3F3F46),
+    textMuted: Color(0xFF52525B),
+    mine: Color(0xFF18181B),
+    rival: Color(0xFFDC2626),
+    territoryMineFill: Color(0x2E18181B),
+    territoryMineBorder: Color(0xFF18181B),
+    territoryRivalFill: Color(0x2EDC2626),
+    territoryRivalBorder: Color(0xFFDC2626),
     warning: Color(0xFFB45309),
     error: Color(0xFFB91C1C),
-    info: Color(0xFF46663A),
-    success: Color(0xFF2E6930),
-    gold: Color(0xFF9E6C3B), // Warm Ochre / Gold
-    silver: Color(0xFF64748B),
+    info: Color(0xFF1D4ED8),
+    success: Color(0xFF047857),
+    gold: Color(0xFFB45309),
+    silver: Color(0xFF71717A),
     bronze: Color(0xFF9A3412),
   );
 

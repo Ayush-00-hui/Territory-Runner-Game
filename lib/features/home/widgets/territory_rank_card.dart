@@ -136,14 +136,11 @@ class TerritoryRankCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.s12),
-          ClipRRect(
-            borderRadius: AppRadius.brFull,
-            child: LinearProgressIndicator(
-              value: state.progress,
-              minHeight: 7,
-              backgroundColor: AppColors.surface2,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
-            ),
+          RunningShoeProgressBar(
+            value: state.progress,
+            height: 6,
+            color: AppColors.accent,
+            backgroundColor: AppColors.surface2,
           ),
           const SizedBox(height: AppSpacing.s8),
           Row(

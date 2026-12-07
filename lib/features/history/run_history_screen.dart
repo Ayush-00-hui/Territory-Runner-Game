@@ -236,14 +236,7 @@ class _RunHistoryScreenState extends State<RunHistoryScreen> {
             tooltip: 'Sync cloud runs',
             onPressed: _isSyncingCloud ? null : _syncServerRuns,
             icon: _isSyncingCloud
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.accent,
-                    ),
-                  )
+                ? const BasketballSpinner(size: 18)
                 : const Icon(
                     Icons.cloud_sync_outlined,
                     color: AppColors.textSecondary,
