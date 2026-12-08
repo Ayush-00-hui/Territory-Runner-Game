@@ -66,6 +66,7 @@ class AppPreferences {
   bool _showTerritoriesLayer = true;
   bool _showRivalsLayer = true;
   bool _showExploredGridLayer = true;
+  bool _showHeatmapLayer = false;
   bool _highContrastMapLayer = false;
   bool _isDemoModeUnlocked = false;
   bool _isDemoModeEnabled = false;
@@ -123,6 +124,7 @@ class AppPreferences {
   bool get showTerritoriesLayer => _showTerritoriesLayer;
   bool get showRivalsLayer => _showRivalsLayer;
   bool get showExploredGridLayer => _showExploredGridLayer;
+  bool get showHeatmapLayer => _showHeatmapLayer;
   bool get highContrastMapLayer => _highContrastMapLayer;
   bool get isDemoModeUnlocked => _isDemoModeUnlocked;
   bool get isDemoModeEnabled => _isDemoModeEnabled;
@@ -382,11 +384,13 @@ class AppPreferences {
     bool? showTerritories,
     bool? showRivals,
     bool? showExploredGrid,
+    bool? showHeatmap,
     bool? highContrast,
   }) async {
     if (showTerritories != null) _showTerritoriesLayer = showTerritories;
     if (showRivals != null) _showRivalsLayer = showRivals;
     if (showExploredGrid != null) _showExploredGridLayer = showExploredGrid;
+    if (showHeatmap != null) _showHeatmapLayer = showHeatmap;
     if (highContrast != null) _highContrastMapLayer = highContrast;
     mapLayersNotifier.value++;
     await _safeSet('map_layers', (prefs) async {

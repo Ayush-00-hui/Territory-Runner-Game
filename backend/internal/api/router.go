@@ -52,10 +52,11 @@ func SetupRouter(api *API, authenticator *auth.Authenticator, allowedOrigins ...
 		MaxAge:           300,
 	}))
 
-	// Public Health, Readiness, and Observability Endpoints
+	// Public Health, Readiness, Config, and Observability Endpoints
 	r.Get("/healthz", api.HandleHealthz)
 	r.Get("/readyz", api.HandleReadyz)
 	r.Get("/metrics", api.HandleMetrics)
+	r.Get("/v1/config", api.HandleGetConfig)
 
 	// Real-Time WebSocket Route
 	r.Get("/v1/ws", api.HandleWebSocket)

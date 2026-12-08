@@ -663,7 +663,12 @@ func (a *API) HandleSubmitRun(w http.ResponseWriter, r *http.Request) {
 
 	// 6. Anti-cheat / GPS Anomaly Detection & Spoofing Mitigation (activity-aware & motion-aware)
 	anomalyRes := a.detector.EvaluateTrackWithMotion(req.Points, activityType, req.DurationSeconds, req.DistanceMeters, req.MotionWindows)
+	var mlHumanConfidence *float64
+	var mlTransportMode string
 	if mlRes, mlErr := anticheat.EvaluateWithMLSidecar(r.Context(), "", req.Points); mlErr == nil && mlRes != nil {
+		conf := mlRes.HumanConfidence
+		mlHumanConfidence = &conf
+		mlTransportMode = mlRes.TransportMode
 		if mlRes.IsAnomaly {
 			anomalyRes.IsAnomaly = true
 			anomalyRes.Reasons = append(anomalyRes.Reasons, "ml_transformer_flagged")
@@ -718,6 +723,10 @@ func (a *API) HandleSubmitRun(w http.ResponseWriter, r *http.Request) {
 		a.logger.Error("failed to capture run and mutate territories", "error", err)
 		writeError(w, http.StatusInternalServerError, "TRANSACTION_FAILED", "Failed to persist territory capture")
 		return
+	}
+	if mlHumanConfidence != nil {
+		result.MLHumanConfidence = mlHumanConfidence
+		result.MLTransportMode = mlTransportMode
 	}
 
 	if runRecord.Status == "flagged_review" {
@@ -2089,6 +2098,15 @@ func (a *API) HandleReportContent(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, map[string]interface{}{
 		"status": "reported",
 		"id":     report.ID,
+	})
+}
+
+// HandleGetConfig handles GET /v1/config and returns Play Store version gate metadata.
+func (a *API) HandleGetConfig(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]interface{}{
+		"min_supported_build": 1,
+		"latest_version":      "1.0.0",
+		"play_store_url":      "https://play.google.com/store/apps/details?id=com.territoryrunner.app",
 	})
 }
 

@@ -83,7 +83,7 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(AppSpacing.s32),
-                child: CircularProgressIndicator(color: AppColors.accent),
+                child: BasketballSpinner(size: 32),
               ),
             )
           : SingleChildScrollView(
@@ -201,13 +201,11 @@ class _TrainingPlansSheetState extends State<TrainingPlansSheet> {
                 ),
               ),
               const SizedBox(height: AppSpacing.s6),
-              LinearProgressIndicator(
+              RunningShoeProgressBar(
                 value: total > 0 ? completedCount / total : 0.0,
                 backgroundColor: AppColors.surface2,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  AppColors.accent,
-                ),
-                minHeight: 4,
+                color: AppColors.accent,
+                height: 4,
               ),
             ] else ...[
               PrimaryButton(

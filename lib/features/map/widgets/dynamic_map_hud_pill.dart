@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/utils/territory_area_label.dart';
 import '../../../models/territory.dart';
@@ -13,8 +14,8 @@ import '../services/turn_guidance_service.dart';
 import 'map_hud_pills.dart';
 
 /// Unified adaptive Dynamic-Island-style map HUD pill that surfaces the single
-/// highest-priority status (Border Breach -> Turn Cue -> Loop Forecast -> Target/Surge).
-class DynamicMapHudPill extends StatelessWidget {
+/// highest-priority status (Border Breach -> Snap-to-Close -> Turn Cue -> Loop Forecast -> Target/Surge).
+class DynamicMapHudPill extends StatefulWidget {
   final MapRunController controller;
   final ValueNotifier<List<Territory>> territoriesNotifier;
 
@@ -25,38 +26,58 @@ class DynamicMapHudPill extends StatelessWidget {
   });
 
   @override
+  State<DynamicMapHudPill> createState() => _DynamicMapHudPillState();
+}
+
+class _DynamicMapHudPillState extends State<DynamicMapHudPill> {
+  bool _wasInSnapZone = false;
+
+  @override
   Widget build(BuildContext context) {
     final palette = context.palette;
 
     return ListenableBuilder(
       listenable: Listenable.merge([
-        controller.runPathUpdateNotifier,
-        controller.liveLocationNotifier,
+        widget.controller.runPathUpdateNotifier,
+        widget.controller.liveLocationNotifier,
         TargetLoopService().targetLoopNotifier,
-        territoriesNotifier,
+        widget.territoriesNotifier,
       ]),
       builder: (context, _) {
         final loc =
-            controller.liveLocationNotifier.value ?? controller.currentLocation;
+            widget.controller.liveLocationNotifier.value ??
+            widget.controller.currentLocation;
         final targetLoop = TargetLoopService().targetLoopNotifier.value;
 
         Widget pillContent = const SizedBox.shrink();
 
-        if (controller.isRunActive) {
+        if (widget.controller.isRunActive) {
           final breach = BorderBreachService.detectBreach(
             currentLocation: loc,
-            territories: territoriesNotifier.value,
+            territories: widget.territoriesNotifier.value,
             currentUserId: FirebaseService().currentUserId,
           );
           final turn = TurnGuidanceService.computeNextTurn(
             currentLocation: loc,
-            route: controller.activeSuggestedRoute?.polyline ?? targetLoop,
+            route:
+                widget.controller.activeSuggestedRoute?.polyline ?? targetLoop,
           );
           final forecast = LoopForecastService.computeForecast(
-            runCoordinates: controller.runCoordinates,
-            closureTarget: controller.nearestClosurePoint,
-            currentSpeedKmh: controller.currentSpeedKmh,
+            runCoordinates: widget.controller.runCoordinates,
+            closureTarget: widget.controller.nearestClosurePoint,
+            currentSpeedKmh: widget.controller.currentSpeedKmh,
           );
+
+          final inSnapZone =
+              forecast != null &&
+              forecast.isMeaningful &&
+              forecast.returnDistanceMeters <= 30.0;
+          if (inSnapZone && !_wasInSnapZone) {
+            _wasInSnapZone = true;
+            HapticFeedback.mediumImpact();
+          } else if (!inSnapZone) {
+            _wasInSnapZone = false;
+          }
 
           if (breach != null) {
             final stealArea = TerritoryAreaLabel.formatAreaSqMeters(
@@ -67,6 +88,17 @@ class DynamicMapHudPill extends StatelessWidget {
               icon: Icons.warning_amber_rounded,
               text: 'Border Breached · Close to steal $stealArea',
               accent: palette.rival,
+            );
+          } else if (inSnapZone) {
+            final area = TerritoryAreaLabel.formatAreaSqMeters(
+              forecast.projectedAreaSqMeters,
+            );
+            final distM = forecast.returnDistanceMeters.round();
+            pillContent = _AdaptivePill(
+              key: const ValueKey('snap'),
+              icon: Icons.adjust_rounded,
+              text: 'Snap to close · ${distM}m (+$area)',
+              accent: palette.success,
             );
           } else if (turn != null) {
             pillContent = _AdaptivePill(
@@ -92,6 +124,7 @@ class DynamicMapHudPill extends StatelessWidget {
             );
           }
         } else {
+          _wasInSnapZone = false;
           final surgeActive = TurfSurgeService().isSurgeActive();
           pillContent = Column(
             key: const ValueKey('idle'),

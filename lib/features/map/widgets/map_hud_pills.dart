@@ -145,6 +145,18 @@ class QuickLayerToggleStrip extends StatelessWidget {
                       );
                     },
                   ),
+                  const SizedBox(width: AppSpacing.s6),
+                  _LayerChip(
+                    label: 'Heatmap',
+                    active: prefs.showHeatmapLayer,
+                    activeColor: palette.info,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      prefs.setMapLayerVisibility(
+                        showHeatmap: !prefs.showHeatmapLayer,
+                      );
+                    },
+                  ),
                 ],
               ),
             ),

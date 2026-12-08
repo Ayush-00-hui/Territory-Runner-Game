@@ -91,14 +91,11 @@ class CityExplorationSheet extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16.0),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6.0),
-            child: LinearProgressIndicator(
-              value: (pct / 100.0).clamp(0.01, 1.0),
-              backgroundColor: AppColors.surface2,
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-              minHeight: 8.0,
-            ),
+          RunningShoeProgressBar(
+            value: (pct / 100.0).clamp(0.01, 1.0),
+            backgroundColor: AppColors.surface2,
+            color: AppColors.accent,
+            height: 7.0,
           ),
           const SizedBox(height: 20.0),
           Container(

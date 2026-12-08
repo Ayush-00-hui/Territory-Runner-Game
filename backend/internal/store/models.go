@@ -191,6 +191,8 @@ type CaptureResult struct {
 	PlayerTotalAreaSqm float64  `json:"player_total_area_sqm"`
 	TerritoryGeoJSON   string   `json:"territory_geojson,omitempty"`
 	RivalsAffected     []string `json:"rivals_affected,omitempty"`
+	MLHumanConfidence  *float64 `json:"ml_human_confidence,omitempty"`
+	MLTransportMode    string   `json:"ml_transport_mode,omitempty"`
 }
 
 // LeaderboardEntry represents a ranked runner.

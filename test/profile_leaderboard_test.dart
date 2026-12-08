@@ -123,7 +123,7 @@ void main() {
       expect(find.textContaining('Resets in '), findsOneWidget);
 
       // Verify 3 live daily quest progress bars & completion indicators render
-      expect(find.byType(LinearProgressIndicator), findsNWidgets(3));
+      expect(find.byType(RunningShoeProgressBar), findsNWidgets(3));
       expect(find.textContaining('% complete'), findsNWidgets(3));
 
       // Verify Trophy Case shelf header

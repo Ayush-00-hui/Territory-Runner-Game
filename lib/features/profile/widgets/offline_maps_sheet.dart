@@ -258,14 +258,13 @@ class _OfflineMapsSheetState extends State<OfflineMapsSheet> {
                   ],
                 ),
                 const SizedBox(height: 6),
-                LinearProgressIndicator(
+                RunningShoeProgressBar(
                   value: _totalToDownload > 0
                       ? (_downloaded / _totalToDownload)
                       : null,
                   backgroundColor: AppColors.surface2,
                   color: AppColors.accent,
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(3),
+                  height: 6,
                 ),
               ],
             ),

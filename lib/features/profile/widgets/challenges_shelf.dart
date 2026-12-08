@@ -220,18 +220,13 @@ class ChallengesShelf extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.s10),
-        ClipRRect(
-          borderRadius: AppSpacing.brFull,
-          child: LinearProgressIndicator(
-            value: progress,
-            backgroundColor: AppColors.surface2,
-            valueColor: AlwaysStoppedAnimation<Color>(
-              isCompleted
-                  ? AppColors.accent
-                  : AppColors.accent.withValues(alpha: 0.6),
-            ),
-            minHeight: 6,
-          ),
+        RunningShoeProgressBar(
+          value: progress,
+          backgroundColor: AppColors.surface2,
+          color: isCompleted
+              ? AppColors.accent
+              : AppColors.accent.withValues(alpha: 0.6),
+          height: 6,
         ),
         const SizedBox(height: 4),
         Row(

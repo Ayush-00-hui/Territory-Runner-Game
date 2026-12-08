@@ -9,6 +9,7 @@ import '../../../models/territory.dart';
 import '../../../services/app_preferences.dart';
 import '../../../services/exploration_service.dart';
 import '../../../services/firebase_service.dart';
+import '../../../services/run_log_service.dart';
 import '../../../ui/ui.dart';
 import '../controllers/map_run_controller.dart';
 import '../services/detour_drop_service.dart';
@@ -313,6 +314,18 @@ class _MapViewportState extends State<MapViewport>
                   exploredPolygons,
                   palette: palette,
                   highContrast: prefs.highContrastMapLayer,
+                ),
+              if (prefs.showHeatmapLayer && RunLogService().isBoxOpen)
+                MapLayers.buildHeatmapLayer(
+                  RunLogService()
+                      .getAllRuns()
+                      .map(
+                        (r) => r.samples
+                            .map((s) => LatLng(s.lat, s.lng))
+                            .toList(growable: false),
+                      )
+                      .toList(growable: false),
+                  palette: palette,
                 ),
               if (prefs.showTerritoriesLayer) ...[
                 ValueListenableBuilder<List<Territory>>(

@@ -660,6 +660,24 @@ class MapLayers {
     return PolygonLayer(polygons: polygons);
   }
 
+  /// Renders translucent layered route strokes as a personal activity heatmap.
+  static PolylineLayer buildHeatmapLayer(
+    List<List<LatLng>> routes, {
+    AppPalette palette = AppPalette.dark,
+  }) {
+    final polylines = routes
+        .where((pts) => pts.length >= 2)
+        .map(
+          (pts) => Polyline(
+            points: pts,
+            color: palette.info.withValues(alpha: 0.24),
+            strokeWidth: 7.0,
+          ),
+        )
+        .toList(growable: false);
+    return PolylineLayer(polylines: polylines);
+  }
+
   /// Renders a live translucent capture-preview fill inside the runner's active loop.
   static PolygonLayer buildEnclosurePreviewLayer(
     List<LatLng> path, {

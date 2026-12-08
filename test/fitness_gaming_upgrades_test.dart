@@ -27,6 +27,7 @@ import 'package:territory_runner/features/profile/widgets/shoe_mileage_card.dart
 import 'package:territory_runner/models/runner_profile.dart';
 import 'package:territory_runner/models/territory.dart';
 import 'package:territory_runner/services/app_preferences.dart';
+import 'package:territory_runner/services/app_version_check_service.dart';
 import 'package:territory_runner/services/district_combo_service.dart';
 import 'package:territory_runner/services/elevation_splits_service.dart';
 import 'package:territory_runner/services/kinematic_integrity_service.dart';
@@ -723,6 +724,56 @@ void main() {
 
       expect(find.byType(BasketballSpinner), findsOneWidget);
       expect(find.byType(RunningShoeProgressBar), findsNWidgets(2));
+    },
+  );
+
+  testWidgets(
+    'Heatmap layer chip toggles and AppVersionConfig checks updates',
+    (tester) async {
+      final heatmap = MapLayers.buildHeatmapLayer(const [
+        [LatLng(51.5074, -0.1278), LatLng(51.5084, -0.1278)],
+      ]);
+      expect(heatmap.polylines.length, 1);
+
+      final cfg = AppVersionConfig.fromJson({
+        'min_supported_build': 5,
+        'latest_version': '1.2.0',
+      });
+      expect(cfg.isUpdateRequired(4), isTrue);
+      expect(cfg.isUpdateRequired(5), isFalse);
+
+      await AppPreferences().setMapLayerVisibility(showHeatmap: false);
+      await tester.pumpWidget(_wrapTestWidget(const QuickLayerToggleStrip()));
+      await tester.pumpAndSettle();
+      expect(find.text('Heatmap'), findsOneWidget);
+      await tester.tap(find.text('Heatmap'));
+      await tester.pumpAndSettle();
+      expect(AppPreferences().showHeatmapLayer, isTrue);
+    },
+  );
+
+  testWidgets(
+    'Heatmap layer chip toggles and AppVersionConfig checks updates',
+    (tester) async {
+      final heatmap = MapLayers.buildHeatmapLayer(const [
+        [LatLng(51.5074, -0.1278), LatLng(51.5084, -0.1278)],
+      ]);
+      expect(heatmap.polylines.length, 1);
+
+      final cfg = AppVersionConfig.fromJson({
+        'min_supported_build': 5,
+        'latest_version': '1.2.0',
+      });
+      expect(cfg.isUpdateRequired(4), isTrue);
+      expect(cfg.isUpdateRequired(5), isFalse);
+
+      await AppPreferences().setMapLayerVisibility(showHeatmap: false);
+      await tester.pumpWidget(_wrapTestWidget(const QuickLayerToggleStrip()));
+      await tester.pumpAndSettle();
+      expect(find.text('Heatmap'), findsOneWidget);
+      await tester.tap(find.text('Heatmap'));
+      await tester.pumpAndSettle();
+      expect(AppPreferences().showHeatmapLayer, isTrue);
     },
   );
 }

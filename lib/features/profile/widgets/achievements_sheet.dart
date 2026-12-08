@@ -61,7 +61,7 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(AppSpacing.s32),
-                child: CircularProgressIndicator(color: AppColors.accent),
+                child: BasketballSpinner(size: 32),
               ),
             )
           : Column(
@@ -147,14 +147,11 @@ class _AchievementsSheetState extends State<AchievementsSheet> {
               ),
             ),
             const SizedBox(height: AppSpacing.s12),
-            ClipRRect(
-              borderRadius: AppSpacing.br8,
-              child: LinearProgressIndicator(
-                value: prog.progressFraction,
-                backgroundColor: AppColors.surface2,
-                valueColor: AlwaysStoppedAnimation<Color>(tierColor),
-                minHeight: 4,
-              ),
+            RunningShoeProgressBar(
+              value: prog.progressFraction,
+              backgroundColor: AppColors.surface2,
+              color: tierColor,
+              height: 4,
             ),
             const SizedBox(height: AppSpacing.s6),
             Row(
