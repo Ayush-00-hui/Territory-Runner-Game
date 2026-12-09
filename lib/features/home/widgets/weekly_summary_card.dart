@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart' hide Path;
 
+import '../../../core/utils/territory_area_label.dart';
 import '../../../models/runner_profile.dart';
 import '../../../models/territory.dart';
 import '../../../services/run_log_service.dart';
@@ -10,10 +12,9 @@ import '../../../ui/ui.dart';
 import '../../history/widgets/weekly_run_story_modal.dart';
 
 /// Athlete Weekly Performance Summary Card
-/// Displays real distance, territory area, and run count from the past 7 days.
-/// Uses [RunLogService] for all real completed runs and falls back to [territories]
-/// when run logs are not yet initialized. Zero synthetic preview data.
-class WeeklySummaryCard extends StatelessWidget {
+/// Displays real distance, territory area, and run count from the past 7 days
+/// with an interactive 7-day bar chart supporting tap and horizontal drag inspection.
+class WeeklySummaryCard extends StatefulWidget {
   final RunnerProfile profile;
   final List<Territory> territories;
 
@@ -22,6 +23,35 @@ class WeeklySummaryCard extends StatelessWidget {
     required this.profile,
     required this.territories,
   });
+
+  @override
+  State<WeeklySummaryCard> createState() => _WeeklySummaryCardState();
+}
+
+class _WeeklySummaryCardState extends State<WeeklySummaryCard> {
+  int? _selectedDayIndex;
+
+  static const _fullDayNames = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+
+  void _selectDayFromOffset(double localX, double chartWidth) {
+    if (chartWidth <= 0) return;
+    const double barWidth = 14.0;
+    final double spacing = (chartWidth - (7 * barWidth)) / 8;
+    final double slotWidth = barWidth + spacing;
+    final int idx = ((localX - spacing / 2) / slotWidth).floor().clamp(0, 6);
+    if (_selectedDayIndex != idx) {
+      HapticFeedback.selectionClick();
+      setState(() => _selectedDayIndex = idx);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,17 +65,22 @@ class WeeklySummaryCard extends StatelessWidget {
 
         final List<Territory> weekTerritories = [];
         final List<double> dayVolumes = List.filled(7, 0.0);
+        final List<double> dayDistanceKm = List.filled(7, 0.0);
+        final List<double> dayAreaM2 = List.filled(7, 0.0);
+        final List<int> dayRunCounts = List.filled(7, 0);
         final dayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
         double territoryDistanceKm = 0.0;
         double territoryAreaM2 = 0.0;
 
-        for (final t in territories) {
+        for (final t in widget.territories) {
           final diff = now.difference(t.capturedAt).inDays;
           if (diff >= 0 && diff < 7) {
             weekTerritories.add(t);
             territoryAreaM2 += t.areaSqMeters;
             final dayIndex = (t.capturedAt.weekday - 1) % 7;
             dayVolumes[dayIndex] += t.areaSqMeters;
+            dayAreaM2[dayIndex] += t.areaSqMeters;
+            dayRunCounts[dayIndex] += 1;
 
             if (t.polygon.length >= 2) {
               double meters = 0.0;
@@ -53,7 +88,9 @@ class WeeklySummaryCard extends StatelessWidget {
                 meters += distance(t.polygon[i], t.polygon[i + 1]);
               }
               meters += distance(t.polygon.last, t.polygon.first);
-              territoryDistanceKm += meters / 1000.0;
+              final km = meters / 1000.0;
+              territoryDistanceKm += km;
+              dayDistanceKm[dayIndex] += km;
             }
           }
         }
@@ -74,6 +111,9 @@ class WeeklySummaryCard extends StatelessWidget {
             double loggedKm = 0.0;
             double loggedArea = 0.0;
             final List<double> runVolumes = List.filled(7, 0.0);
+            final List<double> runDistances = List.filled(7, 0.0);
+            final List<double> runAreas = List.filled(7, 0.0);
+            final List<int> runCounts = List.filled(7, 0);
 
             for (final r in weekRuns) {
               loggedKm += r.distanceM / 1000.0;
@@ -82,6 +122,9 @@ class WeeklySummaryCard extends StatelessWidget {
               runVolumes[dayIndex] += r.claimedAreaSqM > 0
                   ? r.claimedAreaSqM
                   : r.distanceM;
+              runDistances[dayIndex] += r.distanceM / 1000.0;
+              runAreas[dayIndex] += r.claimedAreaSqM;
+              runCounts[dayIndex] += 1;
             }
 
             weeklyDistanceKm = math.max(loggedKm, territoryDistanceKm);
@@ -89,6 +132,9 @@ class WeeklySummaryCard extends StatelessWidget {
             weeklyRunsCount = math.max(weekRuns.length, weekTerritories.length);
             for (int i = 0; i < 7; i++) {
               dayVolumes[i] = math.max(dayVolumes[i], runVolumes[i]);
+              dayDistanceKm[i] = math.max(dayDistanceKm[i], runDistances[i]);
+              dayAreaM2[i] = math.max(dayAreaM2[i], runAreas[i]);
+              dayRunCounts[i] = math.max(dayRunCounts[i], runCounts[i]);
             }
           }
         }
@@ -148,20 +194,101 @@ class WeeklySummaryCard extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: AppSpacing.s20),
+              const SizedBox(height: AppSpacing.s16),
 
-              // 7-Day Clean Bar Chart (Real data only)
-              SizedBox(
-                height: 90,
-                width: double.infinity,
-                child: CustomPaint(
-                  painter: _WeeklyBarChartPainter(
-                    dayVolumes: dayVolumes,
-                    maxVolume: maxVolume,
-                    dayNames: dayNames,
-                    currentDayIndex: (now.weekday - 1) % 7,
-                  ),
-                ),
+              // Selected day inspection pill (when user taps or scrubs a bar)
+              AnimatedSize(
+                duration: AppMotion.fast,
+                curve: Curves.easeOutCubic,
+                child: _selectedDayIndex == null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.s10),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.s10,
+                            vertical: AppSpacing.s6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surface2,
+                            borderRadius: AppRadius.br12,
+                            border: Border.all(color: AppColors.borderSubtle),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${_fullDayNames[_selectedDayIndex!]} · '
+                                  '${dayDistanceKm[_selectedDayIndex!].toStringAsFixed(1)} km · '
+                                  '${TerritoryAreaLabel.formatAreaSqMeters(dayAreaM2[_selectedDayIndex!])} · '
+                                  '${dayRunCounts[_selectedDayIndex!]} '
+                                  '${dayRunCounts[_selectedDayIndex!] == 1 ? 'run' : 'runs'}',
+                                  style: AppText.caption.copyWith(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.w600,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () =>
+                                    setState(() => _selectedDayIndex = null),
+                                behavior: HitTestBehavior.opaque,
+                                child: const Padding(
+                                  padding: EdgeInsets.only(left: AppSpacing.s8),
+                                  child: Icon(
+                                    Icons.close_rounded,
+                                    size: 14,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+              ),
+
+              // 7-Day Interactive Bar Chart (Real data only)
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (d) => _selectDayFromOffset(
+                      d.localPosition.dx,
+                      constraints.maxWidth,
+                    ),
+                    onHorizontalDragUpdate: (d) => _selectDayFromOffset(
+                      d.localPosition.dx,
+                      constraints.maxWidth,
+                    ),
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(begin: 0.0, end: 1.0),
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, progress, _) {
+                        return SizedBox(
+                          height: 90,
+                          width: double.infinity,
+                          child: CustomPaint(
+                            painter: _WeeklyBarChartPainter(
+                              dayVolumes: dayVolumes,
+                              maxVolume: maxVolume,
+                              dayNames: dayNames,
+                              currentDayIndex: (now.weekday - 1) % 7,
+                              selectedDayIndex: _selectedDayIndex,
+                              revealProgress: progress,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
 
               if (!hasWeeklyData) ...[
@@ -180,11 +307,11 @@ class WeeklySummaryCard extends StatelessWidget {
                 child: GestureDetector(
                   onTap: () => WeeklyRunStoryModal.show(
                     context,
-                    profile: profile,
+                    profile: widget.profile,
                     weeklyDistanceKm: weeklyDistanceKm,
                     weeklyAreaM2: weeklyAreaM2,
                     weeklyRunsCount: weeklyRunsCount,
-                    activeStreakDays: profile.currentStreak,
+                    activeStreakDays: widget.profile.currentStreak,
                   ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -270,12 +397,16 @@ class _WeeklyBarChartPainter extends CustomPainter {
   final double maxVolume;
   final List<String> dayNames;
   final int currentDayIndex;
+  final int? selectedDayIndex;
+  final double revealProgress;
 
   _WeeklyBarChartPainter({
     required this.dayVolumes,
     required this.maxVolume,
     required this.dayNames,
     required this.currentDayIndex,
+    this.selectedDayIndex,
+    this.revealProgress = 1.0,
   });
 
   @override
@@ -303,9 +434,14 @@ class _WeeklyBarChartPainter extends CustomPainter {
 
       // Draw active fill (crisp, zero blur or glow)
       final double val = dayVolumes[i];
+      final bool isSelected = selectedDayIndex == i;
       if (val > 0) {
-        final double fillFraction = (val / maxVolume).clamp(0.18, 1.0);
-        final double barH = chartHeight * fillFraction;
+        final double fillFraction =
+            (val / maxVolume).clamp(0.18, 1.0) * revealProgress;
+        final double barH = (chartHeight * fillFraction).clamp(
+          4.0,
+          chartHeight,
+        );
         final double barY = chartHeight - barH;
 
         final barRRect = RRect.fromRectAndRadius(
@@ -314,7 +450,7 @@ class _WeeklyBarChartPainter extends CustomPainter {
         );
 
         final barPaint = Paint()..style = PaintingStyle.fill;
-        if (i == currentDayIndex) {
+        if (isSelected || i == currentDayIndex) {
           barPaint.shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -324,15 +460,24 @@ class _WeeklyBarChartPainter extends CustomPainter {
           barPaint.color = AppColors.accentContainer;
         }
         canvas.drawRRect(barRRect, barPaint);
+      } else if (isSelected) {
+        canvas.drawRRect(
+          trackRRect,
+          Paint()
+            ..color = AppColors.accent.withValues(alpha: 0.35)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5,
+        );
       }
 
       // Draw day label
       final isToday = i == currentDayIndex;
+      final isHighlighted = isSelected || isToday;
       final textSpan = TextSpan(
         text: dayNames[i],
         style: AppText.labelSmall.copyWith(
-          color: isToday ? AppColors.accent : AppColors.textMuted,
-          fontWeight: isToday ? FontWeight.w700 : FontWeight.w600,
+          color: isHighlighted ? AppColors.accent : AppColors.textMuted,
+          fontWeight: isHighlighted ? FontWeight.w700 : FontWeight.w600,
         ),
       );
       final textPainter = TextPainter(
@@ -359,6 +504,8 @@ class _WeeklyBarChartPainter extends CustomPainter {
   bool shouldRepaint(covariant _WeeklyBarChartPainter oldDelegate) {
     return oldDelegate.dayVolumes != dayVolumes ||
         oldDelegate.maxVolume != maxVolume ||
-        oldDelegate.currentDayIndex != currentDayIndex;
+        oldDelegate.currentDayIndex != currentDayIndex ||
+        oldDelegate.selectedDayIndex != selectedDayIndex ||
+        oldDelegate.revealProgress != revealProgress;
   }
 }

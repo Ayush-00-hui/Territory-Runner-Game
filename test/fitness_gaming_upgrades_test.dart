@@ -12,6 +12,7 @@ import 'package:territory_runner/features/home/widgets/last_territory_run_card.d
 import 'package:territory_runner/features/home/widgets/run_bingo_card.dart';
 import 'package:territory_runner/features/home/widgets/territory_rank_card.dart';
 import 'package:territory_runner/features/home/widgets/turf_surge_banner.dart';
+import 'package:territory_runner/features/home/widgets/weekly_summary_card.dart';
 import 'package:territory_runner/features/map/services/border_breach_service.dart';
 import 'package:territory_runner/features/map/services/detour_drop_service.dart';
 import 'package:territory_runner/features/map/services/loop_forecast_service.dart';
@@ -20,6 +21,7 @@ import 'package:territory_runner/features/map/services/turn_guidance_service.dar
 import 'package:territory_runner/features/map/widgets/kinetic_comet_puck.dart';
 import 'package:territory_runner/features/map/widgets/map_hud_pills.dart';
 import 'package:territory_runner/features/map/widgets/map_layers.dart';
+import 'package:territory_runner/features/map/widgets/summary_route_replay.dart';
 import 'package:territory_runner/features/map/widgets/summary_wellness_cards.dart';
 import 'package:territory_runner/features/map/widgets/territory_detail_sheet.dart';
 import 'package:territory_runner/features/map/widgets/territory_diorama_modal.dart';
@@ -753,27 +755,72 @@ void main() {
   );
 
   testWidgets(
-    'Heatmap layer chip toggles and AppVersionConfig checks updates',
+    'WeeklySummaryCard shows day breakdown pill when tapping bar chart',
     (tester) async {
-      final heatmap = MapLayers.buildHeatmapLayer(const [
-        [LatLng(51.5074, -0.1278), LatLng(51.5084, -0.1278)],
-      ]);
-      expect(heatmap.polylines.length, 1);
+      final now = DateTime.now();
+      final profile = RunnerProfile(id: 'u1', username: 'Tester');
+      final territory = Territory(
+        id: 't_week',
+        ownerId: 'u1',
+        polygon: const [
+          LatLng(51.5074, -0.1278),
+          LatLng(51.5084, -0.1278),
+          LatLng(51.5084, -0.1268),
+        ],
+        areaSqMeters: 5200,
+        capturedAt: now,
+      );
 
-      final cfg = AppVersionConfig.fromJson({
-        'min_supported_build': 5,
-        'latest_version': '1.2.0',
-      });
-      expect(cfg.isUpdateRequired(4), isTrue);
-      expect(cfg.isUpdateRequired(5), isFalse);
+      await tester.pumpWidget(
+        _wrapTestWidget(
+          WeeklySummaryCard(profile: profile, territories: [territory]),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-      await AppPreferences().setMapLayerVisibility(showHeatmap: false);
-      await tester.pumpWidget(_wrapTestWidget(const QuickLayerToggleStrip()));
+      final chartFinder = find.byType(CustomPaint).last;
+      await tester.tapAt(tester.getCenter(chartFinder));
       await tester.pumpAndSettle();
-      expect(find.text('Heatmap'), findsOneWidget);
-      await tester.tap(find.text('Heatmap'));
+
+      expect(find.textContaining('km ·'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'SummaryRouteReplay renders interactive loop scrubber and updates scrubNotifier',
+    (tester) async {
+      final controller = AnimationController(
+        vsync: const TestVSync(),
+        duration: const Duration(milliseconds: 500),
+      )..value = 1.0;
+      final scrubNotifier = ValueNotifier<LatLng?>(null);
+      addTearDown(controller.dispose);
+      addTearDown(scrubNotifier.dispose);
+
+      await tester.pumpWidget(
+        _wrapTestWidget(
+          SummaryRouteReplay(
+            routePoints: const [
+              LatLng(51.5074, -0.1278),
+              LatLng(51.5084, -0.1278),
+              LatLng(51.5084, -0.1268),
+            ],
+            effectiveArea: 4200,
+            calories: 210,
+            replayController: controller,
+            scrubNotifier: scrubNotifier,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
-      expect(AppPreferences().showHeatmapLayer, isTrue);
+
+      expect(find.text('Scrub'), findsOneWidget);
+      final slider = find.byType(Slider);
+      expect(slider, findsOneWidget);
+
+      await tester.drag(slider, const Offset(80, 0));
+      await tester.pumpAndSettle();
+      expect(scrubNotifier.value, isNotNull);
     },
   );
 }

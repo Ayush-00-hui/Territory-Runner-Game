@@ -147,18 +147,42 @@ class TerritoryRankCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: tiers.map((tier) {
               final reached = totalAreaSqm >= tier.thresholdSqm;
+              final isCurrent = tier.name == state.current.name;
               return Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      tier.name,
-                      style: AppText.micro.copyWith(
-                        color: reached ? AppColors.accent : AppColors.textMuted,
-                        fontWeight: reached ? FontWeight.w700 : FontWeight.w600,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: isCurrent ? 7 : 5,
+                        height: isCurrent ? 7 : 5,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: reached
+                              ? AppColors.accent
+                              : AppColors.borderSubtle,
+                          border: isCurrent
+                              ? Border.all(color: AppColors.bgDeep, width: 1.0)
+                              : null,
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 4),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          tier.name,
+                          style: AppText.micro.copyWith(
+                            color: reached
+                                ? AppColors.accent
+                                : AppColors.textMuted,
+                            fontWeight: reached
+                                ? FontWeight.w700
+                                : FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );

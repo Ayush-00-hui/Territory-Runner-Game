@@ -176,24 +176,19 @@ class _RunHudClosureBarState extends State<RunHudClosureBar>
                       ],
                     ),
                     const SizedBox(height: 5),
-                    ClipRRect(
-                      borderRadius: AppSpacing.br8,
-                      child: LinearProgressIndicator(
-                        value: widget.runGoal!
-                            .computeProgress(
-                              currentDistanceKm: widget.distanceKm,
-                              currentDurationSeconds: widget.movingSeconds > 0
-                                  ? widget.movingSeconds
-                                  : widget.elapsedSeconds,
-                              currentAreaSqm: widget.currentAreaSqm,
-                            )
-                            .clamp(0.0, 1.0),
-                        minHeight: 4,
-                        backgroundColor: AppColors.surface2,
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.gold,
-                        ),
-                      ),
+                    RunningShoeProgressBar(
+                      value: widget.runGoal!
+                          .computeProgress(
+                            currentDistanceKm: widget.distanceKm,
+                            currentDurationSeconds: widget.movingSeconds > 0
+                                ? widget.movingSeconds
+                                : widget.elapsedSeconds,
+                            currentAreaSqm: widget.currentAreaSqm,
+                          )
+                          .clamp(0.0, 1.0),
+                      height: 5,
+                      color: AppColors.gold,
+                      backgroundColor: AppColors.surface2,
                     ),
                   ],
                 ),
