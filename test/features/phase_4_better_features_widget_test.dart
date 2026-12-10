@@ -200,9 +200,9 @@ void main() {
 
       expect(find.text('METROPOLITAN EXPLORATION'), findsOneWidget);
       expect(find.textContaining('City Unlocked'), findsOneWidget);
-      expect(find.text('Explored Area'), findsOneWidget);
-      expect(find.text('Discovered Citadels'), findsOneWidget);
-      expect(find.text('Incursions Repelled'), findsOneWidget);
+      expect(find.text('Explored'), findsOneWidget);
+      expect(find.text('Citadels'), findsOneWidget);
+      expect(find.text('Defended'), findsOneWidget);
     });
 
     testWidgets('F6: AchievementsSheet renders milestones and progress bars', (
