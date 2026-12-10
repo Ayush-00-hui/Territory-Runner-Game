@@ -4,17 +4,13 @@ on:
   push:
     branches:
       - main
-      - industry-level
-      - growth-and-polish
-      - final-release
+      - premium-final
       - 'release/**'
       - 'feature/**'
   pull_request:
     branches:
       - main
-      - industry-level
-      - growth-and-polish
-      - final-release
+      - premium-final
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
