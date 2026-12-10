@@ -16,6 +16,7 @@ class Territory {
   final double strength; // 0.0 - 100.0
   final Color color;
   final bool isPendingReview;
+  final String? customName;
 
   /// Retention & Decay Mechanics Constants
   static const double defaultInitialStrength = 100.0;
@@ -46,6 +47,7 @@ class Territory {
     double? strength,
     this.color = AppColors.mine,
     this.isPendingReview = false,
+    this.customName,
   }) : polygons = polygons ?? (polygon.isNotEmpty ? [polygon] : []),
        lastDefendedAt = lastDefendedAt ?? capturedAt,
        cooldownUntil = preserveNullCooldown
@@ -99,9 +101,12 @@ class Territory {
     DateTime? capturedAt,
     DateTime? lastDefendedAt,
     DateTime? cooldownUntil,
+    bool clearCooldown = false,
     double? strength,
     Color? color,
     bool? isPendingReview,
+    String? customName,
+    bool clearCustomName = false,
   }) {
     return Territory(
       id: id ?? this.id,
@@ -111,10 +116,14 @@ class Territory {
       areaSqMeters: areaSqMeters ?? this.areaSqMeters,
       capturedAt: capturedAt ?? this.capturedAt,
       lastDefendedAt: lastDefendedAt ?? this.lastDefendedAt,
-      cooldownUntil: cooldownUntil ?? this.cooldownUntil,
+      cooldownUntil: clearCooldown
+          ? null
+          : (cooldownUntil ?? this.cooldownUntil),
+      preserveNullCooldown: true,
       strength: strength ?? this.strength,
       color: color ?? this.color,
       isPendingReview: isPendingReview ?? this.isPendingReview,
+      customName: clearCustomName ? null : (customName ?? this.customName),
     );
   }
 
@@ -137,6 +146,7 @@ class Territory {
     'strength': strength,
     'color': color.toARGB32(),
     'isPendingReview': isPendingReview,
+    if (customName != null) 'customName': customName,
   };
 
   factory Territory.fromJson(Map<String, dynamic> json) {
@@ -189,11 +199,13 @@ class Territory {
       capturedAt: captured,
       lastDefendedAt: defended,
       cooldownUntil: parsedCooldown,
+      preserveNullCooldown: json.containsKey('cooldownUntil'),
       strength: parsedStrength,
       color: json['color'] != null
           ? Color(json['color'] as int)
           : AppColors.mine,
       isPendingReview: json['isPendingReview'] as bool? ?? false,
+      customName: json['customName'] as String?,
     );
   }
 }
@@ -260,13 +272,14 @@ class TerritoryAdapter extends TypeAdapter<Territory> {
       strength: strength,
       color: Color(fields[5] as int),
       isPendingReview: (fields[6] as bool?) ?? false,
+      customName: fields[11] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Territory obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(12)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -300,6 +313,8 @@ class TerritoryAdapter extends TypeAdapter<Territory> {
                   .toList(),
             )
             .toList(),
-      );
+      )
+      ..writeByte(11)
+      ..write(obj.customName);
   }
 }

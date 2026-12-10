@@ -105,32 +105,33 @@ class CityExplorationSheet extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.0),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildStat(
-                  'Explored Area',
-                  '${areaSqKm.toStringAsFixed(2)} km²',
-                  AppColors.textPrimary,
+                Expanded(
+                  child: _buildStat(
+                    'Explored',
+                    '${areaSqKm.toStringAsFixed(2)} km²',
+                    AppColors.textPrimary,
+                  ),
                 ),
                 Container(
                   width: 1.0,
                   height: 32.0,
                   color: AppColors.borderSubtle,
                 ),
-                _buildStat(
-                  'Discovered Citadels',
-                  '$totalCitadels POIs',
-                  AppColors.gold,
+                Expanded(
+                  child: _buildStat(
+                    'Citadels',
+                    '$totalCitadels POIs',
+                    AppColors.gold,
+                  ),
                 ),
                 Container(
                   width: 1.0,
                   height: 32.0,
                   color: AppColors.borderSubtle,
                 ),
-                _buildStat(
-                  'Incursions Repelled',
-                  '$repelled',
-                  AppColors.success,
+                Expanded(
+                  child: _buildStat('Defended', '$repelled', AppColors.success),
                 ),
               ],
             ),
@@ -142,26 +143,9 @@ class CityExplorationSheet extends StatelessWidget {
             style: AppText.bodyMedium.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 20.0),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.accent,
-                foregroundColor: AppColors.bgDeep,
-                padding: const EdgeInsets.symmetric(vertical: 14.0),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.0),
-                ),
-              ),
-              child: Text(
-                'CONTINUE EXPEDITION',
-                style: AppText.labelLarge.copyWith(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
-                ),
-              ),
-            ),
+          PrimaryButton(
+            label: 'Continue expedition',
+            onPressed: () => Navigator.of(context).pop(),
           ),
         ],
       ),
@@ -169,24 +153,33 @@ class CityExplorationSheet extends StatelessWidget {
   }
 
   Widget _buildStat(String label, String value, Color color) {
-    return Column(
-      children: [
-        Text(
-          label,
-          style: AppText.caption.copyWith(
-            color: AppColors.textMuted,
-            fontWeight: FontWeight.w600,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+      child: Column(
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: AppText.caption.copyWith(
+                color: AppColors.textMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 4.0),
-        Text(
-          value,
-          style: AppText.labelLarge.copyWith(
-            color: color,
-            fontWeight: FontWeight.w700,
+          const SizedBox(height: 4.0),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              style: AppText.labelLarge.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

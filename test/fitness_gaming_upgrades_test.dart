@@ -778,7 +778,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final chartFinder = find.byType(CustomPaint).last;
+      final chartFinder = find.byKey(const Key('weekly_bar_chart'));
       await tester.tapAt(tester.getCenter(chartFinder));
       await tester.pumpAndSettle();
 

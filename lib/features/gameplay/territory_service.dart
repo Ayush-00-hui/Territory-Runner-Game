@@ -220,6 +220,25 @@ class TerritoryService {
     return box.values.where((t) => !t.isDespawned(now: now)).toList();
   }
 
+  /// Updates the user-defined custom label for a captured territory.
+  Future<void> renameTerritory(String territoryId, String? customName) async {
+    final box = _territoryBox;
+    if (box == null) return;
+    final trimmed = customName?.trim();
+    final key = box.keys.cast<dynamic>().firstWhere(
+      (k) => box.get(k)?.id == territoryId,
+      orElse: () => null,
+    );
+    if (key == null) return;
+    final existing = box.get(key);
+    if (existing == null) return;
+    final updated = existing.copyWith(
+      customName: (trimmed == null || trimmed.isEmpty) ? null : trimmed,
+      clearCustomName: trimmed == null || trimmed.isEmpty,
+    );
+    await box.put(key, updated);
+  }
+
   /// Captures an arbitrary enclosed GPS polygon as player territory.
   /// 1. Unions the new loop with the player's existing territory into a single MultiPolygon.
   /// 2. Uses Clipper difference to contest and carve away overlapping rival territories.

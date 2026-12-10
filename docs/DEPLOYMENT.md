@@ -114,17 +114,17 @@ docker compose -f docker-compose.prod.yml up -d
 
 ## 5. Database Backups and Disaster Recovery
 
-### Automated Backups (`scripts/backup_db.sh`)
+### Automated Backups (`scripts/ops/backup_db.sh`)
 The backup script creates a timestamped, compressed custom-format PostgreSQL dump:
 ```bash
-DATABASE_URL="postgres://runner:pass@host:5432/territory_runner" ./scripts/backup_db.sh
+DATABASE_URL="postgres://runner:pass@host:5432/territory_runner" ./scripts/ops/backup_db.sh
 # Output saved to: backups/territory_runner_YYYYMMDD_HHMMSS.dump
 ```
 
-### Disaster Recovery / Restore (`scripts/restore_db.sh`)
+### Disaster Recovery / Restore (`scripts/ops/restore_db.sh`)
 Restores schema, PostGIS geometries, and table records with clean overwrite flags:
 ```bash
-DATABASE_URL="postgres://runner:pass@host:5432/territory_runner" ./scripts/restore_db.sh backups/territory_runner_20261019_120000.dump
+DATABASE_URL="postgres://runner:pass@host:5432/territory_runner" ./scripts/ops/restore_db.sh backups/territory_runner_20261019_120000.dump
 ```
 
 ---
@@ -138,4 +138,4 @@ Before directing real traffic to the production cluster:
 - [ ] Database credentials not committed to version control; verified `.gitignore` excludes `.env`.
 - [ ] Reverse proxy (e.g. Cloudflare / Render) enforces TLS 1.3 (`https://` and `wss://`).
 - [ ] All 18 SQL migration versions (000001–000018) applied and verified via `RUN_MIGRATIONS=true`.
-- [ ] Smoke test suite passes: `powershell -File scripts/smoke_test.ps1 -BaseUrl https://api.yourdomain.com`.
+- [ ] Smoke test suite passes: `powershell -File scripts/ops/smoke_test.ps1 -BaseUrl https://api.yourdomain.com`.

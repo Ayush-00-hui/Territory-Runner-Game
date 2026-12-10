@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
@@ -684,6 +685,79 @@ class GhostRunnerService {
     }
 
     return LatLng(ghostSamples.last.lat, ghostSamples.last.lng);
+  }
+
+  /// Encodes [run] into an offline, zero-server shareable challenge token.
+  String encodeGhostChallengeToken({
+    required RunLogEntry run,
+    String challengerName = 'Runner',
+  }) {
+    final pts = run.samples.length > 40
+        ? resamplePath(
+            run.samples.map((s) => LatLng(s.lat, s.lng)).toList(),
+            40,
+          )
+        : run.samples.map((s) => LatLng(s.lat, s.lng)).toList();
+    final payload = {
+      'v': 1,
+      'name': challengerName,
+      'dist': run.distanceM.round(),
+      'dur': run.totalSeconds,
+      'area': run.claimedAreaSqM.round(),
+      'pts': pts
+          .map(
+            (p) => [
+              double.parse(p.latitude.toStringAsFixed(5)),
+              double.parse(p.longitude.toStringAsFixed(5)),
+            ],
+          )
+          .toList(),
+    };
+    return 'TRGHOST1:${base64UrlEncode(utf8.encode(jsonEncode(payload)))}';
+  }
+
+  /// Decodes an offline `TRGHOST1:...` challenge token into a playable [RunLogEntry].
+  RunLogEntry? decodeGhostChallengeToken(String token) {
+    final trimmed = token.trim();
+    if (!trimmed.startsWith('TRGHOST1:')) return null;
+    try {
+      final rawJson = utf8.decode(
+        base64Url.decode(trimmed.substring('TRGHOST1:'.length)),
+      );
+      final map = jsonDecode(rawJson) as Map<String, dynamic>;
+      final rawPts = map['pts'] as List<dynamic>? ?? [];
+      if (rawPts.length < 2) return null;
+      final durS = (map['dur'] as num?)?.toInt() ?? 600;
+      final distM = (map['dist'] as num?)?.toDouble() ?? 1000.0;
+      final area = (map['area'] as num?)?.toDouble() ?? 0.0;
+      final name = map['name'] as String? ?? 'Challenger';
+      final stepMs = (durS * 1000) ~/ math.max(1, rawPts.length - 1);
+      final samples = <RunSample>[];
+      for (int i = 0; i < rawPts.length; i++) {
+        final pair = rawPts[i] as List<dynamic>;
+        samples.add(
+          RunSample(
+            lat: (pair[0] as num).toDouble(),
+            lng: (pair[1] as num).toDouble(),
+            timeOffsetMs: i * stepMs,
+          ),
+        );
+      }
+      final started = DateTime.now();
+      return RunLogEntry(
+        id: 'ghost_${started.millisecondsSinceEpoch}_$name',
+        startedAt: started,
+        endedAt: started.add(Duration(seconds: durS)),
+        distanceM: distM,
+        movingSeconds: durS,
+        totalSeconds: durS,
+        claimedAreaSqM: area,
+        samples: samples,
+        activityType: 'running',
+      );
+    } catch (_) {
+      return null;
+    }
   }
 }
 

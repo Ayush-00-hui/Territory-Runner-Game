@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../services/app_preferences.dart';
+import '../../../services/audio_haptic_nav_service.dart';
+import '../../../services/cadence_dj_service.dart';
 import '../../../ui/ui.dart';
 import '../../profile/widgets/city_exploration_sheet.dart';
+import '../../social/widgets/neighbourhood_wars_sheet.dart';
+import '../../social/widgets/pincer_coop_sheet.dart';
 import '../../social/widgets/social_hub_sheet.dart';
+import 'event_zone_sheet.dart';
+import 'gps_art_sheet.dart';
+import 'run_postcard_sheet.dart';
 import 'tactical_loadout_sheet.dart';
 
 /// Bottom sheet presenting secondary tools during an active or idle run:
@@ -284,6 +292,112 @@ class MapToolsSheet extends StatelessWidget {
                 accentColor: AppColors.accent,
                 onTap: () {
                   CityExplorationSheet.show(context);
+                },
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8b. GPS Art Runs
+              _ToolTile(
+                icon: Icons.brush_rounded,
+                title: 'GPS Art Runs',
+                subtitle: 'Trace Heart, Star, Paw or Initial loops on streets',
+                accentColor: AppColors.accent,
+                onTap: () {
+                  GpsArtSheet.show(
+                    context,
+                    origin: const LatLng(51.5074, -0.1278),
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8c. Run Postcards
+              _ToolTile(
+                icon: Icons.add_location_alt_rounded,
+                title: 'Run Postcards',
+                subtitle: 'Drop personal map-diary notes at your location',
+                accentColor: AppColors.accent,
+                onTap: () {
+                  RunPostcardSheet.show(
+                    context,
+                    currentLocation: const LatLng(51.5074, -0.1278),
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8d. Cadence DJ
+              ValueListenableBuilder<bool>(
+                valueListenable: CadenceDjService().isActiveNotifier,
+                builder: (context, djActive, _) => _ToolTile(
+                  icon: Icons.music_note_rounded,
+                  title: djActive ? 'Cadence DJ (On · 170 SPM)' : 'Cadence DJ',
+                  subtitle:
+                      'Adaptive synthesized beat synced to target cadence',
+                  accentColor: AppColors.accent,
+                  onTap: () {
+                    if (djActive) {
+                      CadenceDjService().stop();
+                    } else {
+                      CadenceDjService().start(targetSpm: 170);
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8e. Inclusive Audio-Haptic Navigation
+              ValueListenableBuilder<bool>(
+                valueListenable: AudioHapticNavService().enabledNotifier,
+                builder: (context, navEnabled, _) => _ToolTile(
+                  icon: Icons.hearing_rounded,
+                  title: navEnabled
+                      ? 'Audio-Haptic Nav (Active)'
+                      : 'Audio-Haptic Nav',
+                  subtitle: 'Eyes-free turn tones & vibration cues along loops',
+                  accentColor: AppColors.accent,
+                  onTap: () {
+                    AudioHapticNavService().setEnabled(!navEnabled);
+                  },
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8f. Co-op Pincer Claim
+              _ToolTile(
+                icon: Icons.group_work_rounded,
+                title: 'Co-op Pincer Claim',
+                subtitle: 'Run opposite halves of a loop with a partner',
+                accentColor: AppColors.accent,
+                onTap: () {
+                  PincerCoopSheet.show(context, runnerName: 'Athlete');
+                },
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8g. Neighbourhood Wars
+              _ToolTile(
+                icon: Icons.grid_view_rounded,
+                title: 'Neighbourhood Wars',
+                subtitle: 'Weekly crew battles over geohash neighborhood cells',
+                accentColor: AppColors.accent,
+                onTap: () {
+                  NeighbourhoodWarsSheet.show(context);
+                },
+              ),
+              const SizedBox(height: AppSpacing.s8),
+
+              // 8h. Event Zones (Sunday Park Sprint)
+              _ToolTile(
+                icon: Icons.timer_rounded,
+                title: 'Event Zones',
+                subtitle: 'Sunday Park Sprint live timed area competition',
+                accentColor: AppColors.accent,
+                onTap: () {
+                  EventZoneSheet.show(
+                    context,
+                    center: const LatLng(51.5074, -0.1278),
+                  );
                 },
               ),
               const SizedBox(height: AppSpacing.s8),

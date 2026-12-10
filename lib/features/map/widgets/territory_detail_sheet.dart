@@ -4,6 +4,7 @@ import '../../../core/utils/territory_area_label.dart';
 import '../../../models/territory.dart';
 import '../../../services/turf_season_service.dart';
 import '../../../ui/ui.dart';
+import '../../gameplay/territory_service.dart';
 import '../services/target_loop_service.dart';
 import 'territory_diorama_modal.dart';
 
@@ -222,6 +223,72 @@ class _TerritoryDetailSheetState extends State<TerritoryDetailSheet> {
               );
             },
           ),
+          if (widget.isMine) ...[
+            const SizedBox(height: AppSpacing.s8),
+            SecondaryButton(
+              label: (t.customName != null && t.customName!.isNotEmpty)
+                  ? 'Rename "${t.customName}"'
+                  : 'Name this territory',
+              icon: Icons.edit_location_alt_rounded,
+              onPressed: () async {
+                final ctrl = TextEditingController(text: t.customName ?? '');
+                final result = await showDialog<String>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    backgroundColor: AppColors.surface,
+                    title: Text(
+                      'Name territory',
+                      style: AppText.titleMedium.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    content: TextField(
+                      controller: ctrl,
+                      maxLength: 28,
+                      autofocus: true,
+                      style: AppText.bodyMedium.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: 'Morning Park Loop',
+                        hintStyle: AppText.bodyMedium.copyWith(
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('Cancel'),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, ctrl.text),
+                        child: const Text('Save'),
+                      ),
+                    ],
+                  ),
+                );
+                ctrl.dispose();
+                if (result != null) {
+                  await TerritoryService().renameTerritory(t.id, result);
+                  if (!context.mounted) return;
+                  setState(
+                    () => _areaName = result.trim().isEmpty
+                        ? _areaName
+                        : result.trim(),
+                  );
+                  AppToast.show(
+                    context,
+                    result.trim().isEmpty
+                        ? 'Territory name cleared'
+                        : 'Saved as "${result.trim()}"',
+                    type: AppToastType.success,
+                  );
+                }
+              },
+            ),
+          ],
           const SizedBox(height: AppSpacing.s8),
           SecondaryButton(
             label: 'View 3D diorama',

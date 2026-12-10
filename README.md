@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/Ayush-00-hui/Territory-Runner-Game/actions/workflows/ci.yml"><img src="https://github.com/Ayush-00-hui/Territory-Runner-Game/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/Flutter_Tests-833%20Passing-18181B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter Tests" />
+  <img src="https://img.shields.io/badge/Flutter_Tests-847%20Passing-18181B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter Tests" />
   <img src="https://img.shields.io/badge/Go_Tests-11%20Packages%20Passing-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go Tests" />
   <img src="https://img.shields.io/badge/Analyze-0%20Warnings-22C55E?style=flat-square&logo=dart&logoColor=white" alt="Flutter Analyze" />
   <img src="https://img.shields.io/badge/PostGIS-16%20%7C%2039%20Migrations-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostGIS" />
@@ -193,9 +193,11 @@ territory_runner/
 │   ├── models/                 # gps_transformer_scripted.pt & LightGBM artifacts
 │   ├── tactical_ai/            # Route & tactical AI helpers
 │   └── serve_transformer.py    # Local TorchScript inference endpoint
-├── test/                       # 833+ Flutter unit, widget, and golden tests
+├── test/                       # 847+ Flutter unit, widget, and golden tests
 ├── integration_test/           # End-to-end integration suites
 ├── docs/                       # Engineering dossiers, architecture notes & store checklists
+├── scripts/                    # Developer automation organized into ops/, ml/, and docs/
+├── tool/                       # Dart developer tooling (generate_interval_audio.dart)
 ├── .github/workflows/          # ci.yml & release_check.yml
 └── docker-compose.yml          # Local PostGIS + Go backend stack
 ```
@@ -254,13 +256,13 @@ cd backend
 go test ./...
 cd ..
 
-# 2. Dart formatting check (417 files)
+# 2. Dart formatting check (432+ files)
 dart format --output=none --set-exit-if-changed .
 
 # 3. Static analysis (must report 0 warnings/errors)
 flutter analyze --fatal-warnings --no-pub
 
-# 4. Flutter unit, widget & golden tests (833+ tests)
+# 4. Flutter unit, widget & golden tests (847+ tests)
 flutter test --no-pub --reporter compact
 ```
 

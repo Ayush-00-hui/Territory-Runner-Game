@@ -57,6 +57,7 @@ class _RunFlyoverSheetState extends State<RunFlyoverSheet> {
   @override
   void dispose() {
     _timer?.cancel();
+    _mapController.dispose();
     super.dispose();
   }
 

@@ -295,6 +295,9 @@ class MotionSensorService {
       final sCurr = _onlineSmoothingBuffer[1].magnitude;
       final sNext = _onlineSmoothingBuffer[2].magnitude;
       final tCurr = _onlineSmoothingBuffer[1].timestampSec;
+      if (_lastStepTimeSec >= 0 && tCurr < _lastStepTimeSec) {
+        _lastStepTimeSec = -1.0;
+      }
 
       // Centered 3-point smoothed magnitude
       final smoothedCurr = (sPrev + 2.0 * sCurr + sNext) / 4.0;

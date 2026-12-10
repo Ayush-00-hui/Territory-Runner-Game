@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../core/logging/app_logger.dart';
@@ -8,6 +9,80 @@ import '../core/logging/app_logger.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+enum DeadMansSwitchStatus { monitoring, promptingCheckIn, alertPrepared }
+
+/// Monitors unexpected stationary stops (>= 5 min) or overdue planned runs
+/// during an active session ("Dead-Man's Switch").
+class DeadMansSwitchMonitor {
+  final ValueNotifier<DeadMansSwitchStatus> statusNotifier =
+      ValueNotifier<DeadMansSwitchStatus>(DeadMansSwitchStatus.monitoring);
+  final ValueNotifier<int> countdownSecondsNotifier = ValueNotifier<int>(60);
+
+  DateTime? _lastMovementAt;
+  Timer? _countdownTimer;
+  Duration stationaryThreshold;
+  Duration? plannedMaxDuration;
+
+  DeadMansSwitchMonitor({
+    this.stationaryThreshold = const Duration(minutes: 5),
+    this.plannedMaxDuration,
+  });
+
+  void recordMovement({DateTime? now}) {
+    _lastMovementAt = now ?? DateTime.now();
+    if (statusNotifier.value != DeadMansSwitchStatus.monitoring) {
+      confirmOkay();
+    }
+  }
+
+  /// Evaluates whether the runner has been unexpectedly stationary or overdue.
+  DeadMansSwitchStatus evaluate({
+    required Duration elapsed,
+    required bool isIntentionallyPaused,
+    DateTime? now,
+    VoidCallback? onAlertPrepared,
+  }) {
+    if (isIntentionallyPaused) return statusNotifier.value;
+    final t = now ?? DateTime.now();
+    _lastMovementAt ??= t;
+
+    final bool stationaryTooLong =
+        t.difference(_lastMovementAt!) >= stationaryThreshold;
+    final bool overdue =
+        plannedMaxDuration != null && elapsed > plannedMaxDuration!;
+
+    if ((stationaryTooLong || overdue) &&
+        statusNotifier.value == DeadMansSwitchStatus.monitoring) {
+      statusNotifier.value = DeadMansSwitchStatus.promptingCheckIn;
+      countdownSecondsNotifier.value = 60;
+      _countdownTimer?.cancel();
+      _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        final next = countdownSecondsNotifier.value - 1;
+        countdownSecondsNotifier.value = next;
+        if (next <= 0) {
+          timer.cancel();
+          statusNotifier.value = DeadMansSwitchStatus.alertPrepared;
+          onAlertPrepared?.call();
+        }
+      });
+    }
+    return statusNotifier.value;
+  }
+
+  void confirmOkay() {
+    _countdownTimer?.cancel();
+    _countdownTimer = null;
+    _lastMovementAt = DateTime.now();
+    countdownSecondsNotifier.value = 60;
+    statusNotifier.value = DeadMansSwitchStatus.monitoring;
+  }
+
+  void dispose() {
+    _countdownTimer?.cancel();
+    _countdownTimer = null;
+  }
+}
 
 /// Runner safety and emergency SOS service providing one-tap emergency
 /// dialing, GPS coordinate distress SMS, location sharing, and loud audio sirens.
@@ -219,4 +294,10 @@ class SafetyService {
 
   @Deprecated('Use stopSafetySiren instead')
   Future<void> stopTacticalSiren() => stopSafetySiren();
+
+  Future<void> dispose() async {
+    await stopSafetySiren();
+    await _sirenPlayer?.dispose();
+    _sirenPlayer = null;
+  }
 }

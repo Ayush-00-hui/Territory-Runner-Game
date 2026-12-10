@@ -55,6 +55,8 @@ class _FogOfWarPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (exploredPoints.isEmpty) return;
 
+    canvas.saveLayer(Offset.zero & size, Paint());
+
     // Soft subtle atmospheric tint using AppColors base canvas
     final veilPaint = Paint()
       ..color = AppColors.bgDeep.withValues(alpha: 0.18)
@@ -62,7 +64,7 @@ class _FogOfWarPainter extends CustomPainter {
 
     canvas.drawRect(Offset.zero & size, veilPaint);
 
-    // Punch glowing holes along explored path using DestinationOut blend mode
+    // Punch holes along explored path using DestinationOut blend mode
     final clearPaint = Paint()
       ..blendMode = BlendMode.dstOut
       ..style = PaintingStyle.fill;
@@ -73,11 +75,14 @@ class _FogOfWarPainter extends CustomPainter {
       final radius = 28.0 * (camera.zoom / 15.0).clamp(0.6, 2.2);
       canvas.drawCircle(Offset(offset.dx, offset.dy), radius, clearPaint);
     }
+
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _FogOfWarPainter oldDelegate) {
-    return oldDelegate.exploredPoints.length != exploredPoints.length ||
+    return oldDelegate.exploredPoints != exploredPoints ||
+        oldDelegate.exploredPoints.length != exploredPoints.length ||
         oldDelegate.camera != camera;
   }
 }

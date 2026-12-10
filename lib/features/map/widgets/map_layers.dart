@@ -294,10 +294,19 @@ class MapLayers {
         badgeWidth = 68;
       }
 
+      final customLabel = territory.customName?.trim();
+      final bool hasCustomLabel = customLabel != null && customLabel.isNotEmpty;
+      final String displayLabel = hasCustomLabel
+          ? '$customLabel · $badgeText'
+          : badgeText;
+      final double resolvedWidth = hasCustomLabel
+          ? (displayLabel.length * 7.2 + 34.0).clamp(90.0, 170.0)
+          : badgeWidth;
+
       badges.add(
         Marker(
           point: centroid,
-          width: badgeWidth,
+          width: resolvedWidth,
           height: 26,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
@@ -315,13 +324,16 @@ class MapLayers {
               children: [
                 Icon(badgeIcon, size: 11, color: badgeColor),
                 const SizedBox(width: 3),
-                Text(
-                  badgeText,
-                  style: AppText.labelSmall.copyWith(
-                    color: palette.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                    letterSpacing: 0.5,
+                Flexible(
+                  child: Text(
+                    displayLabel,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.labelSmall.copyWith(
+                      color: palette.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      letterSpacing: 0.5,
+                    ),
                   ),
                 ),
               ],

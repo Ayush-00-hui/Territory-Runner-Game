@@ -123,12 +123,12 @@ Validate that the local server is completely operational before beginning a tria
 
 ### On Windows (PowerShell):
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/smoke_test.ps1 -BaseUrl http://localhost:8080
+powershell -ExecutionPolicy Bypass -File scripts/ops/smoke_test.ps1 -BaseUrl http://localhost:8080
 ```
 
 ### On Linux / macOS (Bash):
 ```bash
-./scripts/smoke_test.sh http://localhost:8080
+./scripts/ops/smoke_test.sh http://localhost:8080
 ```
 
 The smoke test verifies:
@@ -149,7 +149,7 @@ Before demonstrating Territory Runner to examiners, peers, or users:
 - [ ] **4. Database Migrations**: All 18 SQL migration versions applied and verified clean.
 - [ ] **5. Hotspot Active**: Phone or mobile hotspot active with 2.4/5GHz Wi-Fi broadcast.
 - [ ] **6. IP Address Verified**: Laptop LAN IP checked (`ipconfig` / `ifconfig`) and confirmed reachable.
-- [ ] **7. Smoke Test Green**: Ran `scripts/smoke_test.ps1` with 4/4 passing checks.
+- [ ] **7. Smoke Test Green**: Ran `scripts/ops/smoke_test.ps1` with 4/4 passing checks.
 - [ ] **8. Client App Installed**: Debug APK built with `--dart-define=API_BASE_URL=http://<IP>:8080` installed on test phones.
 - [ ] **9. GPS Fixed**: Phones held outdoors until high-accuracy GPS lock is acquired.
-- [ ] **10. Backup Created**: Ran `scripts/backup_db.sh` to capture baseline territory state.
+- [ ] **10. Backup Created**: Ran `scripts/ops/backup_db.sh` to capture baseline territory state.

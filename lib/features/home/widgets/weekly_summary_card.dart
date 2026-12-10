@@ -7,8 +7,10 @@ import 'package:latlong2/latlong.dart' hide Path;
 import '../../../core/utils/territory_area_label.dart';
 import '../../../models/runner_profile.dart';
 import '../../../models/territory.dart';
+import '../../../services/elastic_goal_service.dart';
 import '../../../services/run_log_service.dart';
 import '../../../ui/ui.dart';
+import '../../history/widgets/land_story_sheet.dart';
 import '../../history/widgets/weekly_run_story_modal.dart';
 
 /// Athlete Weekly Performance Summary Card
@@ -147,6 +149,7 @@ class _WeeklySummaryCardState extends State<WeeklySummaryCard> {
 
         final double maxVolume = dayVolumes.fold(1.0, math.max);
         final bool hasWeeklyData = weeklyRunsCount > 0 || weeklyAreaM2 > 0;
+        final elasticGoal = ElasticWeeklyGoalService().compute(now: now);
 
         return AppCard(
           padding: const EdgeInsets.all(AppSpacing.s20),
@@ -275,6 +278,7 @@ class _WeeklySummaryCardState extends State<WeeklySummaryCard> {
                           height: 90,
                           width: double.infinity,
                           child: CustomPaint(
+                            key: const Key('weekly_bar_chart'),
                             painter: _WeeklyBarChartPainter(
                               dayVolumes: dayVolumes,
                               maxVolume: maxVolume,
@@ -302,40 +306,35 @@ class _WeeklySummaryCardState extends State<WeeklySummaryCard> {
               ],
 
               const SizedBox(height: AppSpacing.s12),
-              Align(
-                alignment: Alignment.centerRight,
-                child: GestureDetector(
-                  onTap: () => WeeklyRunStoryModal.show(
-                    context,
-                    profile: widget.profile,
-                    weeklyDistanceKm: weeklyDistanceKm,
-                    weeklyAreaM2: weeklyAreaM2,
-                    weeklyRunsCount: weeklyRunsCount,
-                    activeStreakDays: widget.profile.currentStreak,
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.s12,
-                      vertical: AppSpacing.s6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.accent.withValues(alpha: 0.14),
-                      borderRadius: AppRadius.brFull,
-                      border: Border.all(
-                        color: AppColors.accent.withValues(alpha: 0.45),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s12,
+                  vertical: AppSpacing.s8,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.surface2,
+                  borderRadius: AppRadius.br12,
+                  border: Border.all(color: AppColors.borderSubtle),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Icon(
-                          Icons.auto_stories_rounded,
-                          size: 14,
-                          color: AppColors.accent,
+                        Flexible(
+                          child: Text(
+                            'Elastic target · ${elasticGoal.targetDistanceKm.toStringAsFixed(1)} km (${elasticGoal.rationale})',
+                            style: AppText.micro.copyWith(
+                              color: AppColors.textSecondary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                         const SizedBox(width: AppSpacing.s6),
                         Text(
-                          'Weekly Run Story',
+                          'Rhythm ${elasticGoal.completedActiveDays}/${elasticGoal.targetActiveDays}d',
                           style: AppText.micro.copyWith(
                             color: AppColors.accent,
                             fontWeight: FontWeight.w700,
@@ -343,8 +342,100 @@ class _WeeklySummaryCardState extends State<WeeklySummaryCard> {
                         ),
                       ],
                     ),
-                  ),
+                    const SizedBox(height: 6),
+                    RunningShoeProgressBar(
+                      value: elasticGoal.distanceProgress,
+                      height: 4,
+                      color: AppColors.accent,
+                      backgroundColor: AppColors.bgDeep,
+                    ),
+                  ],
                 ),
+              ),
+              const SizedBox(height: AppSpacing.s12),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: AppSpacing.s8,
+                runSpacing: AppSpacing.s8,
+                children: [
+                  GestureDetector(
+                    onTap: () => LandStorySheet.show(
+                      context,
+                      territories: widget.territories,
+                      profile: widget.profile,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s12,
+                        vertical: AppSpacing.s6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface2,
+                        borderRadius: AppRadius.brFull,
+                        border: Border.all(color: AppColors.borderSubtle),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.history_toggle_off_rounded,
+                            size: 14,
+                            color: AppColors.textPrimary,
+                          ),
+                          const SizedBox(width: AppSpacing.s6),
+                          Text(
+                            'Land Story',
+                            style: AppText.micro.copyWith(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => WeeklyRunStoryModal.show(
+                      context,
+                      profile: widget.profile,
+                      weeklyDistanceKm: weeklyDistanceKm,
+                      weeklyAreaM2: weeklyAreaM2,
+                      weeklyRunsCount: weeklyRunsCount,
+                      activeStreakDays: widget.profile.currentStreak,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s12,
+                        vertical: AppSpacing.s6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.accent.withValues(alpha: 0.14),
+                        borderRadius: AppRadius.brFull,
+                        border: Border.all(
+                          color: AppColors.accent.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.auto_stories_rounded,
+                            size: 14,
+                            color: AppColors.accent,
+                          ),
+                          const SizedBox(width: AppSpacing.s6),
+                          Text(
+                            'Weekly Run Story',
+                            style: AppText.micro.copyWith(
+                              color: AppColors.accent,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
